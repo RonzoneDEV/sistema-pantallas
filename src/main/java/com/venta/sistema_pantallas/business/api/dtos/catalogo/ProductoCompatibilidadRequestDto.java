@@ -1,15 +1,17 @@
 package com.venta.sistema_pantallas.business.api.dtos.catalogo;
 
-
-import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
-import lombok.Getter;
-import lombok.Setter;
+import lombok.*;
 
+@NoArgsConstructor
+@AllArgsConstructor
+@Builder
 @Getter
 @Setter
 public class ProductoCompatibilidadRequestDto {
-    @NotBlank(message = "El ID de modelo es obligatorio")
+
+    @NotNull(message = "El ID de modelo es obligatorio")
     @Positive(message = "El ID debe ser positivo")
     private Long idModelo;
 }

@@ -1,7 +1,7 @@
-
 package com.venta.sistema_pantallas.business.data.entities.auditoria;
 
 import com.venta.sistema_pantallas.business.data.entities.enums.EstadoAuditoria;
+import com.venta.sistema_pantallas.business.data.entities.seguridad.Usuario;
 import jakarta.persistence.*;
 import lombok.*;
 
@@ -10,7 +10,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 @Entity
-@Table(name = "auditorias_inventario")
+@Table(name = "auditoria_inventario")
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
@@ -20,23 +20,27 @@ public class AuditoriaInventario {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "id_auditoria")
     private Long idAuditoria;
 
-    @Column(nullable = false)
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "id_usuario_ejecutor", nullable = false)
+    private Usuario usuarioEjecutor;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "id_usuario_aprobador")
+    private Usuario usuarioAprobador;
+
+    @Column(name = "fecha_auditoria", nullable = false)
     private LocalDateTime fechaAuditoria;
 
-    @Column(length = 250)
-    private String observacion;
-
+    @Builder.Default
     @Enumerated(EnumType.STRING)
-    @Column(nullable = false, length = 30)
-    private EstadoAuditoria estado;
+    @Column(name = "estado", nullable = false, length = 30)
+    private EstadoAuditoria estado = EstadoAuditoria.PENDIENTE_APROBACION;
 
-    // Se relacionarán con la entidad Usuario
-    // cuando implementemos el módulo de seguridad.
-    private Long idUsuarioResponsable;
-
-    private Long idUsuarioAprobador;
+    @Column(name = "observacion_general", length = 255)
+    private String observacionGeneral;
 
     @Builder.Default
     @OneToMany(
@@ -45,4 +49,11 @@ public class AuditoriaInventario {
             orphanRemoval = true
     )
     private List<DetalleAuditoria> detalles = new ArrayList<>();
+
+    @PrePersist
+    protected void onCreate() {
+        if (this.fechaAuditoria == null) {
+            this.fechaAuditoria = LocalDateTime.now();
+        }
+    }
 }

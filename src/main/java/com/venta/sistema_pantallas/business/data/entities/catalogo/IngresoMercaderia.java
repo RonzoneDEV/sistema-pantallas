@@ -1,16 +1,25 @@
-
 package com.venta.sistema_pantallas.business.data.entities.catalogo;
 
+import com.venta.sistema_pantallas.business.data.entities.enums.EstadoIngreso;
+import com.venta.sistema_pantallas.business.data.entities.seguridad.Usuario;
 import jakarta.persistence.*;
 import lombok.*;
 
-import java.time.LocalDate;
+import java.math.BigDecimal;
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
-import com.venta.sistema_pantallas.business.data.entities.enums.EstadoIngreso;
 
 @Entity
-@Table(name = "ingresos_mercaderia")
+@Table(
+        name = "ingreso_mercaderia",
+        uniqueConstraints = {
+                @UniqueConstraint(
+                        name = "uk_ingreso_doc_prov",
+                        columnNames = {"id_proveedor", "tipo_documento", "numero_documento"}
+                )
+        }
+)
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
@@ -20,27 +29,35 @@ public class IngresoMercaderia {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "id_ingreso")
     private Long idIngreso;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "id_proveedor", nullable = false)
     private Proveedor proveedor;
 
-    @Column(nullable = false, length = 30)
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "id_usuario", nullable = false)
+    private Usuario usuario;
+
+    @Column(name = "tipo_documento", nullable = false, length = 30)
     private String tipoDocumento;
 
-    @Column(nullable = false, length = 40)
+    @Column(name = "numero_documento", nullable = false, length = 40)
     private String numeroDocumento;
 
-    @Column(nullable = false)
-    private LocalDate fechaIngreso;
+    @Column(name = "fecha_ingreso", nullable = false)
+    private LocalDateTime fechaIngreso;
 
-    @Column(length = 250)
+    @Column(name = "total_compra", nullable = false, precision = 10, scale = 2)
+    private BigDecimal totalCompra;
+
+    @Column(name = "observacion", length = 250)
     private String observacion;
 
     @Builder.Default
     @Enumerated(EnumType.STRING)
-    @Column(nullable = false, length = 20)
+    @Column(name = "estado", nullable = false, length = 20)
     private EstadoIngreso estado = EstadoIngreso.REGISTRADO;
 
     @Builder.Default
@@ -50,4 +67,11 @@ public class IngresoMercaderia {
             orphanRemoval = true
     )
     private List<DetalleIngreso> detalles = new ArrayList<>();
+
+    @PrePersist
+    protected void onCreate() {
+        if (this.fechaIngreso == null) {
+            this.fechaIngreso = LocalDateTime.now();
+        }
+    }
 }

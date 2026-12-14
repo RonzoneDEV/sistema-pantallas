@@ -2,8 +2,7 @@
 package com.venta.sistema_pantallas.business.data.entities.enums;
 
 public enum EstadoAuditoria {
-    PENDIENTE,
+    CONFORME,
     PENDIENTE_APROBACION,
-    APROBADA,
-    CONFORME
+    AJUSTADO
 }

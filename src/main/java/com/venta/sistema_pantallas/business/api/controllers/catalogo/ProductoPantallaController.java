@@ -1,13 +1,12 @@
-
 package com.venta.sistema_pantallas.business.api.controllers.catalogo;
 
 import com.venta.sistema_pantallas.business.api.dtos.catalogo.ProductoPantallaRequestDto;
 import com.venta.sistema_pantallas.business.api.dtos.catalogo.ProductoPantallaResponseDto;
+import com.venta.sistema_pantallas.business.data.entities.enums.CalidadPantalla;
 import com.venta.sistema_pantallas.business.domain.services.catalogo.ProductoPantallaService;
-
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
-
+import org.springframework.data.domain.Page;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -22,33 +21,38 @@ public class ProductoPantallaController {
     private final ProductoPantallaService productoPantallaService;
 
     @GetMapping
-    public ResponseEntity<List<ProductoPantallaResponseDto>> listar() {
+    public ResponseEntity<List<ProductoPantallaResponseDto>> listar(
+            @RequestParam(required = false) Boolean soloActivos
+    ) {
+        return ResponseEntity.ok(productoPantallaService.listar(soloActivos));
+    }
 
-        List<ProductoPantallaResponseDto> productos = productoPantallaService.listar();
-
-        return ResponseEntity.ok(productos);
+    @GetMapping("/paginado")
+    public ResponseEntity<Page<ProductoPantallaResponseDto>> listarPaginado(
+            @RequestParam(defaultValue = "") String texto,
+            @RequestParam(required = false) CalidadPantalla calidad,
+            @RequestParam(required = false) Boolean estado,
+            @RequestParam(defaultValue = "0") int pagina,
+            @RequestParam(defaultValue = "10") int tamanio,
+            @RequestParam(defaultValue = "id") String ordenarPor,
+            @RequestParam(defaultValue = "asc") String direccion
+    ) {
+        return ResponseEntity.ok(
+                productoPantallaService.listarPaginado(texto, calidad, estado, pagina, tamanio, ordenarPor, direccion)
+        );
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<ProductoPantallaResponseDto> buscarPorId(
-            @PathVariable Long id
-    ) {
-
-        ProductoPantallaResponseDto producto = productoPantallaService.buscarPorId(id);
-
-        return ResponseEntity.ok(producto);
+    public ResponseEntity<ProductoPantallaResponseDto> buscarPorId(@PathVariable Long id) {
+        return ResponseEntity.ok(productoPantallaService.buscarPorId(id));
     }
 
     @PostMapping
     public ResponseEntity<ProductoPantallaResponseDto> crear(
             @Valid @RequestBody ProductoPantallaRequestDto request
     ) {
-
-        ProductoPantallaResponseDto producto = productoPantallaService.crear(request);
-
-        return ResponseEntity
-                .status(HttpStatus.CREATED)
-                .body(producto);
+        return ResponseEntity.status(HttpStatus.CREATED)
+                .body(productoPantallaService.crear(request));
     }
 
     @PutMapping("/{id}")
@@ -56,19 +60,20 @@ public class ProductoPantallaController {
             @PathVariable Long id,
             @Valid @RequestBody ProductoPantallaRequestDto request
     ) {
+        return ResponseEntity.ok(productoPantallaService.actualizar(id, request));
+    }
 
-        ProductoPantallaResponseDto producto = productoPantallaService.actualizar(id, request);
-
-        return ResponseEntity.ok(producto);
+    @PatchMapping("/{id}/estado")
+    public ResponseEntity<ProductoPantallaResponseDto> cambiarEstado(
+            @PathVariable Long id,
+            @RequestParam boolean estado
+    ) {
+        return ResponseEntity.ok(productoPantallaService.cambiarEstado(id, estado));
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> eliminar(
-            @PathVariable Long id
-    ) {
-
+    public ResponseEntity<Void> eliminar(@PathVariable Long id) {
         productoPantallaService.eliminar(id);
-
         return ResponseEntity.noContent().build();
     }
 }

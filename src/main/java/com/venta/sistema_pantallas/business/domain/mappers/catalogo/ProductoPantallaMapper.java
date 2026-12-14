@@ -1,7 +1,7 @@
 package com.venta.sistema_pantallas.business.domain.mappers.catalogo;
 
-import com.venta.sistema_pantallas.business.api.dtos.catalogo.ProductoPantallaResponseDto;
 import com.venta.sistema_pantallas.business.api.dtos.catalogo.ProductoPantallaRequestDto;
+import com.venta.sistema_pantallas.business.api.dtos.catalogo.ProductoPantallaResponseDto;
 import com.venta.sistema_pantallas.business.data.entities.catalogo.ProductoPantalla;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
@@ -13,19 +13,29 @@ import java.util.List;
 public interface ProductoPantallaMapper {
 
     @Mapping(target = "id", ignore = true)
+    @Mapping(target = "costoPromedio", ignore = true)
     @Mapping(target = "stockDisponible", constant = "0")
     @Mapping(target = "stockCondicion", constant = "0")
+    @Mapping(target = "stockCuarentena", constant = "0")
+    @Mapping(target = "stockMinimo", expression = "java(request.getStockMinimo() != null ? request.getStockMinimo() : 2)")
+    @Mapping(target = "estado", ignore = true)
+    @Mapping(target = "compatibilidades", ignore = true)
+    @Mapping(target = "movimientos", ignore = true)
     ProductoPantalla toEntity(ProductoPantallaRequestDto request);
 
     ProductoPantallaResponseDto toResponseDto(ProductoPantalla producto);
 
-    List<ProductoPantallaResponseDto> toResponseListDto(
-            List<ProductoPantalla> productos
-    );
+    List<ProductoPantallaResponseDto> toResponseListDto(List<ProductoPantalla> productos);
 
     @Mapping(target = "id", ignore = true)
+    @Mapping(target = "costoPromedio", ignore = true)
     @Mapping(target = "stockDisponible", ignore = true)
     @Mapping(target = "stockCondicion", ignore = true)
+    @Mapping(target = "stockCuarentena", ignore = true)
+    @Mapping(target = "stockMinimo", expression = "java(request.getStockMinimo() != null ? request.getStockMinimo() : producto.getStockMinimo())")
+    @Mapping(target = "estado", ignore = true)
+    @Mapping(target = "compatibilidades", ignore = true)
+    @Mapping(target = "movimientos", ignore = true)
     void updateEntity(
             ProductoPantallaRequestDto request,
             @MappingTarget ProductoPantalla producto

@@ -1,6 +1,8 @@
 package com.venta.sistema_pantallas.business.api.dtos.catalogo;
+
 import com.venta.sistema_pantallas.business.data.entities.enums.CalidadPantalla;
 import lombok.*;
+
 import java.math.BigDecimal;
 
 @NoArgsConstructor
@@ -9,13 +11,18 @@ import java.math.BigDecimal;
 @Getter
 @Setter
 public class ProductoPantallaResponseDto {
+
     private Long id;
     private String sku;
     private String marca;
     private String nombreBase;
     private CalidadPantalla calidad;
     private boolean tieneMarco;
+    private BigDecimal costoPromedio;
     private BigDecimal precioVenta;
     private Integer stockDisponible;
     private Integer stockCondicion;
+    private Integer stockCuarentena;
+    private Integer stockMinimo;
+    private boolean estado;
 }

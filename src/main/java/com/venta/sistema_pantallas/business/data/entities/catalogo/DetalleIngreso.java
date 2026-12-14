@@ -1,4 +1,3 @@
-
 package com.venta.sistema_pantallas.business.data.entities.catalogo;
 
 import jakarta.persistence.*;
@@ -7,7 +6,7 @@ import lombok.*;
 import java.math.BigDecimal;
 
 @Entity
-@Table(name = "detalles_ingreso")
+@Table(name = "detalle_ingreso")
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
@@ -17,6 +16,7 @@ public class DetalleIngreso {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "id_detalle_ingreso")
     private Long idDetalleIngreso;
 
     @ManyToOne(fetch = FetchType.LAZY)
@@ -27,12 +27,12 @@ public class DetalleIngreso {
     @JoinColumn(name = "id_producto", nullable = false)
     private ProductoPantalla producto;
 
-    @Column(nullable = false)
+    @Column(name = "cantidad", nullable = false)
     private Integer cantidad;
 
-    @Column(nullable = false, precision = 10, scale = 2)
+    @Column(name = "costo_unitario", nullable = false, precision = 10, scale = 2)
     private BigDecimal costoUnitario;
 
-    @Column(nullable = false, precision = 10, scale = 2)
+    @Column(name = "subtotal", nullable = false, precision = 10, scale = 2)
     private BigDecimal subtotal;
 }

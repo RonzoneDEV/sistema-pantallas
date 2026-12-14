@@ -1,13 +1,11 @@
-
 package com.venta.sistema_pantallas.business.data.entities.auditoria;
 
 import com.venta.sistema_pantallas.business.data.entities.catalogo.ProductoPantalla;
 import jakarta.persistence.*;
 import lombok.*;
-import com.venta.sistema_pantallas.business.data.entities.enums.TipoStock;
 
 @Entity
-@Table(name = "detalles_auditoria")
+@Table(name = "detalle_auditoria_inv")
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
@@ -17,6 +15,7 @@ public class DetalleAuditoria {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "id_detalle_auditoria")
     private Long idDetalleAuditoria;
 
     @ManyToOne(fetch = FetchType.LAZY)
@@ -27,19 +26,15 @@ public class DetalleAuditoria {
     @JoinColumn(name = "id_producto", nullable = false)
     private ProductoPantalla producto;
 
-    @Enumerated(EnumType.STRING)
-    @Column(nullable = false, length = 30)
-    private TipoStock tipoStock;
+    @Column(name = "stock_teorico_disponible", nullable = false)
+    private Integer stockTeoricoDisponible;
 
-    @Column(nullable = false)
-    private Integer cantidadSistema;
+    @Column(name = "stock_fisico_contado", nullable = false)
+    private Integer stockFisicoContado;
 
-    @Column(nullable = false)
-    private Integer cantidadFisica;
-
-    @Column(nullable = false)
+    @Column(name = "diferencia", nullable = false)
     private Integer diferencia;
 
-    @Column(length = 250)
-    private String motivo;
+    @Column(name = "motivo_descuadre", length = 200)
+    private String motivoDescuadre;
 }

@@ -6,12 +6,12 @@ import com.venta.sistema_pantallas.business.api.dtos.catalogo.ProductoCompatibil
 import java.util.List;
 
 public interface ProductoCompatibilidadService {
-    ProductoCompatibilidadResponseDto asociar(
-            Long idProducto,
-            ProductoCompatibilidadRequestDto request
-    );
+
+    ProductoCompatibilidadResponseDto asociar(Long idProducto, ProductoCompatibilidadRequestDto request);
 
     List<ProductoCompatibilidadResponseDto> listarPorProducto(Long idProducto);
+
+    List<ProductoCompatibilidadResponseDto> listarPorModelo(Long idModelo);
 
     void eliminar(Long idProducto, Long idModelo);
 }

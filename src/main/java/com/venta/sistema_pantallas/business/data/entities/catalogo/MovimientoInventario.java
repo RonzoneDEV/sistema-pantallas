@@ -1,12 +1,12 @@
-
 package com.venta.sistema_pantallas.business.data.entities.catalogo;
 
+import com.venta.sistema_pantallas.business.data.entities.enums.TipoMovimiento;
+import com.venta.sistema_pantallas.business.data.entities.seguridad.Usuario;
 import jakarta.persistence.*;
 import lombok.*;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
-import com.venta.sistema_pantallas.business.data.entities.enums.TipoMovimiento;
 
 @Entity
 @Table(name = "movimientos_inventario")
@@ -19,34 +19,46 @@ public class MovimientoInventario {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "id_movimiento")
     private Long idMovimiento;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "id_producto", nullable = false)
     private ProductoPantalla producto;
 
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "id_usuario", nullable = false)
+    private Usuario usuario;
+
     @Enumerated(EnumType.STRING)
-    @Column(nullable = false, length = 40)
+    @Column(name = "tipo_movimiento", nullable = false, length = 40)
     private TipoMovimiento tipoMovimiento;
 
-    @Column(nullable = false)
+    @Column(name = "cantidad", nullable = false)
     private Integer cantidad;
 
-    @Column(length = 30)
-    private String stockOrigen;
-
-    @Column(length = 30)
-    private String stockDestino;
-
-    @Column(precision = 10, scale = 2)
+    @Column(name = "costo_unitario", precision = 10, scale = 2)
     private BigDecimal costoUnitario;
 
-    @Column(nullable = false)
-    private LocalDateTime fechaMovimiento;
+    @Column(name = "stock_origen", length = 30)
+    private String stockOrigen;
 
-    @Column(length = 250)
+    @Column(name = "stock_destino", length = 30)
+    private String stockDestino;
+
+    @Column(name = "referencia", length = 60)
+    private String referencia;
+
+    @Column(name = "motivo", length = 250)
     private String motivo;
 
-    @Column(length = 60)
-    private String referencia;
+    @Column(name = "fecha_movimiento", nullable = false, columnDefinition = "DATETIME(6)")
+    private LocalDateTime fechaMovimiento;
+
+    @PrePersist
+    protected void onCreate() {
+        if (this.fechaMovimiento == null) {
+            this.fechaMovimiento = LocalDateTime.now();
+        }
+    }
 }
