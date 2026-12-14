@@ -27,7 +27,8 @@ public class GlobalExceptionHandler {
             ProveedorNoEncontradoException.class,
             IngresoNoEncontradoException.class,
             ServicioInstalacionNoEncontradoException.class,
-            CompatibilidadNoEncontradaException.class
+            CompatibilidadNoEncontradaException.class,
+            AuditoriaNoEncontradaException.class
     })
     public ResponseEntity<ApiErrorDto> manejarNoEncontrado(
             RuntimeException ex, HttpServletRequest request) {
@@ -43,7 +44,8 @@ public class GlobalExceptionHandler {
             StockInsuficienteException.class,
             CompatibilidadDuplicadaException.class,
             RucDuplicadoException.class,
-            ProveedorInactivoException.class
+            ProveedorInactivoException.class,
+            AuditoriaEstadoInvalidoException.class
     })
     public ResponseEntity<ApiErrorDto> manejarConflicto(
             RuntimeException ex, HttpServletRequest request) {
