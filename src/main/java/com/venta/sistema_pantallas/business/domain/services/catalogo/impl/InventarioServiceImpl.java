@@ -1,0 +1,133 @@
+package com.venta.sistema_pantallas.business.domain.services.catalogo.impl;
+
+import com.venta.sistema_pantallas.business.api.exceptions.ProductoPantallaNoEncontradoException;
+import com.venta.sistema_pantallas.business.api.exceptions.StockInsuficienteException;
+import com.venta.sistema_pantallas.business.data.entities.catalogo.MovimientoInventario;
+import com.venta.sistema_pantallas.business.data.entities.catalogo.ProductoPantalla;
+import com.venta.sistema_pantallas.business.data.entities.enums.TipoMovimiento;
+import com.venta.sistema_pantallas.business.data.entities.enums.TipoStock;
+import com.venta.sistema_pantallas.business.data.repositories.catalogo.MovimientoInventarioRepository;
+import com.venta.sistema_pantallas.business.data.repositories.catalogo.ProductoPantallaRepository;
+import com.venta.sistema_pantallas.business.domain.services.catalogo.InventarioService;
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import java.math.BigDecimal;
+import java.math.RoundingMode;
+import java.time.LocalDateTime;
+
+@Slf4j
+@Service
+@RequiredArgsConstructor
+public class InventarioServiceImpl implements InventarioService {
+
+
+    private final ProductoPantallaRepository productoRepository;
+    private final MovimientoInventarioRepository movimientoRepository;
+
+    @Override
+    @Transactional
+    public ProductoPantalla registrarIngreso(Long idProducto, int cantidad, BigDecimal costoUnitario, String referencia) {
+        validarCantidad(cantidad);
+        ProductoPantalla producto = bloquearProducto(idProducto);
+        producto.setCostoPromedioCompra(
+                calcularCostoPromedio(producto, cantidad, costoUnitario));
+
+        aplicarMovimiento(producto, cantidad, null, TipoStock.DISPONIBLE,
+                TipoMovimiento.INGRESO, costoUnitario, referencia, "Ingreso de mercadería");
+
+        return producto;
+    }
+
+    @Override
+    @Transactional
+    public void moverStock(Long idProducto, int cantidad, TipoStock origen, TipoStock destino, TipoMovimiento tipo, String referencia, String motivo) {
+        validarCantidad(cantidad);
+        if (origen == null && destino == null) {
+            throw new IllegalArgumentException("Un movimiento necesita origen o destino");
+        }
+        ProductoPantalla producto = bloquearProducto(idProducto);
+        aplicarMovimiento(producto, cantidad, origen, destino, tipo, null, referencia, motivo);
+    }
+
+    // ---------- métodos privados ----------
+
+    private ProductoPantalla bloquearProducto(Long idProducto) {
+        return productoRepository.buscarParaActualizar(idProducto)
+                .orElseThrow(() -> new ProductoPantallaNoEncontradoException(idProducto));
+    }
+
+    private void validarCantidad(int cantidad) {
+        if (cantidad <= 0) {
+            throw new IllegalArgumentException("La cantidad debe ser mayor que cero");
+        }
+    }
+
+    private void aplicarMovimiento(ProductoPantalla producto, int cantidad,
+                                   TipoStock origen, TipoStock destino,
+                                   TipoMovimiento tipo, BigDecimal costoUnitario,
+                                   String referencia, String motivo) {
+        if (origen != null) {
+            int actual = obtenerStock(producto, origen);
+            if (actual < cantidad) {
+                throw new StockInsuficienteException(producto.getSku(), origen, actual, cantidad);
+            }
+            cambiarStock(producto, origen, -cantidad);
+        }
+        if (destino != null) {
+            cambiarStock(producto, destino, cantidad);
+        }
+
+        productoRepository.save(producto);
+
+        movimientoRepository.save(MovimientoInventario.builder()
+                .producto(producto)
+                .tipoMovimiento(tipo)
+                .cantidad(cantidad)
+                .stockOrigen(origen)
+                .stockDestino(destino)
+                .costoUnitario(costoUnitario)
+                .fechaMovimiento(LocalDateTime.now())
+                .motivo(motivo)
+                .referencia(referencia)
+                .build());
+
+        log.info("Movimiento {} de {} unidad(es) del producto {}", tipo, cantidad, producto.getSku());
+    }
+
+    private int obtenerStock(ProductoPantalla producto, TipoStock tipo) {
+        return switch (tipo) {
+            case DISPONIBLE -> producto.getStockDisponible();
+            case CONDICION -> producto.getStockCondicion();
+            case CUARENTENA -> producto.getStockCuarentena();
+        };
+    }
+
+    private void cambiarStock(ProductoPantalla producto, TipoStock tipo, int delta) {
+        switch (tipo) {
+            case DISPONIBLE -> producto.setStockDisponible(producto.getStockDisponible() + delta);
+            case CONDICION -> producto.setStockCondicion(producto.getStockCondicion() + delta);
+            case CUARENTENA -> producto.setStockCuarentena(producto.getStockCuarentena() + delta);
+        }
+    }
+
+    private BigDecimal calcularCostoPromedio(ProductoPantalla producto, int cantidad,
+                                             BigDecimal costoNuevo) {
+        int stockPropio = producto.getStockDisponible() + producto.getStockCondicion();
+        BigDecimal costoActual = producto.getCostoPromedioCompra();
+
+        if (costoActual == null || stockPropio == 0) {
+            return costoNuevo.setScale(2, RoundingMode.HALF_UP);
+        }
+
+        BigDecimal valorActual = costoActual.multiply(BigDecimal.valueOf(stockPropio));
+        BigDecimal valorNuevo = costoNuevo.multiply(BigDecimal.valueOf(cantidad));
+
+        return valorActual.add(valorNuevo)
+                .divide(BigDecimal.valueOf(stockPropio + cantidad), 2, RoundingMode.HALF_UP);
+    }
+
+
+}

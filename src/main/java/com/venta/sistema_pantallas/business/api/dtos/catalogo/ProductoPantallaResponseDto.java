@@ -9,7 +9,7 @@ import java.math.BigDecimal;
 @Getter
 @Setter
 public class ProductoPantallaResponseDto {
-    private Long id;
+    private Long idProducto;
     private String sku;
     private String marca;
     private String nombreBase;
@@ -18,4 +18,6 @@ public class ProductoPantallaResponseDto {
     private BigDecimal precioVenta;
     private Integer stockDisponible;
     private Integer stockCondicion;
+    private Integer stockCuarentena;
+    private boolean estado;
 }

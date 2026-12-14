@@ -7,8 +7,10 @@ import lombok.*;
 import com.venta.sistema_pantallas.business.data.entities.enums.TipoStock;
 
 @Entity
-@Table(name = "detalles_auditoria")
-@NoArgsConstructor
+@Table(name = "detalles_auditoria",
+        uniqueConstraints = @UniqueConstraint(
+                name = "uk_detalle_auditoria",
+                columnNames = {"id_auditoria", "id_producto", "tipo_stock"}))
 @AllArgsConstructor
 @Builder
 @Getter
@@ -34,10 +36,10 @@ public class DetalleAuditoria {
     @Column(nullable = false)
     private Integer cantidadSistema;
 
-    @Column(nullable = false)
+    @Column
     private Integer cantidadFisica;
 
-    @Column(nullable = false)
+    @Column
     private Integer diferencia;
 
     @Column(length = 250)

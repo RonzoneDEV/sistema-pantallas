@@ -1,6 +1,6 @@
-
 package com.venta.sistema_pantallas.business.api.controllers.catalogo;
 
+import com.venta.sistema_pantallas.business.api.dtos.catalogo.ProductoFichaResponseDto;
 import com.venta.sistema_pantallas.business.api.dtos.catalogo.ProductoPantallaRequestDto;
 import com.venta.sistema_pantallas.business.api.dtos.catalogo.ProductoPantallaResponseDto;
 import com.venta.sistema_pantallas.business.domain.services.catalogo.ProductoPantallaService;
@@ -8,6 +8,7 @@ import com.venta.sistema_pantallas.business.domain.services.catalogo.ProductoPan
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 
+import org.springframework.data.domain.Page;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -19,36 +20,51 @@ import java.util.List;
 @RequiredArgsConstructor
 public class ProductoPantallaController {
 
+    private static final List<String> CAMPOS_ORDEN =
+            List.of("idProducto", "sku", "marca", "nombreBase", "precioVenta");
+
     private final ProductoPantallaService productoPantallaService;
 
     @GetMapping
-    public ResponseEntity<List<ProductoPantallaResponseDto>> listar() {
+    public ResponseEntity<List<ProductoPantallaResponseDto>> listar(
+            @RequestParam(defaultValue = "true") boolean estado
+    ) {
+        return ResponseEntity.ok(productoPantallaService.listar(estado));
+    }
 
-        List<ProductoPantallaResponseDto> productos = productoPantallaService.listar();
+    @GetMapping("/buscar")
+    public ResponseEntity<Page<ProductoFichaResponseDto>> buscar(
+            @RequestParam String texto,
+            @RequestParam(defaultValue = "true") boolean estado,
+            @RequestParam(defaultValue = "0") int pagina,
+            @RequestParam(defaultValue = "10") int tamanio,
+            @RequestParam(defaultValue = "nombreBase") String ordenarPor,
+            @RequestParam(defaultValue = "asc") String direccion
+    ) {
+        if (pagina < 0 || tamanio < 1 || tamanio > 100
+                || !CAMPOS_ORDEN.contains(ordenarPor)
+                || !List.of("asc", "desc").contains(direccion.toLowerCase())) {
+            return ResponseEntity.badRequest().build();
+        }
 
-        return ResponseEntity.ok(productos);
+        return ResponseEntity.ok(productoPantallaService.buscar(
+                texto, estado, pagina, tamanio, ordenarPor, direccion));
     }
 
     @GetMapping("/{id}")
     public ResponseEntity<ProductoPantallaResponseDto> buscarPorId(
             @PathVariable Long id
     ) {
-
-        ProductoPantallaResponseDto producto = productoPantallaService.buscarPorId(id);
-
-        return ResponseEntity.ok(producto);
+        return ResponseEntity.ok(productoPantallaService.buscarPorId(id));
     }
 
     @PostMapping
     public ResponseEntity<ProductoPantallaResponseDto> crear(
             @Valid @RequestBody ProductoPantallaRequestDto request
     ) {
-
-        ProductoPantallaResponseDto producto = productoPantallaService.crear(request);
-
         return ResponseEntity
                 .status(HttpStatus.CREATED)
-                .body(producto);
+                .body(productoPantallaService.crear(request));
     }
 
     @PutMapping("/{id}")
@@ -56,19 +72,22 @@ public class ProductoPantallaController {
             @PathVariable Long id,
             @Valid @RequestBody ProductoPantallaRequestDto request
     ) {
-
-        ProductoPantallaResponseDto producto = productoPantallaService.actualizar(id, request);
-
-        return ResponseEntity.ok(producto);
+        return ResponseEntity.ok(productoPantallaService.actualizar(id, request));
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> eliminar(
+    public ResponseEntity<Void> desactivar(
             @PathVariable Long id
     ) {
+        productoPantallaService.desactivar(id);
+        return ResponseEntity.noContent().build();
+    }
 
-        productoPantallaService.eliminar(id);
-
+    @PatchMapping("/{id}/activar")
+    public ResponseEntity<Void> activar(
+            @PathVariable Long id
+    ) {
+        productoPantallaService.activar(id);
         return ResponseEntity.noContent().build();
     }
 }

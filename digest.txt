@@ -1,0 +1,4492 @@
+Directory structure:
+└── sistema-pantallas/
+    ├── HELP.md
+    ├── mvnw
+    ├── mvnw.cmd
+    ├── pom.xml
+    ├── src/
+    │   ├── main/
+    │   │   ├── java/
+    │   │   │   └── com/
+    │   │   │       └── venta/
+    │   │   │           └── sistema_pantallas/
+    │   │   │               ├── SistemaPantallasApplication.java
+    │   │   │               └── business/
+    │   │   │                   ├── api/
+    │   │   │                   │   ├── controllers/
+    │   │   │                   │   │   ├── catalogo/
+    │   │   │                   │   │   │   ├── IngresoMercaderiaController.java
+    │   │   │                   │   │   │   ├── ModeloCompatibleController.java
+    │   │   │                   │   │   │   ├── ProductoCompatibilidadController.java
+    │   │   │                   │   │   │   ├── ProductoPantallaController.java
+    │   │   │                   │   │   │   ├── ProveedorController.java
+    │   │   │                   │   │   │   └── ServicioInstalacionController.java
+    │   │   │                   │   │   └── seguridad/
+    │   │   │                   │   │       └── ClienteController.java
+    │   │   │                   │   ├── dtos/
+    │   │   │                   │   │   ├── catalogo/
+    │   │   │                   │   │   │   ├── AsignarModeloRequestDto.java
+    │   │   │                   │   │   │   ├── DetalleIngresoRequestDto.java
+    │   │   │                   │   │   │   ├── DetalleIngresoResponseDto.java
+    │   │   │                   │   │   │   ├── IngresoMercaderiaRequestDto.java
+    │   │   │                   │   │   │   ├── IngresoMercaderiaResponseDto.java
+    │   │   │                   │   │   │   ├── ModeloCompatibleRequestDto.java
+    │   │   │                   │   │   │   ├── ModeloCompatibleResponseDto.java
+    │   │   │                   │   │   │   ├── ProductoCompatibilidadResponseDto.java
+    │   │   │                   │   │   │   ├── ProductoFichaResponseDto.java
+    │   │   │                   │   │   │   ├── ProductoPantallaRequestDto.java
+    │   │   │                   │   │   │   ├── ProductoPantallaResponseDto.java
+    │   │   │                   │   │   │   ├── ProveedorRequestDto.java
+    │   │   │                   │   │   │   ├── ProveedorResponseDto.java
+    │   │   │                   │   │   │   ├── ServicioInstalacionRequestDto.java
+    │   │   │                   │   │   │   └── ServicioInstalacionResponseDto.java
+    │   │   │                   │   │   └── seguridad/
+    │   │   │                   │   │       ├── ClienteRequestDto.java
+    │   │   │                   │   │       └── ClienteResponseDto.java
+    │   │   │                   │   └── exceptions/
+    │   │   │                   │       ├── ApiErrorDto.java
+    │   │   │                   │       ├── ClienteNoEncontradoException.java
+    │   │   │                   │       ├── CompatibilidadDuplicadaException.java
+    │   │   │                   │       ├── CompatibilidadNoEncontradaException.java
+    │   │   │                   │       ├── DniRucDuplicadoException.java
+    │   │   │                   │       ├── DocumentoDuplicadoException.java
+    │   │   │                   │       ├── GlobalExceptionHandler.java
+    │   │   │                   │       ├── IngresoNoEncontradoException.java
+    │   │   │                   │       ├── ProductoPantallaNoEncontradoException.java
+    │   │   │                   │       ├── ProductoRepetidoException.java
+    │   │   │                   │       ├── ProveedorInactivoException.java
+    │   │   │                   │       ├── ProveedorNoEncontradoException.java
+    │   │   │                   │       ├── RazonSocialDuplicadaException.java
+    │   │   │                   │       ├── RucDuplicadoException.java
+    │   │   │                   │       ├── ServicioInstalacionNoEncontradoException.java
+    │   │   │                   │       ├── SkuDuplicadoException.java
+    │   │   │                   │       └── StockInsuficienteException.java
+    │   │   │                   ├── data/
+    │   │   │                   │   ├── entities/
+    │   │   │                   │   │   ├── auditoria/
+    │   │   │                   │   │   │   ├── AuditoriaInventario.java
+    │   │   │                   │   │   │   └── DetalleAuditoria.java
+    │   │   │                   │   │   ├── catalogo/
+    │   │   │                   │   │   │   ├── DetalleIngreso.java
+    │   │   │                   │   │   │   ├── IngresoMercaderia.java
+    │   │   │                   │   │   │   ├── ModeloCompatible.java
+    │   │   │                   │   │   │   ├── MovimientoInventario.java
+    │   │   │                   │   │   │   ├── ProductoCompatibilidad.java
+    │   │   │                   │   │   │   ├── ProductoCompatibilidadId.java
+    │   │   │                   │   │   │   ├── ProductoPantalla.java
+    │   │   │                   │   │   │   ├── Proveedor.java
+    │   │   │                   │   │   │   └── ServicioInstalacion.java
+    │   │   │                   │   │   ├── comercial/
+    │   │   │                   │   │   │   └── Cliente.java
+    │   │   │                   │   │   └── enums/
+    │   │   │                   │   │       ├── CalidadPantalla.java
+    │   │   │                   │   │       ├── EstadoAuditoria.java
+    │   │   │                   │   │       ├── EstadoIngreso.java
+    │   │   │                   │   │       ├── NivelComplejidad.java
+    │   │   │                   │   │       ├── TipoCliente.java
+    │   │   │                   │   │       ├── TipoMovimiento.java
+    │   │   │                   │   │       └── TipoStock.java
+    │   │   │                   │   └── repositories/
+    │   │   │                   │       ├── auditoria/
+    │   │   │                   │       │   ├── AuditoriaInventarioRepository.java
+    │   │   │                   │       │   └── DetalleAuditoriaRepository.java
+    │   │   │                   │       ├── catalogo/
+    │   │   │                   │       │   ├── DetalleIngresoRepository.java
+    │   │   │                   │       │   ├── IngresoMercaderiaRepository.java
+    │   │   │                   │       │   ├── ModeloCompatibleRepository.java
+    │   │   │                   │       │   ├── MovimientoInventarioRepository.java
+    │   │   │                   │       │   ├── ProductoCompatibilidadRepository.java
+    │   │   │                   │       │   ├── ProductoPantallaRepository.java
+    │   │   │                   │       │   ├── ProveedorRepository.java
+    │   │   │                   │       │   └── ServicioInstalacionRepository.java
+    │   │   │                   │       └── seguridad/
+    │   │   │                   │           └── ClienteRepository.java
+    │   │   │                   └── domain/
+    │   │   │                       ├── mappers/
+    │   │   │                       │   ├── catalogo/
+    │   │   │                       │   │   ├── IngresoMercaderiaMapper.java
+    │   │   │                       │   │   ├── ModeloCompatibleMapper.java
+    │   │   │                       │   │   ├── ProductoCompatibilidadMapper.java
+    │   │   │                       │   │   └── ProductoPantallaMapper.java
+    │   │   │                       │   └── seguridad/
+    │   │   │                       │       └── ClienteMapper.java
+    │   │   │                       └── services/
+    │   │   │                           ├── catalogo/
+    │   │   │                           │   ├── IngresoMercaderiaService.java
+    │   │   │                           │   ├── InventarioService.java
+    │   │   │                           │   ├── ModeloCompatibleService.java
+    │   │   │                           │   ├── ProductoCompatibilidadService.java
+    │   │   │                           │   ├── ProductoPantallaService.java
+    │   │   │                           │   ├── ProveedorService.java
+    │   │   │                           │   ├── ServicioInstalacionService.java
+    │   │   │                           │   └── impl/
+    │   │   │                           │       ├── IngresoMercaderiaServiceImpl.java
+    │   │   │                           │       ├── InventarioServiceImpl.java
+    │   │   │                           │       ├── ModeloCompatibleServiceImpl.java
+    │   │   │                           │       ├── ProductoCompatibilidadServiceImpl.java
+    │   │   │                           │       ├── ProductoPantallaServiceImpl.java
+    │   │   │                           │       ├── ProveedorServiceImpl.java
+    │   │   │                           │       └── ServicioInstalacionServiceImpl.java
+    │   │   │                           └── seguridad/
+    │   │   │                               ├── ClienteService.java
+    │   │   │                               └── impl/
+    │   │   │                                   └── ClienteServiceImpl.java
+    │   │   └── resources/
+    │   │       └── application.yaml
+    │   └── test/
+    │       └── java/
+    │           └── com/
+    │               └── venta/
+    │                   └── sistema_pantallas/
+    │                       └── SistemaPantallasApplicationTests.java
+    └── .mvn/
+        └── wrapper/
+            └── maven-wrapper.properties
+
+================================================
+FILE: HELP.md
+================================================
+# Read Me First
+The following was discovered as part of building this project:
+
+* The original package name 'com.venta.sistema-pantallas' is invalid and this project uses 'com.venta.sistema_pantallas' instead.
+
+# Getting Started
+
+### Reference Documentation
+For further reference, please consider the following sections:
+
+* [Official Apache Maven documentation](https://maven.apache.org/guides/index.html)
+* [Spring Boot Maven Plugin Reference Guide](https://docs.spring.io/spring-boot/4.1.2/maven-plugin)
+* [Create an OCI image](https://docs.spring.io/spring-boot/4.1.2/maven-plugin/build-image.html)
+* [Spring Web](https://docs.spring.io/spring-boot/4.1.2/reference/web/servlet.html)
+* [Spring Data JPA](https://docs.spring.io/spring-boot/4.1.2/reference/data/sql.html#data.sql.jpa-and-spring-data)
+* [Validation](https://docs.spring.io/spring-boot/4.1.2/reference/io/validation.html)
+* [Spring Boot DevTools](https://docs.spring.io/spring-boot/4.1.2/reference/using/devtools.html)
+
+### Guides
+The following guides illustrate how to use some features concretely:
+
+* [Building a RESTful Web Service](https://spring.io/guides/gs/rest-service/)
+* [Serving Web Content with Spring MVC](https://spring.io/guides/gs/serving-web-content/)
+* [Building REST services with Spring](https://spring.io/guides/tutorials/rest/)
+* [Accessing data with MySQL](https://spring.io/guides/gs/accessing-data-mysql/)
+* [Accessing Data with JPA](https://spring.io/guides/gs/accessing-data-jpa/)
+* [Validation](https://spring.io/guides/gs/validating-form-input/)
+
+### Maven Parent overrides
+
+Due to Maven's design, elements are inherited from the parent POM to the project POM.
+While most of the inheritance is fine, it also inherits unwanted elements like `<license>` and `<developers>` from the parent.
+To prevent this, the project POM contains empty overrides for these elements.
+If you manually switch to a different parent and actually want the inheritance, you need to remove those overrides.
+
+
+
+
+================================================
+FILE: mvnw
+================================================
+#!/bin/sh
+# ----------------------------------------------------------------------------
+# Licensed to the Apache Software Foundation (ASF) under one
+# or more contributor license agreements.  See the NOTICE file
+# distributed with this work for additional information
+# regarding copyright ownership.  The ASF licenses this file
+# to you under the Apache License, Version 2.0 (the
+# "License"); you may not use this file except in compliance
+# with the License.  You may obtain a copy of the License at
+#
+#    http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing,
+# software distributed under the License is distributed on an
+# "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY
+# KIND, either express or implied.  See the License for the
+# specific language governing permissions and limitations
+# under the License.
+# ----------------------------------------------------------------------------
+
+# ----------------------------------------------------------------------------
+# Apache Maven Wrapper startup batch script, version 3.3.4
+#
+# Optional ENV vars
+# -----------------
+#   JAVA_HOME - location of a JDK home dir, required when download maven via java source
+#   MVNW_REPOURL - repo url base for downloading maven distribution
+#   MVNW_USERNAME/MVNW_PASSWORD - user and password for downloading maven
+#   MVNW_VERBOSE - true: enable verbose log; debug: trace the mvnw script; others: silence the output
+# ----------------------------------------------------------------------------
+
+set -euf
+[ "${MVNW_VERBOSE-}" != debug ] || set -x
+
+# OS specific support.
+native_path() { printf %s\\n "$1"; }
+case "$(uname)" in
+CYGWIN* | MINGW*)
+  [ -z "${JAVA_HOME-}" ] || JAVA_HOME="$(cygpath --unix "$JAVA_HOME")"
+  native_path() { cygpath --path --windows "$1"; }
+  ;;
+esac
+
+# set JAVACMD and JAVACCMD
+set_java_home() {
+  # For Cygwin and MinGW, ensure paths are in Unix format before anything is touched
+  if [ -n "${JAVA_HOME-}" ]; then
+    if [ -x "$JAVA_HOME/jre/sh/java" ]; then
+      # IBM's JDK on AIX uses strange locations for the executables
+      JAVACMD="$JAVA_HOME/jre/sh/java"
+      JAVACCMD="$JAVA_HOME/jre/sh/javac"
+    else
+      JAVACMD="$JAVA_HOME/bin/java"
+      JAVACCMD="$JAVA_HOME/bin/javac"
+
+      if [ ! -x "$JAVACMD" ] || [ ! -x "$JAVACCMD" ]; then
+        echo "The JAVA_HOME environment variable is not defined correctly, so mvnw cannot run." >&2
+        echo "JAVA_HOME is set to \"$JAVA_HOME\", but \"\$JAVA_HOME/bin/java\" or \"\$JAVA_HOME/bin/javac\" does not exist." >&2
+        return 1
+      fi
+    fi
+  else
+    JAVACMD="$(
+      'set' +e
+      'unset' -f command 2>/dev/null
+      'command' -v java
+    )" || :
+    JAVACCMD="$(
+      'set' +e
+      'unset' -f command 2>/dev/null
+      'command' -v javac
+    )" || :
+
+    if [ ! -x "${JAVACMD-}" ] || [ ! -x "${JAVACCMD-}" ]; then
+      echo "The java/javac command does not exist in PATH nor is JAVA_HOME set, so mvnw cannot run." >&2
+      return 1
+    fi
+  fi
+}
+
+# hash string like Java String::hashCode
+hash_string() {
+  str="${1:-}" h=0
+  while [ -n "$str" ]; do
+    char="${str%"${str#?}"}"
+    h=$(((h * 31 + $(LC_CTYPE=C printf %d "'$char")) % 4294967296))
+    str="${str#?}"
+  done
+  printf %x\\n $h
+}
+
+verbose() { :; }
+[ "${MVNW_VERBOSE-}" != true ] || verbose() { printf %s\\n "${1-}"; }
+
+die() {
+  printf %s\\n "$1" >&2
+  exit 1
+}
+
+trim() {
+  # MWRAPPER-139:
+  #   Trims trailing and leading whitespace, carriage returns, tabs, and linefeeds.
+  #   Needed for removing poorly interpreted newline sequences when running in more
+  #   exotic environments such as mingw bash on Windows.
+  printf "%s" "${1}" | tr -d '[:space:]'
+}
+
+scriptDir="$(dirname "$0")"
+scriptName="$(basename "$0")"
+
+# parse distributionUrl and optional distributionSha256Sum, requires .mvn/wrapper/maven-wrapper.properties
+while IFS="=" read -r key value; do
+  case "${key-}" in
+  distributionUrl) distributionUrl=$(trim "${value-}") ;;
+  distributionSha256Sum) distributionSha256Sum=$(trim "${value-}") ;;
+  esac
+done <"$scriptDir/.mvn/wrapper/maven-wrapper.properties"
+[ -n "${distributionUrl-}" ] || die "cannot read distributionUrl property in $scriptDir/.mvn/wrapper/maven-wrapper.properties"
+
+case "${distributionUrl##*/}" in
+maven-mvnd-*bin.*)
+  MVN_CMD=mvnd.sh _MVNW_REPO_PATTERN=/maven/mvnd/
+  case "${PROCESSOR_ARCHITECTURE-}${PROCESSOR_ARCHITEW6432-}:$(uname -a)" in
+  *AMD64:CYGWIN* | *AMD64:MINGW*) distributionPlatform=windows-amd64 ;;
+  :Darwin*x86_64) distributionPlatform=darwin-amd64 ;;
+  :Darwin*arm64) distributionPlatform=darwin-aarch64 ;;
+  :Linux*x86_64*) distributionPlatform=linux-amd64 ;;
+  *)
+    echo "Cannot detect native platform for mvnd on $(uname)-$(uname -m), use pure java version" >&2
+    distributionPlatform=linux-amd64
+    ;;
+  esac
+  distributionUrl="${distributionUrl%-bin.*}-$distributionPlatform.zip"
+  ;;
+maven-mvnd-*) MVN_CMD=mvnd.sh _MVNW_REPO_PATTERN=/maven/mvnd/ ;;
+*) MVN_CMD="mvn${scriptName#mvnw}" _MVNW_REPO_PATTERN=/org/apache/maven/ ;;
+esac
+
+# apply MVNW_REPOURL and calculate MAVEN_HOME
+# maven home pattern: ~/.m2/wrapper/dists/{apache-maven-<version>,maven-mvnd-<version>-<platform>}/<hash>
+[ -z "${MVNW_REPOURL-}" ] || distributionUrl="$MVNW_REPOURL$_MVNW_REPO_PATTERN${distributionUrl#*"$_MVNW_REPO_PATTERN"}"
+distributionUrlName="${distributionUrl##*/}"
+distributionUrlNameMain="${distributionUrlName%.*}"
+distributionUrlNameMain="${distributionUrlNameMain%-bin}"
+MAVEN_USER_HOME="${MAVEN_USER_HOME:-${HOME}/.m2}"
+MAVEN_HOME="${MAVEN_USER_HOME}/wrapper/dists/${distributionUrlNameMain-}/$(hash_string "$distributionUrl")"
+
+exec_maven() {
+  unset MVNW_VERBOSE MVNW_USERNAME MVNW_PASSWORD MVNW_REPOURL || :
+  exec "$MAVEN_HOME/bin/$MVN_CMD" "$@" || die "cannot exec $MAVEN_HOME/bin/$MVN_CMD"
+}
+
+if [ -d "$MAVEN_HOME" ]; then
+  verbose "found existing MAVEN_HOME at $MAVEN_HOME"
+  exec_maven "$@"
+fi
+
+case "${distributionUrl-}" in
+*?-bin.zip | *?maven-mvnd-?*-?*.zip) ;;
+*) die "distributionUrl is not valid, must match *-bin.zip or maven-mvnd-*.zip, but found '${distributionUrl-}'" ;;
+esac
+
+# prepare tmp dir
+if TMP_DOWNLOAD_DIR="$(mktemp -d)" && [ -d "$TMP_DOWNLOAD_DIR" ]; then
+  clean() { rm -rf -- "$TMP_DOWNLOAD_DIR"; }
+  trap clean HUP INT TERM EXIT
+else
+  die "cannot create temp dir"
+fi
+
+mkdir -p -- "${MAVEN_HOME%/*}"
+
+# Download and Install Apache Maven
+verbose "Couldn't find MAVEN_HOME, downloading and installing it ..."
+verbose "Downloading from: $distributionUrl"
+verbose "Downloading to: $TMP_DOWNLOAD_DIR/$distributionUrlName"
+
+# select .zip or .tar.gz
+if ! command -v unzip >/dev/null; then
+  distributionUrl="${distributionUrl%.zip}.tar.gz"
+  distributionUrlName="${distributionUrl##*/}"
+fi
+
+# verbose opt
+__MVNW_QUIET_WGET=--quiet __MVNW_QUIET_CURL=--silent __MVNW_QUIET_UNZIP=-q __MVNW_QUIET_TAR=''
+[ "${MVNW_VERBOSE-}" != true ] || __MVNW_QUIET_WGET='' __MVNW_QUIET_CURL='' __MVNW_QUIET_UNZIP='' __MVNW_QUIET_TAR=v
+
+# normalize http auth
+case "${MVNW_PASSWORD:+has-password}" in
+'') MVNW_USERNAME='' MVNW_PASSWORD='' ;;
+has-password) [ -n "${MVNW_USERNAME-}" ] || MVNW_USERNAME='' MVNW_PASSWORD='' ;;
+esac
+
+if [ -z "${MVNW_USERNAME-}" ] && command -v wget >/dev/null; then
+  verbose "Found wget ... using wget"
+  wget ${__MVNW_QUIET_WGET:+"$__MVNW_QUIET_WGET"} "$distributionUrl" -O "$TMP_DOWNLOAD_DIR/$distributionUrlName" || die "wget: Failed to fetch $distributionUrl"
+elif [ -z "${MVNW_USERNAME-}" ] && command -v curl >/dev/null; then
+  verbose "Found curl ... using curl"
+  curl ${__MVNW_QUIET_CURL:+"$__MVNW_QUIET_CURL"} -f -L -o "$TMP_DOWNLOAD_DIR/$distributionUrlName" "$distributionUrl" || die "curl: Failed to fetch $distributionUrl"
+elif set_java_home; then
+  verbose "Falling back to use Java to download"
+  javaSource="$TMP_DOWNLOAD_DIR/Downloader.java"
+  targetZip="$TMP_DOWNLOAD_DIR/$distributionUrlName"
+  cat >"$javaSource" <<-END
+	public class Downloader extends java.net.Authenticator
+	{
+	  protected java.net.PasswordAuthentication getPasswordAuthentication()
+	  {
+	    return new java.net.PasswordAuthentication( System.getenv( "MVNW_USERNAME" ), System.getenv( "MVNW_PASSWORD" ).toCharArray() );
+	  }
+	  public static void main( String[] args ) throws Exception
+	  {
+	    setDefault( new Downloader() );
+	    java.nio.file.Files.copy( java.net.URI.create( args[0] ).toURL().openStream(), java.nio.file.Paths.get( args[1] ).toAbsolutePath().normalize() );
+	  }
+	}
+	END
+  # For Cygwin/MinGW, switch paths to Windows format before running javac and java
+  verbose " - Compiling Downloader.java ..."
+  "$(native_path "$JAVACCMD")" "$(native_path "$javaSource")" || die "Failed to compile Downloader.java"
+  verbose " - Running Downloader.java ..."
+  "$(native_path "$JAVACMD")" -cp "$(native_path "$TMP_DOWNLOAD_DIR")" Downloader "$distributionUrl" "$(native_path "$targetZip")"
+fi
+
+# If specified, validate the SHA-256 sum of the Maven distribution zip file
+if [ -n "${distributionSha256Sum-}" ]; then
+  distributionSha256Result=false
+  if [ "$MVN_CMD" = mvnd.sh ]; then
+    echo "Checksum validation is not supported for maven-mvnd." >&2
+    echo "Please disable validation by removing 'distributionSha256Sum' from your maven-wrapper.properties." >&2
+    exit 1
+  elif command -v sha256sum >/dev/null; then
+    if echo "$distributionSha256Sum  $TMP_DOWNLOAD_DIR/$distributionUrlName" | sha256sum -c - >/dev/null 2>&1; then
+      distributionSha256Result=true
+    fi
+  elif command -v shasum >/dev/null; then
+    if echo "$distributionSha256Sum  $TMP_DOWNLOAD_DIR/$distributionUrlName" | shasum -a 256 -c >/dev/null 2>&1; then
+      distributionSha256Result=true
+    fi
+  else
+    echo "Checksum validation was requested but neither 'sha256sum' or 'shasum' are available." >&2
+    echo "Please install either command, or disable validation by removing 'distributionSha256Sum' from your maven-wrapper.properties." >&2
+    exit 1
+  fi
+  if [ $distributionSha256Result = false ]; then
+    echo "Error: Failed to validate Maven distribution SHA-256, your Maven distribution might be compromised." >&2
+    echo "If you updated your Maven version, you need to update the specified distributionSha256Sum property." >&2
+    exit 1
+  fi
+fi
+
+# unzip and move
+if command -v unzip >/dev/null; then
+  unzip ${__MVNW_QUIET_UNZIP:+"$__MVNW_QUIET_UNZIP"} "$TMP_DOWNLOAD_DIR/$distributionUrlName" -d "$TMP_DOWNLOAD_DIR" || die "failed to unzip"
+else
+  tar xzf${__MVNW_QUIET_TAR:+"$__MVNW_QUIET_TAR"} "$TMP_DOWNLOAD_DIR/$distributionUrlName" -C "$TMP_DOWNLOAD_DIR" || die "failed to untar"
+fi
+
+# Find the actual extracted directory name (handles snapshots where filename != directory name)
+actualDistributionDir=""
+
+# First try the expected directory name (for regular distributions)
+if [ -d "$TMP_DOWNLOAD_DIR/$distributionUrlNameMain" ]; then
+  if [ -f "$TMP_DOWNLOAD_DIR/$distributionUrlNameMain/bin/$MVN_CMD" ]; then
+    actualDistributionDir="$distributionUrlNameMain"
+  fi
+fi
+
+# If not found, search for any directory with the Maven executable (for snapshots)
+if [ -z "$actualDistributionDir" ]; then
+  # enable globbing to iterate over items
+  set +f
+  for dir in "$TMP_DOWNLOAD_DIR"/*; do
+    if [ -d "$dir" ]; then
+      if [ -f "$dir/bin/$MVN_CMD" ]; then
+        actualDistributionDir="$(basename "$dir")"
+        break
+      fi
+    fi
+  done
+  set -f
+fi
+
+if [ -z "$actualDistributionDir" ]; then
+  verbose "Contents of $TMP_DOWNLOAD_DIR:"
+  verbose "$(ls -la "$TMP_DOWNLOAD_DIR")"
+  die "Could not find Maven distribution directory in extracted archive"
+fi
+
+verbose "Found extracted Maven distribution directory: $actualDistributionDir"
+printf %s\\n "$distributionUrl" >"$TMP_DOWNLOAD_DIR/$actualDistributionDir/mvnw.url"
+mv -- "$TMP_DOWNLOAD_DIR/$actualDistributionDir" "$MAVEN_HOME" || [ -d "$MAVEN_HOME" ] || die "fail to move MAVEN_HOME"
+
+clean || :
+exec_maven "$@"
+
+
+
+================================================
+FILE: mvnw.cmd
+================================================
+<# : batch portion
+@REM ----------------------------------------------------------------------------
+@REM Licensed to the Apache Software Foundation (ASF) under one
+@REM or more contributor license agreements.  See the NOTICE file
+@REM distributed with this work for additional information
+@REM regarding copyright ownership.  The ASF licenses this file
+@REM to you under the Apache License, Version 2.0 (the
+@REM "License"); you may not use this file except in compliance
+@REM with the License.  You may obtain a copy of the License at
+@REM
+@REM    http://www.apache.org/licenses/LICENSE-2.0
+@REM
+@REM Unless required by applicable law or agreed to in writing,
+@REM software distributed under the License is distributed on an
+@REM "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY
+@REM KIND, either express or implied.  See the License for the
+@REM specific language governing permissions and limitations
+@REM under the License.
+@REM ----------------------------------------------------------------------------
+
+@REM ----------------------------------------------------------------------------
+@REM Apache Maven Wrapper startup batch script, version 3.3.4
+@REM
+@REM Optional ENV vars
+@REM   MVNW_REPOURL - repo url base for downloading maven distribution
+@REM   MVNW_USERNAME/MVNW_PASSWORD - user and password for downloading maven
+@REM   MVNW_VERBOSE - true: enable verbose log; others: silence the output
+@REM ----------------------------------------------------------------------------
+
+@IF "%__MVNW_ARG0_NAME__%"=="" (SET __MVNW_ARG0_NAME__=%~nx0)
+@SET __MVNW_CMD__=
+@SET __MVNW_ERROR__=
+@SET __MVNW_PSMODULEP_SAVE=%PSModulePath%
+@SET PSModulePath=
+@FOR /F "usebackq tokens=1* delims==" %%A IN (`powershell -noprofile "& {$scriptDir='%~dp0'; $script='%__MVNW_ARG0_NAME__%'; icm -ScriptBlock ([Scriptblock]::Create((Get-Content -Raw '%~f0'))) -NoNewScope}"`) DO @(
+  IF "%%A"=="MVN_CMD" (set __MVNW_CMD__=%%B) ELSE IF "%%B"=="" (echo %%A) ELSE (echo %%A=%%B)
+)
+@SET PSModulePath=%__MVNW_PSMODULEP_SAVE%
+@SET __MVNW_PSMODULEP_SAVE=
+@SET __MVNW_ARG0_NAME__=
+@SET MVNW_USERNAME=
+@SET MVNW_PASSWORD=
+@IF NOT "%__MVNW_CMD__%"=="" ("%__MVNW_CMD__%" %*)
+@echo Cannot start maven from wrapper >&2 && exit /b 1
+@GOTO :EOF
+: end batch / begin powershell #>
+
+$ErrorActionPreference = "Stop"
+if ($env:MVNW_VERBOSE -eq "true") {
+  $VerbosePreference = "Continue"
+}
+
+# calculate distributionUrl, requires .mvn/wrapper/maven-wrapper.properties
+$distributionUrl = (Get-Content -Raw "$scriptDir/.mvn/wrapper/maven-wrapper.properties" | ConvertFrom-StringData).distributionUrl
+if (!$distributionUrl) {
+  Write-Error "cannot read distributionUrl property in $scriptDir/.mvn/wrapper/maven-wrapper.properties"
+}
+
+switch -wildcard -casesensitive ( $($distributionUrl -replace '^.*/','') ) {
+  "maven-mvnd-*" {
+    $USE_MVND = $true
+    $distributionUrl = $distributionUrl -replace '-bin\.[^.]*$',"-windows-amd64.zip"
+    $MVN_CMD = "mvnd.cmd"
+    break
+  }
+  default {
+    $USE_MVND = $false
+    $MVN_CMD = $script -replace '^mvnw','mvn'
+    break
+  }
+}
+
+# apply MVNW_REPOURL and calculate MAVEN_HOME
+# maven home pattern: ~/.m2/wrapper/dists/{apache-maven-<version>,maven-mvnd-<version>-<platform>}/<hash>
+if ($env:MVNW_REPOURL) {
+  $MVNW_REPO_PATTERN = if ($USE_MVND -eq $False) { "/org/apache/maven/" } else { "/maven/mvnd/" }
+  $distributionUrl = "$env:MVNW_REPOURL$MVNW_REPO_PATTERN$($distributionUrl -replace "^.*$MVNW_REPO_PATTERN",'')"
+}
+$distributionUrlName = $distributionUrl -replace '^.*/',''
+$distributionUrlNameMain = $distributionUrlName -replace '\.[^.]*$','' -replace '-bin$',''
+
+$MAVEN_M2_PATH = "$HOME/.m2"
+if ($env:MAVEN_USER_HOME) {
+  $MAVEN_M2_PATH = "$env:MAVEN_USER_HOME"
+}
+
+if (-not (Test-Path -Path $MAVEN_M2_PATH)) {
+    New-Item -Path $MAVEN_M2_PATH -ItemType Directory | Out-Null
+}
+
+$MAVEN_WRAPPER_DISTS = $null
+if ((Get-Item $MAVEN_M2_PATH).Target[0] -eq $null) {
+  $MAVEN_WRAPPER_DISTS = "$MAVEN_M2_PATH/wrapper/dists"
+} else {
+  $MAVEN_WRAPPER_DISTS = (Get-Item $MAVEN_M2_PATH).Target[0] + "/wrapper/dists"
+}
+
+$MAVEN_HOME_PARENT = "$MAVEN_WRAPPER_DISTS/$distributionUrlNameMain"
+$MAVEN_HOME_NAME = ([System.Security.Cryptography.SHA256]::Create().ComputeHash([byte[]][char[]]$distributionUrl) | ForEach-Object {$_.ToString("x2")}) -join ''
+$MAVEN_HOME = "$MAVEN_HOME_PARENT/$MAVEN_HOME_NAME"
+
+if (Test-Path -Path "$MAVEN_HOME" -PathType Container) {
+  Write-Verbose "found existing MAVEN_HOME at $MAVEN_HOME"
+  Write-Output "MVN_CMD=$MAVEN_HOME/bin/$MVN_CMD"
+  exit $?
+}
+
+if (! $distributionUrlNameMain -or ($distributionUrlName -eq $distributionUrlNameMain)) {
+  Write-Error "distributionUrl is not valid, must end with *-bin.zip, but found $distributionUrl"
+}
+
+# prepare tmp dir
+$TMP_DOWNLOAD_DIR_HOLDER = New-TemporaryFile
+$TMP_DOWNLOAD_DIR = New-Item -Itemtype Directory -Path "$TMP_DOWNLOAD_DIR_HOLDER.dir"
+$TMP_DOWNLOAD_DIR_HOLDER.Delete() | Out-Null
+trap {
+  if ($TMP_DOWNLOAD_DIR.Exists) {
+    try { Remove-Item $TMP_DOWNLOAD_DIR -Recurse -Force | Out-Null }
+    catch { Write-Warning "Cannot remove $TMP_DOWNLOAD_DIR" }
+  }
+}
+
+New-Item -Itemtype Directory -Path "$MAVEN_HOME_PARENT" -Force | Out-Null
+
+# Download and Install Apache Maven
+Write-Verbose "Couldn't find MAVEN_HOME, downloading and installing it ..."
+Write-Verbose "Downloading from: $distributionUrl"
+Write-Verbose "Downloading to: $TMP_DOWNLOAD_DIR/$distributionUrlName"
+
+$webclient = New-Object System.Net.WebClient
+if ($env:MVNW_USERNAME -and $env:MVNW_PASSWORD) {
+  $webclient.Credentials = New-Object System.Net.NetworkCredential($env:MVNW_USERNAME, $env:MVNW_PASSWORD)
+}
+[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
+$webclient.DownloadFile($distributionUrl, "$TMP_DOWNLOAD_DIR/$distributionUrlName") | Out-Null
+
+# If specified, validate the SHA-256 sum of the Maven distribution zip file
+$distributionSha256Sum = (Get-Content -Raw "$scriptDir/.mvn/wrapper/maven-wrapper.properties" | ConvertFrom-StringData).distributionSha256Sum
+if ($distributionSha256Sum) {
+  if ($USE_MVND) {
+    Write-Error "Checksum validation is not supported for maven-mvnd. `nPlease disable validation by removing 'distributionSha256Sum' from your maven-wrapper.properties."
+  }
+  Import-Module $PSHOME\Modules\Microsoft.PowerShell.Utility -Function Get-FileHash
+  if ((Get-FileHash "$TMP_DOWNLOAD_DIR/$distributionUrlName" -Algorithm SHA256).Hash.ToLower() -ne $distributionSha256Sum) {
+    Write-Error "Error: Failed to validate Maven distribution SHA-256, your Maven distribution might be compromised. If you updated your Maven version, you need to update the specified distributionSha256Sum property."
+  }
+}
+
+# unzip and move
+Expand-Archive "$TMP_DOWNLOAD_DIR/$distributionUrlName" -DestinationPath "$TMP_DOWNLOAD_DIR" | Out-Null
+
+# Find the actual extracted directory name (handles snapshots where filename != directory name)
+$actualDistributionDir = ""
+
+# First try the expected directory name (for regular distributions)
+$expectedPath = Join-Path "$TMP_DOWNLOAD_DIR" "$distributionUrlNameMain"
+$expectedMvnPath = Join-Path "$expectedPath" "bin/$MVN_CMD"
+if ((Test-Path -Path $expectedPath -PathType Container) -and (Test-Path -Path $expectedMvnPath -PathType Leaf)) {
+  $actualDistributionDir = $distributionUrlNameMain
+}
+
+# If not found, search for any directory with the Maven executable (for snapshots)
+if (!$actualDistributionDir) {
+  Get-ChildItem -Path "$TMP_DOWNLOAD_DIR" -Directory | ForEach-Object {
+    $testPath = Join-Path $_.FullName "bin/$MVN_CMD"
+    if (Test-Path -Path $testPath -PathType Leaf) {
+      $actualDistributionDir = $_.Name
+    }
+  }
+}
+
+if (!$actualDistributionDir) {
+  Write-Error "Could not find Maven distribution directory in extracted archive"
+}
+
+Write-Verbose "Found extracted Maven distribution directory: $actualDistributionDir"
+Rename-Item -Path "$TMP_DOWNLOAD_DIR/$actualDistributionDir" -NewName $MAVEN_HOME_NAME | Out-Null
+try {
+  Move-Item -Path "$TMP_DOWNLOAD_DIR/$MAVEN_HOME_NAME" -Destination $MAVEN_HOME_PARENT | Out-Null
+} catch {
+  if (! (Test-Path -Path "$MAVEN_HOME" -PathType Container)) {
+    Write-Error "fail to move MAVEN_HOME"
+  }
+} finally {
+  try { Remove-Item $TMP_DOWNLOAD_DIR -Recurse -Force | Out-Null }
+  catch { Write-Warning "Cannot remove $TMP_DOWNLOAD_DIR" }
+}
+
+Write-Output "MVN_CMD=$MAVEN_HOME/bin/$MVN_CMD"
+
+
+
+================================================
+FILE: pom.xml
+================================================
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+	<parent>
+		<groupId>org.springframework.boot</groupId>
+		<artifactId>spring-boot-starter-parent</artifactId>
+		<version>4.1.2</version>
+		<relativePath/> <!-- lookup parent from repository -->
+	</parent>
+	<groupId>com.venta</groupId>
+	<artifactId>sistema-pantallas</artifactId>
+	<version>0.0.1-SNAPSHOT</version>
+	<name/>
+	<description/>
+	<url/>
+	<licenses>
+		<license/>
+	</licenses>
+	<developers>
+		<developer/>
+	</developers>
+	<scm>
+		<connection/>
+		<developerConnection/>
+		<tag/>
+		<url/>
+	</scm>
+	<properties>
+		<java.version>25</java.version>
+	</properties>
+	<dependencies>
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-data-jpa</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-validation</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-webmvc</artifactId>
+		</dependency>
+
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-devtools</artifactId>
+			<scope>runtime</scope>
+			<optional>true</optional>
+		</dependency>
+		<dependency>
+			<groupId>com.mysql</groupId>
+			<artifactId>mysql-connector-j</artifactId>
+			<scope>runtime</scope>
+		</dependency>
+		<dependency>
+			<groupId>org.projectlombok</groupId>
+			<artifactId>lombok</artifactId>
+			<optional>true</optional>
+		</dependency>
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-data-jpa-test</artifactId>
+			<scope>test</scope>
+		</dependency>
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-validation-test</artifactId>
+			<scope>test</scope>
+		</dependency>
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-webmvc-test</artifactId>
+			<scope>test</scope>
+		</dependency>
+        <!-- Map Struct -->
+        <dependency>
+            <groupId>org.mapstruct</groupId>
+            <artifactId>mapstruct</artifactId>
+            <version>1.6.3</version>
+            <scope>compile</scope>
+        </dependency>
+
+	</dependencies>
+
+	<build>
+		<plugins>
+			<plugin>
+				<groupId>org.springframework.boot</groupId>
+				<artifactId>spring-boot-maven-plugin</artifactId>
+			</plugin>
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-compiler-plugin</artifactId>
+				<executions>
+					<execution>
+						<id>default-compile</id>
+						<phase>compile</phase>
+						<goals>
+							<goal>compile</goal>
+						</goals>
+						<configuration>
+							<annotationProcessorPaths>
+								<path>
+									<groupId>org.projectlombok</groupId>
+									<artifactId>lombok</artifactId>
+								</path>
+                                <path>
+                                    <groupId>org.projectlombok</groupId>
+                                    <artifactId>lombok-mapstruct-binding</artifactId>
+                                    <version>0.2.0</version>
+                                </path>
+                                <path>
+                                    <groupId>org.mapstruct</groupId>
+                                    <artifactId>mapstruct-processor</artifactId>
+                                    <version>1.6.3</version>
+                                </path>
+							</annotationProcessorPaths>
+						</configuration>
+					</execution>
+					<execution>
+						<id>default-testCompile</id>
+						<phase>test-compile</phase>
+						<goals>
+							<goal>testCompile</goal>
+						</goals>
+						<configuration>
+							<annotationProcessorPaths>
+								<path>
+									<groupId>org.projectlombok</groupId>
+									<artifactId>lombok</artifactId>
+								</path>
+							</annotationProcessorPaths>
+						</configuration>
+					</execution>
+				</executions>
+			</plugin>
+		</plugins>
+	</build>
+
+</project>
+
+
+
+================================================
+FILE: src/main/java/com/venta/sistema_pantallas/SistemaPantallasApplication.java
+================================================
+package com.venta.sistema_pantallas;
+
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+
+@SpringBootApplication
+public class SistemaPantallasApplication {
+
+	public static void main(String[] args) {
+		SpringApplication.run(SistemaPantallasApplication.class, args);
+	}
+
+}
+
+
+
+================================================
+FILE: src/main/java/com/venta/sistema_pantallas/business/api/controllers/catalogo/IngresoMercaderiaController.java
+================================================
+package com.venta.sistema_pantallas.business.api.controllers.catalogo;
+
+import com.venta.sistema_pantallas.business.api.dtos.catalogo.IngresoMercaderiaRequestDto;
+import com.venta.sistema_pantallas.business.api.dtos.catalogo.IngresoMercaderiaResponseDto;
+import com.venta.sistema_pantallas.business.domain.services.catalogo.IngresoMercaderiaService;
+import jakarta.validation.Valid;
+import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
+
+@RestController
+@RequestMapping("/api/v1/ingresos-mercaderia")
+@RequiredArgsConstructor
+public class IngresoMercaderiaController {
+
+    private final IngresoMercaderiaService ingresoService;
+
+    @PostMapping
+    public ResponseEntity<IngresoMercaderiaResponseDto> registrar(
+            @Valid @RequestBody IngresoMercaderiaRequestDto request) {
+        return ResponseEntity.status(HttpStatus.CREATED)
+                .body(ingresoService.registrar(request));
+    }
+
+    @GetMapping
+    public ResponseEntity<List<IngresoMercaderiaResponseDto>> listar() {
+        return ResponseEntity.ok(ingresoService.listar());
+    }
+
+    @GetMapping("/{id}")
+    public ResponseEntity<IngresoMercaderiaResponseDto> buscarPorId(@PathVariable Long id) {
+        return ResponseEntity.ok(ingresoService.buscarPorId(id));
+    }
+}
+
+
+
+================================================
+FILE: src/main/java/com/venta/sistema_pantallas/business/api/controllers/catalogo/ModeloCompatibleController.java
+================================================
+package com.venta.sistema_pantallas.business.api.controllers.catalogo;
+
+import com.venta.sistema_pantallas.business.api.dtos.catalogo.ModeloCompatibleRequestDto;
+import com.venta.sistema_pantallas.business.api.dtos.catalogo.ModeloCompatibleResponseDto;
+import com.venta.sistema_pantallas.business.domain.services.catalogo.ModeloCompatibleService;
+import jakarta.validation.Valid;
+import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
+
+@RestController
+@RequestMapping("/api/v1/modelos-compatibles")
+@RequiredArgsConstructor
+public class ModeloCompatibleController {
+
+    private final ModeloCompatibleService service;
+
+    @GetMapping
+    public ResponseEntity<List<ModeloCompatibleResponseDto>> listar(){
+
+        List<ModeloCompatibleResponseDto> modelos = service.listarTodos();
+        return ResponseEntity.ok(modelos);
+    }
+
+    @GetMapping("/{id}")
+    public ResponseEntity<ModeloCompatibleResponseDto> buscarPorId(
+            @PathVariable Long id
+    ){
+        ModeloCompatibleResponseDto modelo = service.buscarPorId(id);
+        return ResponseEntity.ok(modelo);
+    }
+
+    @PostMapping
+    public ResponseEntity<ModeloCompatibleResponseDto> crear(
+            @Valid @RequestBody ModeloCompatibleRequestDto request
+    ){
+        ModeloCompatibleResponseDto modelo = service.registrar(request);
+        return ResponseEntity
+                .status(HttpStatus.CREATED)
+                .body(modelo);
+    }
+}
+
+
+
+================================================
+FILE: src/main/java/com/venta/sistema_pantallas/business/api/controllers/catalogo/ProductoCompatibilidadController.java
+================================================
+package com.venta.sistema_pantallas.business.api.controllers.catalogo;
+
+import com.venta.sistema_pantallas.business.api.dtos.catalogo.AsignarModeloRequestDto;
+import com.venta.sistema_pantallas.business.api.dtos.catalogo.ProductoCompatibilidadResponseDto;
+import com.venta.sistema_pantallas.business.domain.services.catalogo.ProductoCompatibilidadService;
+import jakarta.validation.Valid;
+import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
+
+@RestController
+@RequestMapping("/api/v1/productos-pantalla/{idProducto}/modelos")
+@RequiredArgsConstructor
+public class ProductoCompatibilidadController {
+
+    private final ProductoCompatibilidadService service;
+
+    @GetMapping
+    public ResponseEntity<List<ProductoCompatibilidadResponseDto>> listar(@PathVariable Long idProducto) {
+        return ResponseEntity.ok(service.listarPorProducto(idProducto));
+    }
+
+    @PostMapping
+    public ResponseEntity<ProductoCompatibilidadResponseDto> asignar(
+            @PathVariable Long idProducto,
+            @Valid @RequestBody AsignarModeloRequestDto request) {
+        return ResponseEntity.status(HttpStatus.CREATED).body(service.asignar(idProducto, request));
+    }
+
+    @DeleteMapping("/{idModelo}")
+    public ResponseEntity<Void> quitar(@PathVariable Long idProducto, @PathVariable Long idModelo) {
+        service.quitar(idProducto, idModelo);
+        return ResponseEntity.noContent().build();
+    }
+}
+
+
+
+================================================
+FILE: src/main/java/com/venta/sistema_pantallas/business/api/controllers/catalogo/ProductoPantallaController.java
+================================================
+package com.venta.sistema_pantallas.business.api.controllers.catalogo;
+
+import com.venta.sistema_pantallas.business.api.dtos.catalogo.ProductoFichaResponseDto;
+import com.venta.sistema_pantallas.business.api.dtos.catalogo.ProductoPantallaRequestDto;
+import com.venta.sistema_pantallas.business.api.dtos.catalogo.ProductoPantallaResponseDto;
+import com.venta.sistema_pantallas.business.domain.services.catalogo.ProductoPantallaService;
+
+import jakarta.validation.Valid;
+import lombok.RequiredArgsConstructor;
+
+import org.springframework.data.domain.Page;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
+
+@RestController
+@RequestMapping("/api/v1/productos-pantalla")
+@RequiredArgsConstructor
+public class ProductoPantallaController {
+
+    private static final List<String> CAMPOS_ORDEN =
+            List.of("idProducto", "sku", "marca", "nombreBase", "precioVenta");
+
+    private final ProductoPantallaService productoPantallaService;
+
+    @GetMapping
+    public ResponseEntity<List<ProductoPantallaResponseDto>> listar(
+            @RequestParam(defaultValue = "true") boolean estado
+    ) {
+        return ResponseEntity.ok(productoPantallaService.listar(estado));
+    }
+
+    @GetMapping("/buscar")
+    public ResponseEntity<Page<ProductoFichaResponseDto>> buscar(
+            @RequestParam String texto,
+            @RequestParam(defaultValue = "true") boolean estado,
+            @RequestParam(defaultValue = "0") int pagina,
+            @RequestParam(defaultValue = "10") int tamanio,
+            @RequestParam(defaultValue = "nombreBase") String ordenarPor,
+            @RequestParam(defaultValue = "asc") String direccion
+    ) {
+        if (pagina < 0 || tamanio < 1 || tamanio > 100
+                || !CAMPOS_ORDEN.contains(ordenarPor)
+                || !List.of("asc", "desc").contains(direccion.toLowerCase())) {
+            return ResponseEntity.badRequest().build();
+        }
+
+        return ResponseEntity.ok(productoPantallaService.buscar(
+                texto, estado, pagina, tamanio, ordenarPor, direccion));
+    }
+
+    @GetMapping("/{id}")
+    public ResponseEntity<ProductoPantallaResponseDto> buscarPorId(
+            @PathVariable Long id
+    ) {
+        return ResponseEntity.ok(productoPantallaService.buscarPorId(id));
+    }
+
+    @PostMapping
+    public ResponseEntity<ProductoPantallaResponseDto> crear(
+            @Valid @RequestBody ProductoPantallaRequestDto request
+    ) {
+        return ResponseEntity
+                .status(HttpStatus.CREATED)
+                .body(productoPantallaService.crear(request));
+    }
+
+    @PutMapping("/{id}")
+    public ResponseEntity<ProductoPantallaResponseDto> actualizar(
+            @PathVariable Long id,
+            @Valid @RequestBody ProductoPantallaRequestDto request
+    ) {
+        return ResponseEntity.ok(productoPantallaService.actualizar(id, request));
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> desactivar(
+            @PathVariable Long id
+    ) {
+        productoPantallaService.desactivar(id);
+        return ResponseEntity.noContent().build();
+    }
+
+    @PatchMapping("/{id}/activar")
+    public ResponseEntity<Void> activar(
+            @PathVariable Long id
+    ) {
+        productoPantallaService.activar(id);
+        return ResponseEntity.noContent().build();
+    }
+}
+
+
+================================================
+FILE: src/main/java/com/venta/sistema_pantallas/business/api/controllers/catalogo/ProveedorController.java
+================================================
+package com.venta.sistema_pantallas.business.api.controllers.catalogo;
+
+import com.venta.sistema_pantallas.business.api.dtos.catalogo.ProveedorRequestDto;
+import com.venta.sistema_pantallas.business.api.dtos.catalogo.ProveedorResponseDto;
+import com.venta.sistema_pantallas.business.domain.services.catalogo.ProveedorService;
+import jakarta.validation.Valid;
+import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
+
+@RestController
+@RequestMapping("/api/v1/proveedores")
+@RequiredArgsConstructor
+public class ProveedorController {
+
+    private static final List<String> CAMPOS_ORDEN = List.of("idProveedor", "razonSocial", "ruc");
+
+    private final ProveedorService proveedorService;
+
+    @PostMapping
+    public ResponseEntity<ProveedorResponseDto> registrar(
+            @Valid @RequestBody ProveedorRequestDto request) {
+        return ResponseEntity.status(HttpStatus.CREATED)
+                .body(proveedorService.registrar(request));
+    }
+
+    @GetMapping
+    public ResponseEntity<List<ProveedorResponseDto>> listar(
+            @RequestParam(defaultValue = "true") boolean estado
+    ) {
+        return ResponseEntity.ok(proveedorService.listar(estado));
+    }
+
+    @GetMapping("/{id}")
+    public ResponseEntity<ProveedorResponseDto> buscarPorId(@PathVariable Long id) {
+        return ResponseEntity.ok(proveedorService.buscarPorId(id));
+    }
+
+    @PutMapping("/{id}")
+    public ResponseEntity<ProveedorResponseDto> actualizar(
+            @PathVariable Long id,
+            @Valid @RequestBody ProveedorRequestDto request) {
+        return ResponseEntity.ok(proveedorService.actualizar(id, request));
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> desactivar(@PathVariable Long id) {
+        proveedorService.desactivar(id);
+        return ResponseEntity.noContent().build();
+    }
+
+    @PatchMapping("/{id}/activar")
+    public ResponseEntity<Void> activar(@PathVariable Long id) {
+        proveedorService.activar(id);
+        return ResponseEntity.noContent().build();
+    }
+
+    @GetMapping("/buscar-razon-social")
+    public ResponseEntity<List<ProveedorResponseDto>> buscarPorRazonSocial(
+            @RequestParam(defaultValue = "true") boolean estado,
+            @RequestParam String razonSocial) {
+        return ResponseEntity.ok(proveedorService.buscarPorRazonSocial(razonSocial,estado));
+    }
+
+
+
+    @GetMapping("/paginado")
+    public ResponseEntity<Page<ProveedorResponseDto>> listarPaginado(
+            @RequestParam(defaultValue = "true") boolean estado,
+            @RequestParam(defaultValue = "0") int pagina,
+            @RequestParam(defaultValue = "5") int tamanio,
+            @RequestParam(defaultValue = "idProveedor") String ordenarPor,
+            @RequestParam(defaultValue = "asc") String direccion) {
+
+        if (parametrosInvalidos(pagina, tamanio, ordenarPor, direccion)) {
+            return ResponseEntity.badRequest().build();
+        }
+        return ResponseEntity.ok(
+                proveedorService.listarPaginado(estado,pagina, tamanio, ordenarPor, direccion));
+    }
+
+    @GetMapping("/buscar-avanzado")
+    public ResponseEntity<Page<ProveedorResponseDto>> buscarAvanzado(
+            @RequestParam String texto,
+            @RequestParam(defaultValue = "0") int pagina,
+            @RequestParam(defaultValue = "5") int tamanio,
+            @RequestParam(defaultValue = "idProveedor") String ordenarPor,
+            @RequestParam(defaultValue = "true") boolean estado,
+            @RequestParam(defaultValue = "asc") String direccion) {
+
+        if (parametrosInvalidos(pagina, tamanio, ordenarPor, direccion)) {
+            return ResponseEntity.badRequest().build();
+        }
+        return ResponseEntity.ok(
+                proveedorService.buscarAvanzado(texto,estado, pagina, tamanio, ordenarPor, direccion));
+    }
+
+    private boolean parametrosInvalidos(int pagina, int tamanio, String ordenarPor, String direccion) {
+        return pagina < 0
+                || tamanio < 1 || tamanio > 100
+                || !CAMPOS_ORDEN.contains(ordenarPor)
+                || !List.of("asc", "desc").contains(direccion.toLowerCase());
+    }
+}
+
+
+
+================================================
+FILE: src/main/java/com/venta/sistema_pantallas/business/api/controllers/catalogo/ServicioInstalacionController.java
+================================================
+package com.venta.sistema_pantallas.business.api.controllers.catalogo;
+
+import com.venta.sistema_pantallas.business.api.dtos.catalogo.ServicioInstalacionRequestDto;
+import com.venta.sistema_pantallas.business.api.dtos.catalogo.ServicioInstalacionResponseDto;
+import com.venta.sistema_pantallas.business.data.entities.enums.NivelComplejidad;
+import com.venta.sistema_pantallas.business.domain.services.catalogo.ServicioInstalacionService;
+import jakarta.validation.Valid;
+import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
+
+@RestController
+@RequestMapping("/api/v1/servicios-instalacion")
+@RequiredArgsConstructor
+public class ServicioInstalacionController {
+
+    private final ServicioInstalacionService servicioService;
+
+    @PostMapping
+    public ResponseEntity<ServicioInstalacionResponseDto> registrar(
+            @Valid @RequestBody ServicioInstalacionRequestDto request) {
+        return ResponseEntity.status(HttpStatus.CREATED).body(servicioService.registrar(request));
+    }
+
+    @GetMapping
+    public ResponseEntity<List<ServicioInstalacionResponseDto>> listar(
+            @RequestParam(required = false) NivelComplejidad nivel,
+            @RequestParam(defaultValue = "true") boolean estado) {
+        return ResponseEntity.ok(servicioService.listar(nivel, estado));
+    }
+
+    @GetMapping("/{id}")
+    public ResponseEntity<ServicioInstalacionResponseDto> buscarPorId(@PathVariable Long id) {
+        return ResponseEntity.ok(servicioService.buscarPorId(id));
+    }
+
+    @PutMapping("/{id}")
+    public ResponseEntity<ServicioInstalacionResponseDto> actualizar(
+            @PathVariable Long id, @Valid @RequestBody ServicioInstalacionRequestDto request) {
+        return ResponseEntity.ok(servicioService.actualizar(id, request));
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> desactivar(@PathVariable Long id) {
+        servicioService.desactivar(id);
+        return ResponseEntity.noContent().build();
+    }
+
+    @PatchMapping("/{id}/activar")
+    public ResponseEntity<Void> activar(@PathVariable Long id) {
+        servicioService.activar(id);
+        return ResponseEntity.noContent().build();
+    }
+}
+
+
+
+================================================
+FILE: src/main/java/com/venta/sistema_pantallas/business/api/controllers/seguridad/ClienteController.java
+================================================
+package com.venta.sistema_pantallas.business.api.controllers.seguridad;
+
+import com.venta.sistema_pantallas.business.api.dtos.seguridad.ClienteRequestDto;
+import com.venta.sistema_pantallas.business.api.dtos.seguridad.ClienteResponseDto;
+import com.venta.sistema_pantallas.business.domain.services.seguridad.ClienteService;
+import jakarta.validation.Valid;
+import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
+
+@RestController
+@RequestMapping("/api/v1/clientes")
+@RequiredArgsConstructor
+public class ClienteController {
+
+    private final ClienteService clienteService;
+
+    @GetMapping
+    public ResponseEntity<List<ClienteResponseDto>> listar() {
+        List<ClienteResponseDto> clientes = clienteService.listar();
+        return ResponseEntity.ok(clientes);
+    }
+
+    @GetMapping("/{id}")
+    public ResponseEntity<ClienteResponseDto> buscarPorId(
+            @PathVariable Integer id
+    ) {
+        ClienteResponseDto cliente = clienteService.buscarPorId(id);
+        return ResponseEntity.ok(cliente);
+    }
+
+    @GetMapping("/buscar")
+    public ResponseEntity<List<ClienteResponseDto>> buscarPorRazonSocial(
+            @RequestParam String razonSocial
+    ) {
+        List<ClienteResponseDto> clientes = clienteService.buscarPorRazonSocial(razonSocial);
+        return ResponseEntity.ok(clientes);
+    }
+
+    @PostMapping
+    public ResponseEntity<ClienteResponseDto> crear(
+            @Valid @RequestBody ClienteRequestDto clienteRequestDto
+    ) {
+        ClienteResponseDto clienteResponseDto = clienteService.crear(clienteRequestDto);
+        return ResponseEntity
+                .status(HttpStatus.CREATED)
+                .body(clienteResponseDto);
+    }
+
+    @PutMapping("/{id}")
+    public ResponseEntity<ClienteResponseDto> actualizar(
+            @PathVariable Integer id,
+            @Valid @RequestBody ClienteRequestDto clienteRequestDto
+    ) {
+        ClienteResponseDto clienteResponseDto = clienteService.actualizar(id, clienteRequestDto);
+        return ResponseEntity.ok(clienteResponseDto);
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> eliminar(
+            @PathVariable Integer id
+    ) {
+        clienteService.eliminar(id);
+        return ResponseEntity.noContent().build();
+    }
+}
+
+
+
+================================================
+FILE: src/main/java/com/venta/sistema_pantallas/business/api/dtos/catalogo/AsignarModeloRequestDto.java
+================================================
+package com.venta.sistema_pantallas.business.api.dtos.catalogo;
+
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
+
+public record AsignarModeloRequestDto(
+        @NotBlank(message = "El nombre del modelo es obligatorio")
+        @Size(max = 60, message = "MÃ¡ximo 60 caracteres")
+        String nombreModelo
+) {}
+
+
+
+================================================
+FILE: src/main/java/com/venta/sistema_pantallas/business/api/dtos/catalogo/DetalleIngresoRequestDto.java
+================================================
+package com.venta.sistema_pantallas.business.api.dtos.catalogo;
+
+import jakarta.validation.constraints.DecimalMin;
+import jakarta.validation.constraints.Digits;
+import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.NotNull;
+
+import java.math.BigDecimal;
+
+public record DetalleIngresoRequestDto(
+        @NotNull(message = "El producto es obligatorio")
+        Long idProducto,
+
+        @NotNull(message = "La cantidad es obligatoria")
+        @Min(value = 1, message = "La cantidad debe ser al menos 1")
+        Integer cantidad,
+
+        @NotNull(message = "El costo unitario es obligatorio")
+        @DecimalMin(value = "0.01", message = "El costo debe ser mayor que cero")
+        @Digits(integer = 8, fraction = 2, message = "Hasta 8 enteros y 2 decimales")
+        BigDecimal costoUnitario
+) {}
+
+
+================================================
+FILE: src/main/java/com/venta/sistema_pantallas/business/api/dtos/catalogo/DetalleIngresoResponseDto.java
+================================================
+package com.venta.sistema_pantallas.business.api.dtos.catalogo;
+
+import java.math.BigDecimal;
+
+public record DetalleIngresoResponseDto(
+        Long idProducto, String sku, String nombreBase,
+        Integer cantidad, BigDecimal costoUnitario, BigDecimal subtotal
+) {}
+
+
+================================================
+FILE: src/main/java/com/venta/sistema_pantallas/business/api/dtos/catalogo/IngresoMercaderiaRequestDto.java
+================================================
+package com.venta.sistema_pantallas.business.api.dtos.catalogo;
+
+import jakarta.validation.Valid;
+import jakarta.validation.constraints.*;
+
+import java.time.LocalDate;
+import java.util.List;
+
+public record IngresoMercaderiaRequestDto(
+        @NotNull(message = "El proveedor es obligatorio")
+        Long idProveedor,
+
+        @NotBlank(message = "El tipo de documento es obligatorio")
+        @Size(max = 30)
+        String tipoDocumento,
+
+        @NotBlank(message = "El nÃºmero de documento es obligatorio")
+        @Size(max = 40)
+        String numeroDocumento,
+
+        @NotNull(message = "La fecha es obligatoria")
+        @PastOrPresent(message = "La fecha no puede ser futura")
+        LocalDate fechaIngreso,
+
+        @Size(max = 250)
+        String observacion,
+
+        @NotEmpty(message = "Debe registrar al menos un producto")
+        @Valid
+        List<DetalleIngresoRequestDto> detalles
+) {
+}
+
+
+
+================================================
+FILE: src/main/java/com/venta/sistema_pantallas/business/api/dtos/catalogo/IngresoMercaderiaResponseDto.java
+================================================
+package com.venta.sistema_pantallas.business.api.dtos.catalogo;
+
+import com.venta.sistema_pantallas.business.data.entities.enums.EstadoIngreso;
+
+import java.math.BigDecimal;
+import java.time.LocalDate;
+import java.util.List;
+
+public record IngresoMercaderiaResponseDto(
+        Long idIngreso, Long idProveedor, String razonSocial,
+        String tipoDocumento, String numeroDocumento, LocalDate fechaIngreso,
+        BigDecimal total, String observacion, EstadoIngreso estado,
+        List<DetalleIngresoResponseDto> detalles
+) {}
+
+
+================================================
+FILE: src/main/java/com/venta/sistema_pantallas/business/api/dtos/catalogo/ModeloCompatibleRequestDto.java
+================================================
+package com.venta.sistema_pantallas.business.api.dtos.catalogo;
+
+
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
+import lombok.*;
+
+@Setter
+@Getter
+@AllArgsConstructor
+@NoArgsConstructor
+@Builder
+public class ModeloCompatibleRequestDto {
+
+    @NotBlank(message = "El nombre del modelo es obligatorio")
+    @Size(max = 60, message = "El nombre no puede superar los 60 caracteres")
+    private String nombreModelo;
+}
+
+
+
+================================================
+FILE: src/main/java/com/venta/sistema_pantallas/business/api/dtos/catalogo/ModeloCompatibleResponseDto.java
+================================================
+package com.venta.sistema_pantallas.business.api.dtos.catalogo;
+
+
+import lombok.*;
+
+@Setter
+@Getter
+@AllArgsConstructor
+@NoArgsConstructor
+@Builder
+public class ModeloCompatibleResponseDto {
+    private Long idModelo;
+    private String nombreModelo;
+}
+
+
+
+================================================
+FILE: src/main/java/com/venta/sistema_pantallas/business/api/dtos/catalogo/ProductoCompatibilidadResponseDto.java
+================================================
+package com.venta.sistema_pantallas.business.api.dtos.catalogo;
+
+
+import lombok.Builder;
+import lombok.Getter;
+import lombok.Setter;
+
+@Setter
+@Getter
+@Builder
+public class ProductoCompatibilidadResponseDto {
+
+    private Long idProducto;
+    private String skuProducto;
+    private Long idModelo;
+    private String nombreModelo;
+
+}
+
+
+
+================================================
+FILE: src/main/java/com/venta/sistema_pantallas/business/api/dtos/catalogo/ProductoFichaResponseDto.java
+================================================
+package com.venta.sistema_pantallas.business.api.dtos.catalogo;
+
+import com.venta.sistema_pantallas.business.data.entities.enums.CalidadPantalla;
+
+import java.math.BigDecimal;
+import java.util.List;
+
+public record ProductoFichaResponseDto(
+        Long idProducto, String sku, String marca, String nombreBase,
+        CalidadPantalla calidad, boolean tieneMarco, BigDecimal precioVenta,
+        Integer stockDisponible, Integer stockCondicion,
+        List<String> modelosCompatibles
+) {}
+
+
+
+================================================
+FILE: src/main/java/com/venta/sistema_pantallas/business/api/dtos/catalogo/ProductoPantallaRequestDto.java
+================================================
+package com.venta.sistema_pantallas.business.api.dtos.catalogo;
+import com.venta.sistema_pantallas.business.data.entities.enums.CalidadPantalla;
+import jakarta.validation.constraints.*;
+import lombok.*;
+import java.math.BigDecimal;
+
+@NoArgsConstructor
+@AllArgsConstructor
+@Builder
+@Getter
+@Setter
+public class ProductoPantallaRequestDto {
+    @NotBlank(message = "El SKU es obligatorio")
+    @Size(max = 30, message = "El SKU no debe superar los 30 caracteres")
+    private String sku;
+
+    @NotBlank(message = "La marca es obligatoria")
+    @Size(max = 60, message = "La marca no debe superar los 60 caracteres")
+    private String marca;
+
+    @NotBlank(message = "El nombre base es obligatorio")
+    @Size(max = 120, message = "El nombre base no debe superar los 120 caracteres")
+    private String nombreBase;
+
+    @NotNull(message = "La calidad de la pantalla es obligatoria")
+    private CalidadPantalla calidad;
+
+    private boolean tieneMarco;
+
+    @NotNull(message = "El precio de venta es obligatorio")
+    @DecimalMin(value = "0.01", message = "El precio debe ser mayor que cero")
+    @Digits(integer = 8, fraction = 2, message = "El precio admite hasta 8 dÃ­gitos enteros y 2 decimales")
+    private BigDecimal precioVenta;
+
+
+}
+
+
+
+================================================
+FILE: src/main/java/com/venta/sistema_pantallas/business/api/dtos/catalogo/ProductoPantallaResponseDto.java
+================================================
+package com.venta.sistema_pantallas.business.api.dtos.catalogo;
+import com.venta.sistema_pantallas.business.data.entities.enums.CalidadPantalla;
+import lombok.*;
+import java.math.BigDecimal;
+
+@NoArgsConstructor
+@AllArgsConstructor
+@Builder
+@Getter
+@Setter
+public class ProductoPantallaResponseDto {
+    private Long idProducto;
+    private String sku;
+    private String marca;
+    private String nombreBase;
+    private CalidadPantalla calidad;
+    private boolean tieneMarco;
+    private BigDecimal precioVenta;
+    private Integer stockDisponible;
+    private Integer stockCondicion;
+    private Integer stockCuarentena;
+    private boolean estado;
+}
+
+
+================================================
+FILE: src/main/java/com/venta/sistema_pantallas/business/api/dtos/catalogo/ProveedorRequestDto.java
+================================================
+package com.venta.sistema_pantallas.business.api.dtos.catalogo;
+
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Pattern;
+import jakarta.validation.constraints.Size;
+
+public record ProveedorRequestDto(
+        @NotBlank(message = "La razÃ³n social es obligatoria")
+        @Size(max = 120, message = "MÃ¡ximo 120 caracteres")
+        String razonSocial,
+
+        @NotBlank(message = "El RUC es obligatorio")
+        @Pattern(regexp = "\\d{11}", message = "El RUC debe tener 11 dÃ­gitos")
+        String ruc,
+
+        @Size(max = 20, message = "MÃ¡ximo 20 caracteres")
+        String telefono,
+
+        @Size(max = 150, message = "MÃ¡ximo 150 caracteres")
+        String direccion,
+
+        @Email(message = "El correo no tiene un formato vÃ¡lido")
+        @Size(max = 100, message = "MÃ¡ximo 100 caracteres")
+        String correo
+) {
+}
+
+
+
+================================================
+FILE: src/main/java/com/venta/sistema_pantallas/business/api/dtos/catalogo/ProveedorResponseDto.java
+================================================
+package com.venta.sistema_pantallas.business.api.dtos.catalogo;
+
+public record ProveedorResponseDto(
+        Long idProveedor,
+        String razonSocial,
+        String ruc,
+        String telefono,
+        String direccion,
+        String correo,
+        boolean estado
+) {
+}
+
+
+
+================================================
+FILE: src/main/java/com/venta/sistema_pantallas/business/api/dtos/catalogo/ServicioInstalacionRequestDto.java
+================================================
+package com.venta.sistema_pantallas.business.api.dtos.catalogo;
+
+import com.venta.sistema_pantallas.business.data.entities.enums.NivelComplejidad;
+import jakarta.validation.constraints.*;
+
+import java.math.BigDecimal;
+
+public record ServicioInstalacionRequestDto(
+        @NotBlank(message = "El nombre es obligatorio")
+        @Size(max = 100, message = "MÃ¡ximo 100 caracteres")
+        String nombre,
+
+        @NotNull(message = "El nivel de complejidad es obligatorio")
+        NivelComplejidad nivelComplejidad,
+
+        @Size(max = 200, message = "MÃ¡ximo 200 caracteres")
+        String descripcion,
+
+        @NotNull(message = "El precio es obligatorio")
+        @DecimalMin(value = "0.01", message = "El precio debe ser mayor que cero")
+        @Digits(integer = 8, fraction = 2, message = "Hasta 8 enteros y 2 decimales")
+        BigDecimal precio
+) {}
+
+
+================================================
+FILE: src/main/java/com/venta/sistema_pantallas/business/api/dtos/catalogo/ServicioInstalacionResponseDto.java
+================================================
+package com.venta.sistema_pantallas.business.api.dtos.catalogo;
+
+import com.venta.sistema_pantallas.business.data.entities.enums.NivelComplejidad;
+
+import java.math.BigDecimal;
+
+public record ServicioInstalacionResponseDto(
+        Long idServicio, String nombre, NivelComplejidad nivelComplejidad,
+        String descripcion, BigDecimal precio, boolean estado
+) {}
+
+
+================================================
+FILE: src/main/java/com/venta/sistema_pantallas/business/api/dtos/seguridad/ClienteRequestDto.java
+================================================
+package com.venta.sistema_pantallas.business.api.dtos.seguridad;
+
+import com.venta.sistema_pantallas.business.data.entities.enums.TipoCliente;
+import jakarta.validation.constraints.*;
+import lombok.*;
+
+import java.math.BigDecimal;
+
+@Getter
+@Setter
+@NoArgsConstructor
+@AllArgsConstructor
+@Builder
+public class ClienteRequestDto {
+
+    @NotBlank(message = "La razÃ³n social es obligatoria")
+    @Size(max = 250, message = "La razÃ³n social no puede superar los 250 caracteres")
+    private String razonSocial;
+
+    @Size(min = 8, max = 11, message = "El DNI o RUC debe tener entre 8 y 11 dÃ­gitos")
+    @Pattern(regexp = "^[0-9]*$", message = "El DNI o RUC solo debe contener nÃºmeros")
+    private String dniRuc;
+
+    @Size(max = 9, message = "El telÃ©fono no puede superar los 9 dÃ­gitos")
+    @Pattern(regexp = "^9[0-9]{8}$", message = "El telÃ©fono solo debe contener 9 nÃºmeros y empezar con 9")
+    private String telefono;
+
+    @NotBlank(message = "La direcciÃ³n es obligatoria")
+    @Size(max = 200, message = "La direcciÃ³n no puede superar los 200 caracteres")
+    private String direccion;
+
+    @NotNull(message = "El tipo de cliente es obligatorio")
+    private TipoCliente tipoCliente;
+
+    @Builder.Default
+    private Boolean esCredito = false;
+
+    @NotNull(message = "El lÃ­mite de crÃ©dito es obligatorio")
+    @DecimalMin(value = "0.00", message = "El lÃ­mite de crÃ©dito no puede ser negativo")
+    @Digits(integer = 8, fraction = 2, message = "Formato de lÃ­mite de crÃ©dito invÃ¡lido.")
+    @Builder.Default
+    private BigDecimal limiteCredito = BigDecimal.ZERO;
+}
+
+
+================================================
+FILE: src/main/java/com/venta/sistema_pantallas/business/api/dtos/seguridad/ClienteResponseDto.java
+================================================
+package com.venta.sistema_pantallas.business.api.dtos.seguridad;
+
+import com.venta.sistema_pantallas.business.data.entities.enums.TipoCliente;
+import lombok.*;
+
+import java.math.BigDecimal;
+
+@Getter
+@Setter
+@NoArgsConstructor
+@AllArgsConstructor
+@Builder
+public class ClienteResponseDto {
+
+    private Integer id;
+    private String razonSocial;
+    private String dniRuc;
+    private String telefono;
+    private String direccion;
+    private TipoCliente tipoCliente;
+    private Boolean esCredito;
+    private BigDecimal limiteCredito;
+    private Boolean estado;
+}
+
+
+================================================
+FILE: src/main/java/com/venta/sistema_pantallas/business/api/exceptions/ApiErrorDto.java
+================================================
+package com.venta.sistema_pantallas.business.api.exceptions;
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+
+import java.time.LocalDateTime;
+import java.util.Map;
+
+@Getter
+@AllArgsConstructor
+public class ApiErrorDto {
+
+    private LocalDateTime timestamp;
+    private int status;
+    private String error;
+    private String message;
+    private String path;
+    private Map<String, String> detalles;
+}
+
+
+
+================================================
+FILE: src/main/java/com/venta/sistema_pantallas/business/api/exceptions/ClienteNoEncontradoException.java
+================================================
+package com.venta.sistema_pantallas.business.api.exceptions;
+
+public class ClienteNoEncontradoException extends RuntimeException {
+
+    public ClienteNoEncontradoException(Integer id) {
+        super("No se encontrÃ³ el cliente con ID: " + id);
+    }
+
+    public ClienteNoEncontradoException(String mensaje) {
+        super(mensaje);
+    }
+}
+
+
+================================================
+FILE: src/main/java/com/venta/sistema_pantallas/business/api/exceptions/CompatibilidadDuplicadaException.java
+================================================
+package com.venta.sistema_pantallas.business.api.exceptions;
+
+public class CompatibilidadDuplicadaException extends RuntimeException {
+    public CompatibilidadDuplicadaException(String sku, String modelo) {
+        super("El producto " + sku + " ya tiene asignado el modelo " + modelo);
+    }
+}
+
+
+
+================================================
+FILE: src/main/java/com/venta/sistema_pantallas/business/api/exceptions/CompatibilidadNoEncontradaException.java
+================================================
+package com.venta.sistema_pantallas.business.api.exceptions;
+
+public class CompatibilidadNoEncontradaException extends RuntimeException {
+    public CompatibilidadNoEncontradaException(Long idProducto, Long idModelo) {
+        super("El producto " + idProducto + " no tiene asignado el modelo " + idModelo);
+    }
+}
+
+
+
+================================================
+FILE: src/main/java/com/venta/sistema_pantallas/business/api/exceptions/DniRucDuplicadoException.java
+================================================
+package com.venta.sistema_pantallas.business.api.exceptions;
+
+public class DniRucDuplicadoException extends RuntimeException {
+
+    public DniRucDuplicadoException(String dniRuc) {
+        super("Ya existe un cliente registrado con el DNI/RUC: " + dniRuc);
+    }
+}
+
+
+================================================
+FILE: src/main/java/com/venta/sistema_pantallas/business/api/exceptions/DocumentoDuplicadoException.java
+================================================
+package com.venta.sistema_pantallas.business.api.exceptions;
+
+public class DocumentoDuplicadoException extends RuntimeException {
+    public DocumentoDuplicadoException(String tipo, String numero) {
+        super("Ya se registrÃ³ el documento " + tipo + " " + numero + " para este proveedor");
+    }
+}
+
+
+
+================================================
+FILE: src/main/java/com/venta/sistema_pantallas/business/api/exceptions/GlobalExceptionHandler.java
+================================================
+package com.venta.sistema_pantallas.business.api.exceptions;
+
+import jakarta.servlet.http.HttpServletRequest;
+import lombok.extern.slf4j.Slf4j;
+
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.http.converter.HttpMessageNotReadableException;
+import org.springframework.validation.FieldError;
+import org.springframework.web.bind.MethodArgumentNotValidException;
+import org.springframework.web.bind.annotation.ExceptionHandler;
+import org.springframework.web.bind.annotation.RestControllerAdvice;
+import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
+
+import java.time.LocalDateTime;
+import java.util.HashMap;
+import java.util.Map;
+
+@Slf4j
+@RestControllerAdvice
+public class GlobalExceptionHandler {
+
+    // ---------- 404: algo que se busca no existe ----------
+    @ExceptionHandler({
+            ProductoPantallaNoEncontradoException.class,
+            ClienteNoEncontradoException.class,
+            ProveedorNoEncontradoException.class,
+            IngresoNoEncontradoException.class,
+            ServicioInstalacionNoEncontradoException.class,
+            CompatibilidadNoEncontradaException.class
+    })
+    public ResponseEntity<ApiErrorDto> manejarNoEncontrado(
+            RuntimeException ex, HttpServletRequest request) {
+        return construirRespuesta(HttpStatus.NOT_FOUND, ex.getMessage(), request, null);
+    }
+
+    // ---------- 409: choca con algo que ya existe o con el estado actual ----------
+    @ExceptionHandler({
+            SkuDuplicadoException.class,
+            DniRucDuplicadoException.class,
+            RazonSocialDuplicadaException.class,
+            DocumentoDuplicadoException.class,
+            StockInsuficienteException.class,
+            CompatibilidadDuplicadaException.class,
+            RucDuplicadoException.class,
+            ProveedorInactivoException.class
+    })
+    public ResponseEntity<ApiErrorDto> manejarConflicto(
+            RuntimeException ex, HttpServletRequest request) {
+        return construirRespuesta(HttpStatus.CONFLICT, ex.getMessage(), request, null);
+    }
+
+    // ---------- 400: la peticiÃ³n estÃ¡ mal hecha ----------
+    @ExceptionHandler({
+            ProductoRepetidoException.class,
+            IllegalArgumentException.class
+    })
+    public ResponseEntity<ApiErrorDto> manejarSolicitudInvalida(
+            RuntimeException ex, HttpServletRequest request) {
+        return construirRespuesta(HttpStatus.BAD_REQUEST, ex.getMessage(), request, null);
+    }
+
+    @ExceptionHandler(MethodArgumentNotValidException.class)
+    public ResponseEntity<ApiErrorDto> manejarValidaciones(
+            MethodArgumentNotValidException ex, HttpServletRequest request) {
+
+        Map<String, String> detalles = new HashMap<>();
+        for (FieldError fieldError : ex.getBindingResult().getFieldErrors()) {
+            detalles.put(fieldError.getField(), fieldError.getDefaultMessage());
+        }
+
+        return construirRespuesta(HttpStatus.BAD_REQUEST,
+                "Los datos enviados no son vÃ¡lidos", request, detalles);
+    }
+
+    @ExceptionHandler(HttpMessageNotReadableException.class)
+    public ResponseEntity<ApiErrorDto> manejarJsonInvalido(
+            HttpMessageNotReadableException ex, HttpServletRequest request) {
+        return construirRespuesta(HttpStatus.BAD_REQUEST,
+                "El JSON contiene datos invÃ¡lidos o tiene un formato incorrecto", request, null);
+    }
+
+    @ExceptionHandler(MethodArgumentTypeMismatchException.class)
+    public ResponseEntity<ApiErrorDto> manejarTipoInvalido(
+            MethodArgumentTypeMismatchException ex, HttpServletRequest request) {
+        return construirRespuesta(HttpStatus.BAD_REQUEST,
+                "El parÃ¡metro '" + ex.getName() + "' tiene un valor invÃ¡lido", request, null);
+    }
+
+    // ---------- 500: lo que nadie esperaba ----------
+    @ExceptionHandler(Exception.class)
+    public ResponseEntity<ApiErrorDto> manejarErrorGeneral(
+            Exception ex, HttpServletRequest request) {
+        log.error("Error inesperado en {}", request.getRequestURI(), ex);
+        return construirRespuesta(HttpStatus.INTERNAL_SERVER_ERROR,
+                "OcurriÃ³ un error interno en el servidor", request, null);
+    }
+
+    // ---------- Ayudante: Ãºnico lugar donde se arma el error ----------
+    private ResponseEntity<ApiErrorDto> construirRespuesta(
+            HttpStatus status, String mensaje,
+            HttpServletRequest request, Map<String, String> detalles) {
+
+        ApiErrorDto error = new ApiErrorDto(
+                LocalDateTime.now(),
+                status.value(),
+                status.getReasonPhrase(),
+                mensaje,
+                request.getRequestURI(),
+                detalles
+        );
+
+        return ResponseEntity.status(status).body(error);
+    }
+}
+
+
+================================================
+FILE: src/main/java/com/venta/sistema_pantallas/business/api/exceptions/IngresoNoEncontradoException.java
+================================================
+package com.venta.sistema_pantallas.business.api.exceptions;
+
+public class IngresoNoEncontradoException extends RuntimeException {
+    public IngresoNoEncontradoException(Long id) {
+        super("No existe el ingreso de mercaderÃ­a con ID " + id);
+    }
+}
+
+
+
+================================================
+FILE: src/main/java/com/venta/sistema_pantallas/business/api/exceptions/ProductoPantallaNoEncontradoException.java
+================================================
+package com.venta.sistema_pantallas.business.api.exceptions;
+
+public class ProductoPantallaNoEncontradoException extends RuntimeException {
+    public ProductoPantallaNoEncontradoException(Long id) {
+        super("No se encontrÃ³ el producto con ID: " + id);
+    }
+}
+
+
+
+================================================
+FILE: src/main/java/com/venta/sistema_pantallas/business/api/exceptions/ProductoRepetidoException.java
+================================================
+package com.venta.sistema_pantallas.business.api.exceptions;
+
+public class ProductoRepetidoException extends RuntimeException {
+    public ProductoRepetidoException(Long idProducto) {
+        super("El producto " + idProducto + " estÃ¡ repetido en el ingreso");
+    }
+}
+
+
+
+================================================
+FILE: src/main/java/com/venta/sistema_pantallas/business/api/exceptions/ProveedorInactivoException.java
+================================================
+package com.venta.sistema_pantallas.business.api.exceptions;
+
+public class ProveedorInactivoException extends RuntimeException {
+    public ProveedorInactivoException(String razonSocial) {
+        super("El proveedor " + razonSocial + " estÃ¡ inactivo");
+    }
+}
+
+
+
+================================================
+FILE: src/main/java/com/venta/sistema_pantallas/business/api/exceptions/ProveedorNoEncontradoException.java
+================================================
+package com.venta.sistema_pantallas.business.api.exceptions;
+
+public class ProveedorNoEncontradoException extends RuntimeException {
+    public ProveedorNoEncontradoException(Long id) {
+        super("No existe el proveedor con ID " + id);
+    }
+}
+
+
+
+================================================
+FILE: src/main/java/com/venta/sistema_pantallas/business/api/exceptions/RazonSocialDuplicadaException.java
+================================================
+package com.venta.sistema_pantallas.business.api.exceptions;
+
+public class RazonSocialDuplicadaException extends RuntimeException {
+
+    public RazonSocialDuplicadaException(String razonSocial) {
+        super("Ya existe un cliente registrado con la razÃ³n social: " + razonSocial);
+    }
+}
+
+
+
+
+================================================
+FILE: src/main/java/com/venta/sistema_pantallas/business/api/exceptions/RucDuplicadoException.java
+================================================
+package com.venta.sistema_pantallas.business.api.exceptions;
+
+public class RucDuplicadoException extends RuntimeException {
+    public RucDuplicadoException(String ruc) {
+        super("Ya existe un proveedor con el RUC " + ruc);
+    }
+}
+
+
+
+================================================
+FILE: src/main/java/com/venta/sistema_pantallas/business/api/exceptions/ServicioInstalacionNoEncontradoException.java
+================================================
+package com.venta.sistema_pantallas.business.api.exceptions;
+
+public class ServicioInstalacionNoEncontradoException extends RuntimeException {
+    public ServicioInstalacionNoEncontradoException(Long id) {
+        super("No existe el servicio de instalaciÃ³n con ID " + id);
+    }
+}
+
+
+
+================================================
+FILE: src/main/java/com/venta/sistema_pantallas/business/api/exceptions/SkuDuplicadoException.java
+================================================
+package com.venta.sistema_pantallas.business.api.exceptions;
+
+public class SkuDuplicadoException extends RuntimeException {
+    public SkuDuplicadoException(String sku) {
+        super("El SKU " + sku + " ya se encuentra registrado");
+    }
+}
+
+
+
+================================================
+FILE: src/main/java/com/venta/sistema_pantallas/business/api/exceptions/StockInsuficienteException.java
+================================================
+package com.venta.sistema_pantallas.business.api.exceptions;
+
+import com.venta.sistema_pantallas.business.data.entities.enums.TipoStock;
+
+public class StockInsuficienteException extends RuntimeException {
+    public StockInsuficienteException(String sku, TipoStock tipo, int actual, int solicitado) {
+        super("Stock insuficiente en " + tipo + " para el producto " + sku
+                + ": hay " + actual + " y se pidieron " + solicitado);
+    }
+}
+
+
+
+================================================
+FILE: src/main/java/com/venta/sistema_pantallas/business/data/entities/auditoria/AuditoriaInventario.java
+================================================
+
+package com.venta.sistema_pantallas.business.data.entities.auditoria;
+
+import com.venta.sistema_pantallas.business.data.entities.enums.EstadoAuditoria;
+import jakarta.persistence.*;
+import lombok.*;
+
+import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
+
+@Entity
+@Table(name = "auditorias_inventario")
+@NoArgsConstructor
+@AllArgsConstructor
+@Builder
+@Getter
+@Setter
+public class AuditoriaInventario {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long idAuditoria;
+
+    @Column(nullable = false)
+    private LocalDateTime fechaAuditoria;
+
+    @Column(length = 250)
+    private String observacion;
+
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false, length = 30)
+    private EstadoAuditoria estado;
+
+    // Se relacionarÃ¡n con la entidad Usuario
+    // cuando implementemos el mÃ³dulo de seguridad.
+    private Long idUsuarioResponsable;
+
+    private Long idUsuarioAprobador;
+
+    @Builder.Default
+    @OneToMany(
+            mappedBy = "auditoria",
+            cascade = CascadeType.ALL,
+            orphanRemoval = true
+    )
+    private List<DetalleAuditoria> detalles = new ArrayList<>();
+}
+
+
+
+================================================
+FILE: src/main/java/com/venta/sistema_pantallas/business/data/entities/auditoria/DetalleAuditoria.java
+================================================
+
+package com.venta.sistema_pantallas.business.data.entities.auditoria;
+
+import com.venta.sistema_pantallas.business.data.entities.catalogo.ProductoPantalla;
+import jakarta.persistence.*;
+import lombok.*;
+import com.venta.sistema_pantallas.business.data.entities.enums.TipoStock;
+
+@Entity
+@Table(name = "detalles_auditoria")
+@NoArgsConstructor
+@AllArgsConstructor
+@Builder
+@Getter
+@Setter
+public class DetalleAuditoria {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long idDetalleAuditoria;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "id_auditoria", nullable = false)
+    private AuditoriaInventario auditoria;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "id_producto", nullable = false)
+    private ProductoPantalla producto;
+
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false, length = 30)
+    private TipoStock tipoStock;
+
+    @Column(nullable = false)
+    private Integer cantidadSistema;
+
+    @Column(nullable = false)
+    private Integer cantidadFisica;
+
+    @Column(nullable = false)
+    private Integer diferencia;
+
+    @Column(length = 250)
+    private String motivo;
+}
+
+
+
+================================================
+FILE: src/main/java/com/venta/sistema_pantallas/business/data/entities/catalogo/DetalleIngreso.java
+================================================
+
+package com.venta.sistema_pantallas.business.data.entities.catalogo;
+
+import jakarta.persistence.*;
+import lombok.*;
+
+import java.math.BigDecimal;
+
+@Entity
+@Table(
+        name = "detalles_ingreso",
+        uniqueConstraints = @UniqueConstraint(
+                name = "uk_detalle_ingreso_producto",
+                columnNames = {"id_ingreso", "id_producto"}
+        )
+)
+@NoArgsConstructor
+@AllArgsConstructor
+@Builder
+@Getter
+@Setter
+public class DetalleIngreso {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long idDetalleIngreso;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "id_ingreso", nullable = false)
+    private IngresoMercaderia ingreso;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "id_producto", nullable = false)
+    private ProductoPantalla producto;
+
+    @Column(nullable = false)
+    private Integer cantidad;
+
+    @Column(nullable = false, precision = 10, scale = 2)
+    private BigDecimal costoUnitario;
+
+    @Column(nullable = false, precision = 10, scale = 2)
+    private BigDecimal subtotal;
+}
+
+
+
+================================================
+FILE: src/main/java/com/venta/sistema_pantallas/business/data/entities/catalogo/IngresoMercaderia.java
+================================================
+
+package com.venta.sistema_pantallas.business.data.entities.catalogo;
+
+import jakarta.persistence.*;
+import lombok.*;
+
+import java.math.BigDecimal;
+import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
+import com.venta.sistema_pantallas.business.data.entities.enums.EstadoIngreso;
+
+@Entity
+@Table(
+        name = "ingresos_mercaderia",
+        uniqueConstraints = @UniqueConstraint(
+                name = "uk_ingreso_documento",
+                columnNames = {"id_proveedor", "tipo_documento", "numero_documento"}
+        )
+)
+@NoArgsConstructor
+@AllArgsConstructor
+@Builder
+@Getter
+@Setter
+public class IngresoMercaderia {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long idIngreso;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "id_proveedor", nullable = false)
+    private Proveedor proveedor;
+
+    @Column(nullable = false, length = 30)
+    private String tipoDocumento;
+
+    @Column(nullable = false, length = 40)
+    private String numeroDocumento;
+
+    @Column(nullable = false)
+    private LocalDate fechaIngreso;
+
+    @Builder.Default
+    @Column(nullable = false, precision = 12, scale = 2)
+    private BigDecimal total = BigDecimal.ZERO;
+
+    @Column(length = 250)
+    private String observacion;
+
+    @Builder.Default
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false, length = 20)
+    private EstadoIngreso estado = EstadoIngreso.REGISTRADO;
+
+    @Builder.Default
+    @OneToMany(
+            mappedBy = "ingreso",
+            cascade = CascadeType.ALL,
+            orphanRemoval = true
+    )
+    private List<DetalleIngreso> detalles = new ArrayList<>();
+
+
+    /*@ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "id_usuario", nullable = false)
+    private Usuario usuario;*/
+
+    // Mantiene sincronizados los dos lados de la relaciÃ³n
+    public void agregarDetalle(DetalleIngreso detalle) {
+        detalles.add(detalle);
+        detalle.setIngreso(this);
+    }
+}
+
+
+
+================================================
+FILE: src/main/java/com/venta/sistema_pantallas/business/data/entities/catalogo/ModeloCompatible.java
+================================================
+package com.venta.sistema_pantallas.business.data.entities.catalogo;
+
+import jakarta.persistence.*;
+import lombok.*;
+
+@Entity
+@Table(name = "modelos_compatibles")
+@AllArgsConstructor
+@NoArgsConstructor
+@Builder
+@Getter
+@Setter
+public class ModeloCompatible {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long idModelo;
+
+    @Column(nullable = false,unique = true, length = 60)
+    private String nombreModelo;
+
+
+
+}
+
+
+
+================================================
+FILE: src/main/java/com/venta/sistema_pantallas/business/data/entities/catalogo/MovimientoInventario.java
+================================================
+
+package com.venta.sistema_pantallas.business.data.entities.catalogo;
+
+import com.venta.sistema_pantallas.business.data.entities.enums.TipoStock;
+import jakarta.persistence.*;
+import lombok.*;
+
+import java.math.BigDecimal;
+import java.time.LocalDateTime;
+import com.venta.sistema_pantallas.business.data.entities.enums.TipoMovimiento;
+
+@Entity
+@Table(name = "movimientos_inventario")
+@NoArgsConstructor
+@AllArgsConstructor
+@Builder
+@Getter
+public class MovimientoInventario {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long idMovimiento;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "id_producto", nullable = false)
+    private ProductoPantalla producto;
+
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false, length = 40)
+    private TipoMovimiento tipoMovimiento;
+
+    @Column(nullable = false)
+    private Integer cantidad;
+
+    @Enumerated(EnumType.STRING)
+    @Column
+    private TipoStock stockOrigen;
+
+    @Enumerated(EnumType.STRING)
+    @Column
+    private TipoStock stockDestino;
+
+    @Column(precision = 10, scale = 2)
+    private BigDecimal costoUnitario;
+
+    @Column(nullable = false)
+    private LocalDateTime fechaMovimiento;
+
+    @Column(length = 250)
+    private String motivo;
+
+    @Column(length = 60)
+    private String referencia;
+
+     /*@ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "id_usuario", nullable = false)
+    private Usuario usuario;*/
+
+}
+
+
+
+================================================
+FILE: src/main/java/com/venta/sistema_pantallas/business/data/entities/catalogo/ProductoCompatibilidad.java
+================================================
+package com.venta.sistema_pantallas.business.data.entities.catalogo;
+import jakarta.persistence.*;
+import lombok.*;
+
+@Entity
+@Table(name = "producto_compatibilidad")
+@NoArgsConstructor
+@AllArgsConstructor
+@Builder
+@Getter
+@Setter
+
+public class ProductoCompatibilidad {
+    @EmbeddedId
+    private ProductoCompatibilidadId id;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @MapsId("idProducto")
+    @JoinColumn(name = "id_producto", nullable = false)
+    private ProductoPantalla producto;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @MapsId("idModelo")
+    @JoinColumn(name = "id_modelo", nullable = false)
+    private ModeloCompatible modelo;
+
+}
+
+
+
+================================================
+FILE: src/main/java/com/venta/sistema_pantallas/business/data/entities/catalogo/ProductoCompatibilidadId.java
+================================================
+package com.venta.sistema_pantallas.business.data.entities.catalogo;
+
+import jakarta.persistence.Embeddable;
+import lombok.*;
+
+import java.io.Serializable;
+
+@Embeddable
+@NoArgsConstructor
+@AllArgsConstructor
+@Getter
+@Setter
+@EqualsAndHashCode
+public class ProductoCompatibilidadId implements Serializable {
+
+    private Long idProducto;
+    private Long idModelo;
+}
+
+
+================================================
+FILE: src/main/java/com/venta/sistema_pantallas/business/data/entities/catalogo/ProductoPantalla.java
+================================================
+package com.venta.sistema_pantallas.business.data.entities.catalogo;
+
+import com.venta.sistema_pantallas.business.data.entities.enums.CalidadPantalla;
+import jakarta.persistence.*;
+import lombok.*;
+import java.math.BigDecimal;
+
+@Entity
+@Table(name = "productos_pantalla")
+@NoArgsConstructor
+@AllArgsConstructor
+@Builder
+@Getter
+@Setter
+    public class ProductoPantalla {
+        @Id
+        @GeneratedValue(strategy = GenerationType.IDENTITY)
+        @Column(name = "id")
+        private Long idProducto;
+
+        @Column(nullable = false,unique = true,length = 30)
+        private String sku;
+
+        @Column(nullable = false,length = 60)
+        private String marca;
+
+        @Column(nullable = false,length = 120)
+        private String nombreBase;
+
+        @Enumerated(EnumType.STRING)
+        @Column(nullable = false, length = 20)
+        private CalidadPantalla calidad;
+
+        @Column(nullable = false)
+        private boolean tieneMarco;
+
+        @Column(nullable = false, precision = 10, scale = 2)
+        private BigDecimal precioVenta;
+
+        @Builder.Default
+        @Column(nullable = false)
+        private Integer stockDisponible = 0;
+
+        @Builder.Default
+        @Column(nullable = false)
+        private Integer stockCondicion = 0;
+
+        @Builder.Default
+        @Column(nullable = false)
+        private Integer stockCuarentena = 0;
+
+        @Builder.Default
+        @Column(nullable = false)
+        private boolean estado = true;
+
+        @Column(precision = 10, scale = 2)
+        private BigDecimal costoPromedioCompra;
+
+    }
+
+
+
+================================================
+FILE: src/main/java/com/venta/sistema_pantallas/business/data/entities/catalogo/Proveedor.java
+================================================
+
+package com.venta.sistema_pantallas.business.data.entities.catalogo;
+
+import jakarta.persistence.*;
+import lombok.*;
+
+@Entity
+@Table(name = "proveedores")
+@NoArgsConstructor
+@AllArgsConstructor
+@Builder
+@Getter
+@Setter
+public class Proveedor {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long idProveedor;
+
+    @Column(nullable = false, length = 120)
+    private String razonSocial;
+
+    @Column(nullable = false, unique = true, length = 11)
+    private String ruc;
+
+    @Column(length = 20)
+    private String telefono;
+
+    @Column(length = 150)
+    private String direccion;
+
+    @Column(length = 100)
+    private String correo;
+
+    @Builder.Default
+    @Column(nullable = false)
+    private boolean estado = true;
+}
+
+
+
+================================================
+FILE: src/main/java/com/venta/sistema_pantallas/business/data/entities/catalogo/ServicioInstalacion.java
+================================================
+
+package com.venta.sistema_pantallas.business.data.entities.catalogo;
+
+import jakarta.persistence.*;
+import lombok.*;
+
+import java.math.BigDecimal;
+import com.venta.sistema_pantallas.business.data.entities.enums.NivelComplejidad;
+
+@Entity
+@Table(name = "servicios_instalacion")
+@NoArgsConstructor
+@AllArgsConstructor
+@Builder
+@Getter
+@Setter
+public class ServicioInstalacion {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long idServicio;
+
+    @Column(nullable = false, length = 100)
+    private String nombre;
+
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false, length = 20)
+    private NivelComplejidad nivelComplejidad;
+
+    @Column(length = 200)
+    private String descripcion;
+
+    @Column(nullable = false, precision = 10, scale = 2)
+    private BigDecimal precio;
+
+    @Builder.Default
+    @Column(nullable = false)
+    private boolean estado = true;
+}
+
+
+
+================================================
+FILE: src/main/java/com/venta/sistema_pantallas/business/data/entities/comercial/Cliente.java
+================================================
+package com.venta.sistema_pantallas.business.data.entities.comercial;
+
+import com.venta.sistema_pantallas.business.data.entities.enums.TipoCliente;
+import jakarta.persistence.*;
+import lombok.*;
+
+import java.math.BigDecimal;
+
+@Entity
+@Table(name = "clientes")
+@Getter
+@Setter
+@NoArgsConstructor
+@AllArgsConstructor
+@Builder
+
+public class Cliente {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Integer id;
+
+    @Column(nullable = false, length = 250, unique = true)
+    private String razonSocial;
+
+    @Column(name = "dni_ruc", length = 11, nullable = true, unique = true)
+    private String dniRuc;
+
+    @Column(name = "telefono", length = 9)
+    private String telefono;
+
+    @Column(nullable = false, length = 200)
+    private String direccion;
+
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false, length = 10)
+    private TipoCliente tipoCliente;
+
+    @Builder.Default
+    @Column(name = "es_credito", nullable = false)
+    private Boolean esCredito = false;
+
+    @Builder.Default
+    @Column(name = "limite_credito", precision = 10, scale = 2, nullable = false)
+    private BigDecimal limiteCredito = BigDecimal.ZERO;
+
+
+    @Builder.Default
+    @Column(name = "estado", nullable = false)
+    private Boolean estado = true;
+}
+
+
+
+================================================
+FILE: src/main/java/com/venta/sistema_pantallas/business/data/entities/enums/CalidadPantalla.java
+================================================
+package com.venta.sistema_pantallas.business.data.entities.enums;
+
+public enum CalidadPantalla {
+    INCELL,
+    OLED,
+    ORIGINAL
+}
+
+
+
+================================================
+FILE: src/main/java/com/venta/sistema_pantallas/business/data/entities/enums/EstadoAuditoria.java
+================================================
+
+package com.venta.sistema_pantallas.business.data.entities.enums;
+
+public enum EstadoAuditoria {
+    PENDIENTE,
+    PENDIENTE_APROBACION,
+    APROBADA,
+    CONFORME
+}
+
+
+
+================================================
+FILE: src/main/java/com/venta/sistema_pantallas/business/data/entities/enums/EstadoIngreso.java
+================================================
+
+package com.venta.sistema_pantallas.business.data.entities.enums;
+
+public enum EstadoIngreso {
+    REGISTRADO,
+    ANULADO
+}
+
+
+
+================================================
+FILE: src/main/java/com/venta/sistema_pantallas/business/data/entities/enums/NivelComplejidad.java
+================================================
+
+package com.venta.sistema_pantallas.business.data.entities.enums;
+
+public enum NivelComplejidad {
+    NIVEL_1,
+    NIVEL_2,
+    NIVEL_3
+}
+
+
+
+================================================
+FILE: src/main/java/com/venta/sistema_pantallas/business/data/entities/enums/TipoCliente.java
+================================================
+package com.venta.sistema_pantallas.business.data.entities.enums;
+
+public enum TipoCliente {
+
+    PUNTO,
+    FINAL,
+
+}
+
+
+
+================================================
+FILE: src/main/java/com/venta/sistema_pantallas/business/data/entities/enums/TipoMovimiento.java
+================================================
+
+package com.venta.sistema_pantallas.business.data.entities.enums;
+
+public enum TipoMovimiento {
+    INGRESO,
+    VENTA,
+    SALIDA_CONDICION,
+    DEVOLUCION_CONDICION,
+    INGRESO_CUARENTENA,
+    SALIDA_CUARENTENA,
+    AJUSTE_INVENTARIO
+}
+
+
+
+================================================
+FILE: src/main/java/com/venta/sistema_pantallas/business/data/entities/enums/TipoStock.java
+================================================
+
+package com.venta.sistema_pantallas.business.data.entities.enums;
+
+
+
+public enum TipoStock {
+    DISPONIBLE,
+    CONDICION,
+    CUARENTENA
+}
+
+
+
+================================================
+FILE: src/main/java/com/venta/sistema_pantallas/business/data/repositories/auditoria/AuditoriaInventarioRepository.java
+================================================
+package com.venta.sistema_pantallas.business.data.repositories.auditoria;
+
+import com.venta.sistema_pantallas.business.data.entities.auditoria.AuditoriaInventario;
+import org.springframework.data.jpa.repository.JpaRepository;
+
+public interface AuditoriaInventarioRepository
+        extends JpaRepository<AuditoriaInventario,Long> {
+}
+
+
+
+================================================
+FILE: src/main/java/com/venta/sistema_pantallas/business/data/repositories/auditoria/DetalleAuditoriaRepository.java
+================================================
+package com.venta.sistema_pantallas.business.data.repositories.auditoria;
+
+import com.venta.sistema_pantallas.business.data.entities.auditoria.DetalleAuditoria;
+import org.springframework.data.jpa.repository.JpaRepository;
+
+public interface DetalleAuditoriaRepository
+        extends JpaRepository<DetalleAuditoria,Long>
+{
+}
+
+
+
+================================================
+FILE: src/main/java/com/venta/sistema_pantallas/business/data/repositories/catalogo/DetalleIngresoRepository.java
+================================================
+package com.venta.sistema_pantallas.business.data.repositories.catalogo;
+
+import com.venta.sistema_pantallas.business.data.entities.catalogo.DetalleIngreso;
+import org.springframework.data.jpa.repository.JpaRepository;
+
+public interface DetalleIngresoRepository
+        extends JpaRepository<DetalleIngreso,Long> {
+}
+
+
+
+================================================
+FILE: src/main/java/com/venta/sistema_pantallas/business/data/repositories/catalogo/IngresoMercaderiaRepository.java
+================================================
+package com.venta.sistema_pantallas.business.data.repositories.catalogo;
+
+import com.venta.sistema_pantallas.business.data.entities.catalogo.IngresoMercaderia;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
+
+import java.util.List;
+import java.util.Optional;
+
+public interface IngresoMercaderiaRepository extends JpaRepository<IngresoMercaderia, Long> {
+
+    boolean existsByProveedor_IdProveedorAndTipoDocumentoAndNumeroDocumento(
+            Long idProveedor, String tipoDocumento, String numeroDocumento);
+
+    @Query("""
+           select i from IngresoMercaderia i
+           join fetch i.proveedor
+           left join fetch i.detalles d
+           left join fetch d.producto
+           where i.idIngreso = :id
+           """)
+    Optional<IngresoMercaderia> buscarConDetalles(@Param("id") Long id);
+
+    @Query("""
+           select distinct i from IngresoMercaderia i
+           join fetch i.proveedor
+           left join fetch i.detalles d
+           left join fetch d.producto
+           order by i.fechaIngreso desc
+           """)
+    List<IngresoMercaderia> listarConDetalles();
+}
+
+
+
+================================================
+FILE: src/main/java/com/venta/sistema_pantallas/business/data/repositories/catalogo/ModeloCompatibleRepository.java
+================================================
+package com.venta.sistema_pantallas.business.data.repositories.catalogo;
+
+import com.venta.sistema_pantallas.business.data.entities.catalogo.ModeloCompatible;
+import org.springframework.data.jpa.repository.JpaRepository;
+
+import java.util.Optional;
+
+public interface ModeloCompatibleRepository
+        extends JpaRepository<ModeloCompatible,Long> {
+
+    Optional<ModeloCompatible> findByNombreModeloIgnoreCase(String nombreModelo);
+    boolean existsByNombreModeloIgnoreCase(String nombreModelo);
+}
+
+
+
+================================================
+FILE: src/main/java/com/venta/sistema_pantallas/business/data/repositories/catalogo/MovimientoInventarioRepository.java
+================================================
+package com.venta.sistema_pantallas.business.data.repositories.catalogo;
+
+import com.venta.sistema_pantallas.business.data.entities.catalogo.MovimientoInventario;
+import org.springframework.data.jpa.repository.JpaRepository;
+
+public interface MovimientoInventarioRepository
+        extends JpaRepository<MovimientoInventario,Long> {
+}
+
+
+
+================================================
+FILE: src/main/java/com/venta/sistema_pantallas/business/data/repositories/catalogo/ProductoCompatibilidadRepository.java
+================================================
+package com.venta.sistema_pantallas.business.data.repositories.catalogo;
+
+import com.venta.sistema_pantallas.business.data.entities.catalogo.ProductoCompatibilidad;
+import com.venta.sistema_pantallas.business.data.entities.catalogo.ProductoCompatibilidadId;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
+
+import java.util.Collection;
+import java.util.List;
+
+public interface ProductoCompatibilidadRepository extends
+        JpaRepository<ProductoCompatibilidad,ProductoCompatibilidadId> {
+    @Query("""
+           select pc from ProductoCompatibilidad pc
+           join fetch pc.producto
+           join fetch pc.modelo
+           where pc.producto.idProducto = :idProducto
+           """)
+    List<ProductoCompatibilidad> buscarPorProducto(@Param("idProducto") Long idProducto);
+
+    @Query("""
+           select pc from ProductoCompatibilidad pc
+           join fetch pc.modelo
+           where pc.producto.idProducto in :ids
+           """)
+    List<ProductoCompatibilidad> buscarPorProductos(@Param("ids") Collection<Long> ids);
+
+}
+
+
+
+================================================
+FILE: src/main/java/com/venta/sistema_pantallas/business/data/repositories/catalogo/ProductoPantallaRepository.java
+================================================
+package com.venta.sistema_pantallas.business.data.repositories.catalogo;
+
+import com.venta.sistema_pantallas.business.data.entities.catalogo.ProductoPantalla;
+import jakarta.persistence.LockModeType;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Lock;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
+
+import java.util.List;
+import java.util.Optional;
+
+public interface ProductoPantallaRepository extends JpaRepository<ProductoPantalla, Long> {
+    boolean existsBySku(String sku);
+    Optional<ProductoPantalla> findBySku(String sku);
+
+    @Lock(LockModeType.PESSIMISTIC_WRITE)
+    @Query("select p from ProductoPantalla p where p.idProducto = :id")
+
+    Optional<ProductoPantalla> buscarParaActualizar(@Param("id") Long id);
+
+    List<ProductoPantalla> findByEstado(boolean estado);
+
+    @Query("""
+       select p from ProductoPantalla p
+       where p.estado = :estado
+         and (lower(p.sku) like lower(concat('%', :texto, '%'))
+              or lower(p.nombreBase) like lower(concat('%', :texto, '%'))
+              or lower(p.marca) like lower(concat('%', :texto, '%'))
+              or exists (select 1 from ProductoCompatibilidad pc
+                         where pc.producto = p
+                           and lower(pc.modelo.nombreModelo) like lower(concat('%', :texto, '%'))))
+       """)
+    Page<ProductoPantalla> buscar(@Param("texto") String texto,
+                                  @Param("estado") boolean estado,
+                                  Pageable pageable);
+}
+
+
+
+================================================
+FILE: src/main/java/com/venta/sistema_pantallas/business/data/repositories/catalogo/ProveedorRepository.java
+================================================
+package com.venta.sistema_pantallas.business.data.repositories.catalogo;
+
+import com.venta.sistema_pantallas.business.data.entities.catalogo.Proveedor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
+
+import java.util.List;
+
+public interface ProveedorRepository
+        extends JpaRepository<Proveedor,Long> {
+
+    List<Proveedor> findByEstado(boolean estado);
+
+    Page<Proveedor> findByEstado(boolean estado, Pageable pageable);
+
+    boolean existsByRuc(String ruc);
+
+    // Al actualizar: "Â¿otro proveedor distinto de este ya tiene ese RUC?"
+    boolean existsByRucAndIdProveedorNot(String ruc, Long idProveedor);
+
+    // Consulta derivada (el nombre del mÃ©todo ES la consulta)
+    List<Proveedor> findByRazonSocialContainingIgnoreCaseAndEstado(String razonSocial, boolean estado);
+
+    // JPQL con @Param + paginaciÃ³n
+    @Query("""
+           select p from Proveedor p
+           where p.estado = :estado
+            and(lower(p.razonSocial) like lower(concat('%', :texto, '%'))
+                or p.ruc like concat('%', :texto, '%'))
+           """)
+    Page<Proveedor> buscarAvanzado(@Param("texto") String texto,
+                                   @Param("estado") boolean estado,
+                                   Pageable pageable);
+}
+
+
+
+================================================
+FILE: src/main/java/com/venta/sistema_pantallas/business/data/repositories/catalogo/ServicioInstalacionRepository.java
+================================================
+package com.venta.sistema_pantallas.business.data.repositories.catalogo;
+
+import com.venta.sistema_pantallas.business.data.entities.catalogo.ServicioInstalacion;
+import com.venta.sistema_pantallas.business.data.entities.enums.NivelComplejidad;
+import org.springframework.data.jpa.repository.JpaRepository;
+
+import java.util.List;
+
+public interface ServicioInstalacionRepository extends JpaRepository<ServicioInstalacion, Long> {
+    List<ServicioInstalacion> findByEstado(boolean estado);
+    List<ServicioInstalacion> findByNivelComplejidadAndEstado(NivelComplejidad nivel, boolean estado);
+}
+
+
+
+================================================
+FILE: src/main/java/com/venta/sistema_pantallas/business/data/repositories/seguridad/ClienteRepository.java
+================================================
+package com.venta.sistema_pantallas.business.data.repositories.seguridad;
+
+import com.venta.sistema_pantallas.business.data.entities.comercial.Cliente;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.stereotype.Repository;
+
+import java.util.List;
+import java.util.Optional;
+
+@Repository
+public interface ClienteRepository extends JpaRepository<Cliente, Integer> {
+
+    // BÃºsqueda exacta ignorando mayÃºsculas/minÃºsculas
+    Optional<Cliente> findByRazonSocialIgnoreCase(String razonSocial);
+
+    // BÃºsqueda parcial tipo LIKE %razonSocial% (ideal para buscadores en pantalla)
+    List<Cliente> findByRazonSocialContainingIgnoreCase(String razonSocial);
+
+    // Solo clientes activos que coincidan con la bÃºsqueda
+    List<Cliente> findByRazonSocialContainingIgnoreCaseAndEstadoTrue(String razonSocial);
+
+    // Ãštil para validar duplicados antes de registrar
+    boolean existsByRazonSocialIgnoreCase(String razonSocial);
+
+    boolean existsByDniRuc(String dniRuc);
+
+    Optional<Cliente> findByDniRuc(String dniRuc);
+}
+
+
+================================================
+FILE: src/main/java/com/venta/sistema_pantallas/business/domain/mappers/catalogo/IngresoMercaderiaMapper.java
+================================================
+package com.venta.sistema_pantallas.business.domain.mappers.catalogo;
+
+import com.venta.sistema_pantallas.business.api.dtos.catalogo.DetalleIngresoResponseDto;
+import com.venta.sistema_pantallas.business.api.dtos.catalogo.IngresoMercaderiaResponseDto;
+import com.venta.sistema_pantallas.business.data.entities.catalogo.DetalleIngreso;
+import com.venta.sistema_pantallas.business.data.entities.catalogo.IngresoMercaderia;
+import org.mapstruct.Mapper;
+import org.mapstruct.Mapping;
+
+import java.util.List;
+
+@Mapper(componentModel = "spring")
+public interface IngresoMercaderiaMapper {
+
+    @Mapping(target = "idProveedor", source = "proveedor.idProveedor")
+    @Mapping(target = "razonSocial", source = "proveedor.razonSocial")
+    IngresoMercaderiaResponseDto toResponseDto(IngresoMercaderia ingreso);
+
+    List<IngresoMercaderiaResponseDto> toResponseListDto(List<IngresoMercaderia> ingresos);
+
+    @Mapping(target = "idProducto", source = "producto.idProducto")
+    @Mapping(target = "sku", source = "producto.sku")
+    @Mapping(target = "nombreBase", source = "producto.nombreBase")
+    DetalleIngresoResponseDto toDetalleResponseDto(DetalleIngreso detalle);
+}
+
+
+
+================================================
+FILE: src/main/java/com/venta/sistema_pantallas/business/domain/mappers/catalogo/ModeloCompatibleMapper.java
+================================================
+package com.venta.sistema_pantallas.business.domain.mappers.catalogo;
+
+import com.venta.sistema_pantallas.business.api.dtos.catalogo.ModeloCompatibleRequestDto;
+import com.venta.sistema_pantallas.business.api.dtos.catalogo.ModeloCompatibleResponseDto;
+import com.venta.sistema_pantallas.business.data.entities.catalogo.ModeloCompatible;
+import org.mapstruct.Mapper;
+import org.mapstruct.Mapping;
+
+import java.util.List;
+
+@Mapper(componentModel = "spring")
+public interface ModeloCompatibleMapper {
+
+    @Mapping(target  = "idModelo", ignore = true)
+    ModeloCompatible toEntity(ModeloCompatibleRequestDto request);
+
+    List<ModeloCompatibleResponseDto> toResponseListDto(
+            List<ModeloCompatible> modelos
+    );
+
+    ModeloCompatibleResponseDto toResponseDto(ModeloCompatible modelo);
+
+
+
+}
+
+
+
+================================================
+FILE: src/main/java/com/venta/sistema_pantallas/business/domain/mappers/catalogo/ProductoCompatibilidadMapper.java
+================================================
+package com.venta.sistema_pantallas.business.domain.mappers.catalogo;
+
+
+import com.venta.sistema_pantallas.business.api.dtos.catalogo.ProductoCompatibilidadResponseDto;
+import com.venta.sistema_pantallas.business.data.entities.catalogo.ProductoCompatibilidad;
+import org.mapstruct.Mapper;
+import org.mapstruct.Mapping;
+
+import java.util.List;
+
+@Mapper(componentModel = "spring")
+public interface ProductoCompatibilidadMapper {
+
+    @Mapping(target = "idProducto", source = "producto.idProducto")
+    @Mapping(target = "skuProducto", source = "producto.sku")
+    @Mapping(target = "idModelo", source = "modelo.idModelo")
+    @Mapping(target = "nombreModelo", source = "modelo.nombreModelo")
+    ProductoCompatibilidadResponseDto toResponseDto(ProductoCompatibilidad compatibilidad);
+
+    List<ProductoCompatibilidadResponseDto> toResponseListDto(
+            List<ProductoCompatibilidad> compatibilidades);
+
+}
+
+
+
+================================================
+FILE: src/main/java/com/venta/sistema_pantallas/business/domain/mappers/catalogo/ProductoPantallaMapper.java
+================================================
+package com.venta.sistema_pantallas.business.domain.mappers.catalogo;
+
+import com.venta.sistema_pantallas.business.api.dtos.catalogo.ProductoPantallaResponseDto;
+import com.venta.sistema_pantallas.business.api.dtos.catalogo.ProductoPantallaRequestDto;
+import com.venta.sistema_pantallas.business.data.entities.catalogo.ProductoPantalla;
+import org.mapstruct.Mapper;
+import org.mapstruct.Mapping;
+import org.mapstruct.MappingTarget;
+
+import java.util.List;
+
+@Mapper(componentModel = "spring")
+public interface ProductoPantallaMapper {
+
+    @Mapping(target = "idProducto", ignore = true)
+    @Mapping(target = "stockDisponible", constant = "0")
+    @Mapping(target = "stockCondicion", constant = "0")
+    ProductoPantalla toEntity(ProductoPantallaRequestDto request);
+
+    ProductoPantallaResponseDto toResponseDto(ProductoPantalla producto);
+
+    List<ProductoPantallaResponseDto> toResponseListDto(
+            List<ProductoPantalla> productos
+    );
+
+    @Mapping(target = "idProducto", ignore = true)
+    @Mapping(target = "stockDisponible", ignore = true)
+    @Mapping(target = "stockCondicion", ignore = true)
+    void updateEntity(
+            ProductoPantallaRequestDto request,
+            @MappingTarget ProductoPantalla producto
+    );
+}
+
+
+
+================================================
+FILE: src/main/java/com/venta/sistema_pantallas/business/domain/mappers/seguridad/ClienteMapper.java
+================================================
+package com.venta.sistema_pantallas.business.domain.mappers.seguridad;
+
+import com.venta.sistema_pantallas.business.api.dtos.seguridad.ClienteRequestDto;
+import com.venta.sistema_pantallas.business.api.dtos.seguridad.ClienteResponseDto;
+import com.venta.sistema_pantallas.business.data.entities.comercial.Cliente;
+import org.mapstruct.Mapper;
+import org.mapstruct.Mapping;
+import org.mapstruct.MappingTarget;
+
+import java.util.List;
+
+@Mapper(componentModel = "spring")
+public interface ClienteMapper {
+
+    @Mapping(target = "id", ignore = true)
+    @Mapping(target = "estado", ignore = true)
+    Cliente toEntity(ClienteRequestDto clienteRequestDto);
+
+    ClienteResponseDto toResponseDto(Cliente cliente);
+
+    List<ClienteResponseDto> toResponseListDto(List<Cliente> clientes);
+
+    @Mapping(target = "id", ignore = true)
+    @Mapping(target = "estado", ignore = true)
+    void updateEntity(
+            ClienteRequestDto clienteRequestDto,
+            @MappingTarget Cliente cliente
+    );
+}
+
+
+
+================================================
+FILE: src/main/java/com/venta/sistema_pantallas/business/domain/services/catalogo/IngresoMercaderiaService.java
+================================================
+package com.venta.sistema_pantallas.business.domain.services.catalogo;
+
+import com.venta.sistema_pantallas.business.api.dtos.catalogo.IngresoMercaderiaRequestDto;
+import com.venta.sistema_pantallas.business.api.dtos.catalogo.IngresoMercaderiaResponseDto;
+
+import java.util.List;
+
+public interface IngresoMercaderiaService {
+    IngresoMercaderiaResponseDto registrar(IngresoMercaderiaRequestDto request);
+    List<IngresoMercaderiaResponseDto> listar();
+    IngresoMercaderiaResponseDto buscarPorId(Long id);
+}
+
+
+
+================================================
+FILE: src/main/java/com/venta/sistema_pantallas/business/domain/services/catalogo/InventarioService.java
+================================================
+package com.venta.sistema_pantallas.business.domain.services.catalogo;
+
+import com.venta.sistema_pantallas.business.data.entities.catalogo.ProductoPantalla;
+import com.venta.sistema_pantallas.business.data.entities.enums.TipoMovimiento;
+import com.venta.sistema_pantallas.business.data.entities.enums.TipoStock;
+
+import java.math.BigDecimal;
+
+public interface InventarioService {
+    ProductoPantalla registrarIngreso(Long idProducto, int cantidad,
+                                      BigDecimal costoUnitario, String referencia);
+
+    void moverStock(Long idProducto, int cantidad, TipoStock origen, TipoStock destino,
+                    TipoMovimiento tipo, String referencia, String motivo);
+}
+
+
+
+================================================
+FILE: src/main/java/com/venta/sistema_pantallas/business/domain/services/catalogo/ModeloCompatibleService.java
+================================================
+package com.venta.sistema_pantallas.business.domain.services.catalogo;
+
+import com.venta.sistema_pantallas.business.api.dtos.catalogo.ModeloCompatibleRequestDto;
+import com.venta.sistema_pantallas.business.api.dtos.catalogo.ModeloCompatibleResponseDto;
+import java.util.List;
+
+public interface ModeloCompatibleService {
+
+    ModeloCompatibleResponseDto registrar(ModeloCompatibleRequestDto request);
+
+    List<ModeloCompatibleResponseDto> listarTodos();
+
+    ModeloCompatibleResponseDto buscarPorId(Long id);
+}
+
+
+
+================================================
+FILE: src/main/java/com/venta/sistema_pantallas/business/domain/services/catalogo/ProductoCompatibilidadService.java
+================================================
+package com.venta.sistema_pantallas.business.domain.services.catalogo;
+
+import com.venta.sistema_pantallas.business.api.dtos.catalogo.AsignarModeloRequestDto;
+import com.venta.sistema_pantallas.business.api.dtos.catalogo.ProductoCompatibilidadResponseDto;
+
+import java.util.List;
+
+public interface ProductoCompatibilidadService {
+
+    List<ProductoCompatibilidadResponseDto> listarPorProducto(Long idProducto);
+    ProductoCompatibilidadResponseDto asignar(Long idProducto, AsignarModeloRequestDto request);
+    void quitar(Long idProducto, Long idModelo);
+}
+
+
+
+================================================
+FILE: src/main/java/com/venta/sistema_pantallas/business/domain/services/catalogo/ProductoPantallaService.java
+================================================
+package com.venta.sistema_pantallas.business.domain.services.catalogo;
+
+import com.venta.sistema_pantallas.business.api.dtos.catalogo.ProductoFichaResponseDto;
+import com.venta.sistema_pantallas.business.api.dtos.catalogo.ProductoPantallaRequestDto;
+import com.venta.sistema_pantallas.business.api.dtos.catalogo.ProductoPantallaResponseDto;
+import org.springframework.data.domain.Page;
+
+import java.util.List;
+
+public interface ProductoPantallaService {
+
+    ProductoPantallaResponseDto crear(ProductoPantallaRequestDto request);
+
+    List<ProductoPantallaResponseDto> listar(boolean estado);
+
+    ProductoPantallaResponseDto buscarPorId(Long id);
+
+    ProductoPantallaResponseDto actualizar(Long id, ProductoPantallaRequestDto request);
+
+    void desactivar(Long id);
+
+    void activar(Long id);
+
+    Page<ProductoFichaResponseDto> buscar(String texto, boolean estado,
+                                          int pagina, int tamanio, String ordenarPor, String direccion);
+}
+
+
+
+================================================
+FILE: src/main/java/com/venta/sistema_pantallas/business/domain/services/catalogo/ProveedorService.java
+================================================
+package com.venta.sistema_pantallas.business.domain.services.catalogo;
+
+import com.venta.sistema_pantallas.business.api.dtos.catalogo.ProveedorRequestDto;
+import com.venta.sistema_pantallas.business.api.dtos.catalogo.ProveedorResponseDto;
+import org.springframework.data.domain.Page;
+
+import java.util.List;
+
+public interface ProveedorService {
+    ProveedorResponseDto registrar(ProveedorRequestDto request);
+    List<ProveedorResponseDto> listar(boolean estado);
+    ProveedorResponseDto buscarPorId(Long id);
+    ProveedorResponseDto actualizar(Long id, ProveedorRequestDto request);
+    void desactivar(Long id);
+    void activar(Long id);
+    List<ProveedorResponseDto> buscarPorRazonSocial(String razonSocial, boolean estado);
+    Page<ProveedorResponseDto> listarPaginado(boolean estado, int pagina, int tamanio, String ordenarPor, String direccion);
+    Page<ProveedorResponseDto> buscarAvanzado(String texto, boolean estado, int pagina, int tamanio, String ordenarPor, String direccion);}
+
+
+================================================
+FILE: src/main/java/com/venta/sistema_pantallas/business/domain/services/catalogo/ServicioInstalacionService.java
+================================================
+package com.venta.sistema_pantallas.business.domain.services.catalogo;
+
+import com.venta.sistema_pantallas.business.api.dtos.catalogo.ServicioInstalacionRequestDto;
+import com.venta.sistema_pantallas.business.api.dtos.catalogo.ServicioInstalacionResponseDto;
+import com.venta.sistema_pantallas.business.data.entities.enums.NivelComplejidad;
+
+import java.util.List;
+
+public interface ServicioInstalacionService {
+    ServicioInstalacionResponseDto registrar(ServicioInstalacionRequestDto request);
+    List<ServicioInstalacionResponseDto> listar(NivelComplejidad nivel, boolean estado);
+    ServicioInstalacionResponseDto buscarPorId(Long id);
+    ServicioInstalacionResponseDto actualizar(Long id, ServicioInstalacionRequestDto request);
+    void desactivar(Long id);
+    void activar(Long id);
+}
+
+
+================================================
+FILE: src/main/java/com/venta/sistema_pantallas/business/domain/services/catalogo/impl/IngresoMercaderiaServiceImpl.java
+================================================
+package com.venta.sistema_pantallas.business.domain.services.catalogo.impl;
+
+import com.venta.sistema_pantallas.business.api.dtos.catalogo.DetalleIngresoRequestDto;
+import com.venta.sistema_pantallas.business.api.dtos.catalogo.IngresoMercaderiaRequestDto;
+import com.venta.sistema_pantallas.business.api.dtos.catalogo.IngresoMercaderiaResponseDto;
+import com.venta.sistema_pantallas.business.api.exceptions.*;
+import com.venta.sistema_pantallas.business.data.entities.catalogo.DetalleIngreso;
+import com.venta.sistema_pantallas.business.data.entities.catalogo.IngresoMercaderia;
+import com.venta.sistema_pantallas.business.data.entities.catalogo.ProductoPantalla;
+import com.venta.sistema_pantallas.business.data.entities.catalogo.Proveedor;
+import com.venta.sistema_pantallas.business.data.repositories.catalogo.IngresoMercaderiaRepository;
+import com.venta.sistema_pantallas.business.data.repositories.catalogo.ProveedorRepository;
+import com.venta.sistema_pantallas.business.domain.mappers.catalogo.IngresoMercaderiaMapper;
+import com.venta.sistema_pantallas.business.domain.services.catalogo.IngresoMercaderiaService;
+import com.venta.sistema_pantallas.business.domain.services.catalogo.InventarioService;
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import java.math.BigDecimal;
+import java.util.Comparator;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
+
+
+@Slf4j
+@Service
+@RequiredArgsConstructor
+public class IngresoMercaderiaServiceImpl implements IngresoMercaderiaService {
+
+    private final IngresoMercaderiaRepository ingresoRepository;
+    private final ProveedorRepository proveedorRepository;
+    private final InventarioService inventarioService;
+    private final IngresoMercaderiaMapper ingresoMapper;
+
+    @Override
+    @Transactional
+    public IngresoMercaderiaResponseDto registrar(IngresoMercaderiaRequestDto request) {
+
+        // 1. El proveedor debe existir
+        Proveedor proveedor = proveedorRepository.findById(request.idProveedor())
+                .orElseThrow(() -> new ProveedorNoEncontradoException(request.idProveedor()));
+        if (!proveedor.isEstado()) {
+            throw new ProveedorInactivoException(proveedor.getRazonSocial());
+        }
+
+        // 2. Normalizar y evitar el mismo documento dos veces
+        String tipoDocumento = request.tipoDocumento().trim().toUpperCase();
+        String numeroDocumento = request.numeroDocumento().trim().toUpperCase();
+
+        if (ingresoRepository.existsByProveedor_IdProveedorAndTipoDocumentoAndNumeroDocumento(
+                request.idProveedor(), tipoDocumento, numeroDocumento)) {
+            throw new DocumentoDuplicadoException(tipoDocumento, numeroDocumento);
+        }
+
+        // 3. No repetir productos dentro del mismo ingreso
+        Set<Long> productosIds = new HashSet<>();
+        for (DetalleIngresoRequestDto item : request.detalles()) {
+            if (!productosIds.add(item.idProducto())) {
+                throw new ProductoRepetidoException(item.idProducto());
+            }
+        }
+
+        // 4. Guardar la cabecera primero, para tener el ID y armar la referencia
+        IngresoMercaderia ingreso = ingresoRepository.save(
+                IngresoMercaderia.builder()
+                        .proveedor(proveedor)
+                        .tipoDocumento(tipoDocumento)
+                        .numeroDocumento(numeroDocumento)
+                        .fechaIngreso(request.fechaIngreso())
+                        .observacion(request.observacion())
+                        .build());
+
+        String referencia = "ING-" + ingreso.getIdIngreso();
+
+        // 5. Procesar los renglones en orden por ID de producto
+        var itemsOrdenados = request.detalles().stream()
+                .sorted(Comparator.comparing(DetalleIngresoRequestDto::idProducto))
+                .toList();
+
+        BigDecimal total = BigDecimal.ZERO;
+
+        for (DetalleIngresoRequestDto item : itemsOrdenados) {
+
+            ProductoPantalla producto = inventarioService.registrarIngreso(
+                    item.idProducto(), item.cantidad(), item.costoUnitario(), referencia);
+
+            BigDecimal subtotal = item.costoUnitario()
+                    .multiply(BigDecimal.valueOf(item.cantidad()));
+
+            ingreso.agregarDetalle(DetalleIngreso.builder()
+                    .producto(producto)
+                    .cantidad(item.cantidad())
+                    .costoUnitario(item.costoUnitario())
+                    .subtotal(subtotal)
+                    .build());
+
+            total = total.add(subtotal);
+        }
+
+        // 6. Total calculado por el servidor, nunca el que mande el cliente
+        ingreso.setTotal(total);
+        IngresoMercaderia guardado = ingresoRepository.save(ingreso);
+
+        log.info("Ingreso {} registrado con total {}", referencia, total);
+
+        return ingresoMapper.toResponseDto(guardado);
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<IngresoMercaderiaResponseDto> listar() {
+        return ingresoMapper.toResponseListDto(ingresoRepository.listarConDetalles());
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public IngresoMercaderiaResponseDto buscarPorId(Long id) {
+        IngresoMercaderia ingreso = ingresoRepository.buscarConDetalles(id)
+                .orElseThrow(() -> new IngresoNoEncontradoException(id));
+        return ingresoMapper.toResponseDto(ingreso);
+    }
+}
+
+
+
+================================================
+FILE: src/main/java/com/venta/sistema_pantallas/business/domain/services/catalogo/impl/InventarioServiceImpl.java
+================================================
+package com.venta.sistema_pantallas.business.domain.services.catalogo.impl;
+
+import com.venta.sistema_pantallas.business.api.exceptions.ProductoPantallaNoEncontradoException;
+import com.venta.sistema_pantallas.business.api.exceptions.StockInsuficienteException;
+import com.venta.sistema_pantallas.business.data.entities.catalogo.MovimientoInventario;
+import com.venta.sistema_pantallas.business.data.entities.catalogo.ProductoPantalla;
+import com.venta.sistema_pantallas.business.data.entities.enums.TipoMovimiento;
+import com.venta.sistema_pantallas.business.data.entities.enums.TipoStock;
+import com.venta.sistema_pantallas.business.data.repositories.catalogo.MovimientoInventarioRepository;
+import com.venta.sistema_pantallas.business.data.repositories.catalogo.ProductoPantallaRepository;
+import com.venta.sistema_pantallas.business.domain.services.catalogo.InventarioService;
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import java.math.BigDecimal;
+import java.math.RoundingMode;
+import java.time.LocalDateTime;
+
+@Slf4j
+@Service
+@RequiredArgsConstructor
+public class InventarioServiceImpl implements InventarioService {
+
+
+    private final ProductoPantallaRepository productoRepository;
+    private final MovimientoInventarioRepository movimientoRepository;
+
+    @Override
+    @Transactional
+    public ProductoPantalla registrarIngreso(Long idProducto, int cantidad, BigDecimal costoUnitario, String referencia) {
+        validarCantidad(cantidad);
+        ProductoPantalla producto = bloquearProducto(idProducto);
+        producto.setCostoPromedioCompra(
+                calcularCostoPromedio(producto, cantidad, costoUnitario));
+
+        aplicarMovimiento(producto, cantidad, null, TipoStock.DISPONIBLE,
+                TipoMovimiento.INGRESO, costoUnitario, referencia, "Ingreso de mercaderÃ­a");
+
+        return producto;
+    }
+
+    @Override
+    @Transactional
+    public void moverStock(Long idProducto, int cantidad, TipoStock origen, TipoStock destino, TipoMovimiento tipo, String referencia, String motivo) {
+        validarCantidad(cantidad);
+        if (origen == null && destino == null) {
+            throw new IllegalArgumentException("Un movimiento necesita origen o destino");
+        }
+        ProductoPantalla producto = bloquearProducto(idProducto);
+        aplicarMovimiento(producto, cantidad, origen, destino, tipo, null, referencia, motivo);
+    }
+
+    // ---------- mÃ©todos privados ----------
+
+    private ProductoPantalla bloquearProducto(Long idProducto) {
+        return productoRepository.buscarParaActualizar(idProducto)
+                .orElseThrow(() -> new ProductoPantallaNoEncontradoException(idProducto));
+    }
+
+    private void validarCantidad(int cantidad) {
+        if (cantidad <= 0) {
+            throw new IllegalArgumentException("La cantidad debe ser mayor que cero");
+        }
+    }
+
+    private void aplicarMovimiento(ProductoPantalla producto, int cantidad,
+                                   TipoStock origen, TipoStock destino,
+                                   TipoMovimiento tipo, BigDecimal costoUnitario,
+                                   String referencia, String motivo) {
+        if (origen != null) {
+            int actual = obtenerStock(producto, origen);
+            if (actual < cantidad) {
+                throw new StockInsuficienteException(producto.getSku(), origen, actual, cantidad);
+            }
+            cambiarStock(producto, origen, -cantidad);
+        }
+        if (destino != null) {
+            cambiarStock(producto, destino, cantidad);
+        }
+
+        productoRepository.save(producto);
+
+        movimientoRepository.save(MovimientoInventario.builder()
+                .producto(producto)
+                .tipoMovimiento(tipo)
+                .cantidad(cantidad)
+                .stockOrigen(origen)
+                .stockDestino(destino)
+                .costoUnitario(costoUnitario)
+                .fechaMovimiento(LocalDateTime.now())
+                .motivo(motivo)
+                .referencia(referencia)
+                .build());
+
+        log.info("Movimiento {} de {} unidad(es) del producto {}", tipo, cantidad, producto.getSku());
+    }
+
+    private int obtenerStock(ProductoPantalla producto, TipoStock tipo) {
+        return switch (tipo) {
+            case DISPONIBLE -> producto.getStockDisponible();
+            case CONDICION -> producto.getStockCondicion();
+            case CUARENTENA -> producto.getStockCuarentena();
+        };
+    }
+
+    private void cambiarStock(ProductoPantalla producto, TipoStock tipo, int delta) {
+        switch (tipo) {
+            case DISPONIBLE -> producto.setStockDisponible(producto.getStockDisponible() + delta);
+            case CONDICION -> producto.setStockCondicion(producto.getStockCondicion() + delta);
+            case CUARENTENA -> producto.setStockCuarentena(producto.getStockCuarentena() + delta);
+        }
+    }
+
+    private BigDecimal calcularCostoPromedio(ProductoPantalla producto, int cantidad,
+                                             BigDecimal costoNuevo) {
+        int stockPropio = producto.getStockDisponible() + producto.getStockCondicion();
+        BigDecimal costoActual = producto.getCostoPromedioCompra();
+
+        if (costoActual == null || stockPropio == 0) {
+            return costoNuevo.setScale(2, RoundingMode.HALF_UP);
+        }
+
+        BigDecimal valorActual = costoActual.multiply(BigDecimal.valueOf(stockPropio));
+        BigDecimal valorNuevo = costoNuevo.multiply(BigDecimal.valueOf(cantidad));
+
+        return valorActual.add(valorNuevo)
+                .divide(BigDecimal.valueOf(stockPropio + cantidad), 2, RoundingMode.HALF_UP);
+    }
+
+
+}
+
+
+
+================================================
+FILE: src/main/java/com/venta/sistema_pantallas/business/domain/services/catalogo/impl/ModeloCompatibleServiceImpl.java
+================================================
+package com.venta.sistema_pantallas.business.domain.services.catalogo.impl;
+
+import com.venta.sistema_pantallas.business.api.dtos.catalogo.ModeloCompatibleRequestDto;
+import com.venta.sistema_pantallas.business.api.dtos.catalogo.ModeloCompatibleResponseDto;
+import com.venta.sistema_pantallas.business.data.entities.catalogo.ModeloCompatible;
+import com.venta.sistema_pantallas.business.data.repositories.catalogo.ModeloCompatibleRepository;
+import com.venta.sistema_pantallas.business.domain.mappers.catalogo.ModeloCompatibleMapper;
+import com.venta.sistema_pantallas.business.domain.services.catalogo.ModeloCompatibleService;
+import lombok.RequiredArgsConstructor;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+import java.util.List;
+
+@Service
+@RequiredArgsConstructor
+@Transactional(readOnly = true)
+public class ModeloCompatibleServiceImpl implements ModeloCompatibleService {
+
+    private final ModeloCompatibleRepository repository;
+    private final ModeloCompatibleMapper mapper;
+
+    @Override
+    @Transactional
+    public ModeloCompatibleResponseDto registrar(ModeloCompatibleRequestDto request) {
+
+        if(repository.existsByNombreModeloIgnoreCase(request.getNombreModelo())){
+          throw new IllegalArgumentException("El modelo compatible ya se encuentra registrado");
+        }
+        ModeloCompatible modelo = mapper.toEntity(request);
+        ModeloCompatible modeloGuardado = repository.save(modelo);
+        return mapper.toResponseDto(modeloGuardado);
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<ModeloCompatibleResponseDto> listarTodos() {
+        return mapper.toResponseListDto(repository.findAll());
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public ModeloCompatibleResponseDto buscarPorId(Long id) {
+        ModeloCompatible modelo = repository.findById(id)
+                .orElseThrow(() -> new IllegalArgumentException(
+                        "No se encontro el modelo compatible con ID: "+id
+                ));
+        return mapper.toResponseDto(modelo);
+    }
+}
+
+
+
+================================================
+FILE: src/main/java/com/venta/sistema_pantallas/business/domain/services/catalogo/impl/ProductoCompatibilidadServiceImpl.java
+================================================
+package com.venta.sistema_pantallas.business.domain.services.catalogo.impl;
+
+import com.venta.sistema_pantallas.business.api.dtos.catalogo.AsignarModeloRequestDto;
+import com.venta.sistema_pantallas.business.api.dtos.catalogo.ProductoCompatibilidadResponseDto;
+import com.venta.sistema_pantallas.business.api.exceptions.CompatibilidadDuplicadaException;
+import com.venta.sistema_pantallas.business.api.exceptions.CompatibilidadNoEncontradaException;
+import com.venta.sistema_pantallas.business.api.exceptions.ProductoPantallaNoEncontradoException;
+import com.venta.sistema_pantallas.business.data.entities.catalogo.ModeloCompatible;
+import com.venta.sistema_pantallas.business.data.entities.catalogo.ProductoCompatibilidad;
+import com.venta.sistema_pantallas.business.data.entities.catalogo.ProductoCompatibilidadId;
+import com.venta.sistema_pantallas.business.data.entities.catalogo.ProductoPantalla;
+import com.venta.sistema_pantallas.business.data.repositories.catalogo.ModeloCompatibleRepository;
+import com.venta.sistema_pantallas.business.data.repositories.catalogo.ProductoCompatibilidadRepository;
+import com.venta.sistema_pantallas.business.data.repositories.catalogo.ProductoPantallaRepository;
+import com.venta.sistema_pantallas.business.domain.mappers.catalogo.ProductoCompatibilidadMapper;
+import com.venta.sistema_pantallas.business.domain.services.catalogo.ProductoCompatibilidadService;
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import java.util.List;
+
+@Slf4j
+@Service
+@RequiredArgsConstructor
+public class ProductoCompatibilidadServiceImpl implements ProductoCompatibilidadService{
+
+    private final ProductoPantallaRepository productoRepository;
+    private final ModeloCompatibleRepository modeloRepository;
+    private final ProductoCompatibilidadRepository compatibilidadRepository;
+    private final ProductoCompatibilidadMapper compatibilidadMapper;
+
+    @Override
+    @Transactional
+    public ProductoCompatibilidadResponseDto asignar(Long idProducto, AsignarModeloRequestDto request) {
+
+        ProductoPantalla producto = productoRepository.findById(idProducto)
+                .orElseThrow(() -> new ProductoPantallaNoEncontradoException(idProducto));
+
+        String nombre = request.nombreModelo().trim();
+
+        // Si el modelo no existe, se crea al vuelo
+        ModeloCompatible modelo = modeloRepository.findByNombreModeloIgnoreCase(nombre)
+                .orElseGet(() -> modeloRepository.save(
+                        ModeloCompatible.builder().nombreModelo(nombre).build()));
+
+        ProductoCompatibilidadId id =
+                new ProductoCompatibilidadId(producto.getIdProducto(), modelo.getIdModelo());
+
+        if (compatibilidadRepository.existsById(id)) {
+            throw new CompatibilidadDuplicadaException(producto.getSku(), modelo.getNombreModelo());
+        }
+
+        ProductoCompatibilidad vinculo = ProductoCompatibilidad.builder()
+                .id(id)
+                .producto(producto)
+                .modelo(modelo)
+                .build();
+
+        log.info("Modelo {} asignado al producto {}", modelo.getNombreModelo(), producto.getSku());
+
+        return compatibilidadMapper.toResponseDto(compatibilidadRepository.save(vinculo));
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<ProductoCompatibilidadResponseDto> listarPorProducto(Long idProducto) {
+        if (!productoRepository.existsById(idProducto)) {
+            throw new ProductoPantallaNoEncontradoException(idProducto);
+        }
+        return compatibilidadMapper.toResponseListDto(
+                compatibilidadRepository.buscarPorProducto(idProducto));
+    }
+
+    @Override
+    @Transactional
+    public void quitar(Long idProducto, Long idModelo) {
+        ProductoCompatibilidadId id = new ProductoCompatibilidadId(idProducto, idModelo);
+        if (!compatibilidadRepository.existsById(id)) {
+            throw new CompatibilidadNoEncontradaException(idProducto, idModelo);
+        }
+        compatibilidadRepository.deleteById(id);
+    }
+
+}
+
+
+
+================================================
+FILE: src/main/java/com/venta/sistema_pantallas/business/domain/services/catalogo/impl/ProductoPantallaServiceImpl.java
+================================================
+package com.venta.sistema_pantallas.business.domain.services.catalogo.impl;
+
+import com.venta.sistema_pantallas.business.api.dtos.catalogo.ProductoFichaResponseDto;
+import com.venta.sistema_pantallas.business.api.dtos.catalogo.ProductoPantallaRequestDto;
+import com.venta.sistema_pantallas.business.api.dtos.catalogo.ProductoPantallaResponseDto;
+import com.venta.sistema_pantallas.business.data.repositories.catalogo.ProductoCompatibilidadRepository;
+import com.venta.sistema_pantallas.business.data.repositories.catalogo.ProductoPantallaRepository;
+import com.venta.sistema_pantallas.business.domain.mappers.catalogo.ProductoPantallaMapper;
+import com.venta.sistema_pantallas.business.data.entities.catalogo.ProductoPantalla;
+import com.venta.sistema_pantallas.business.domain.services.catalogo.ProductoPantallaService;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
+import org.springframework.stereotype.Service;
+import com.venta.sistema_pantallas.business.api.exceptions.ProductoPantallaNoEncontradoException;
+import com.venta.sistema_pantallas.business.api.exceptions.SkuDuplicadoException;
+
+import org.springframework.transaction.annotation.Transactional;
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+
+
+import java.util.List;
+import java.util.Map;
+import java.util.stream.Collectors;
+
+
+@Slf4j
+@Service
+@RequiredArgsConstructor
+public class ProductoPantallaServiceImpl implements ProductoPantallaService {
+
+    private final ProductoPantallaRepository productoPantallaRepository;
+    private final ProductoPantallaMapper productoPantallaMapper;
+    private final ProductoCompatibilidadRepository compatibilidadRepository;
+
+    @Override
+    @Transactional
+    public ProductoPantallaResponseDto crear(ProductoPantallaRequestDto request) {
+
+        // Verificar si el SKU ya existe
+        boolean skuExiste = productoPantallaRepository.existsBySku(request.getSku());
+
+        if (skuExiste) {
+            throw new SkuDuplicadoException(request.getSku());
+        }
+
+        // Convertir el DTO en una entidad
+        ProductoPantalla producto = productoPantallaMapper.toEntity(request);
+
+        // Guardar el producto en la base de datos
+        ProductoPantalla productoGuardado = productoPantallaRepository.save(producto);
+
+        log.info("Producto registrado con ID {}", productoGuardado.getIdProducto());
+
+        // Convertir la entidad guardada en DTO de respuesta
+        return productoPantallaMapper.toResponseDto(productoGuardado);
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<ProductoPantallaResponseDto> listar(boolean estado) {
+        return productoPantallaMapper.toResponseListDto(productoPantallaRepository.findByEstado(estado));
+    }
+
+
+    @Override
+    @Transactional(readOnly = true)
+    public ProductoPantallaResponseDto buscarPorId(Long id) {
+
+        ProductoPantalla producto = productoPantallaRepository.findById(id)
+                .orElseThrow(() -> new ProductoPantallaNoEncontradoException(id));
+
+        return productoPantallaMapper.toResponseDto(producto);
+    }
+
+    @Override
+    @Transactional
+    public ProductoPantallaResponseDto actualizar(Long id, ProductoPantallaRequestDto request) {
+
+        ProductoPantalla producto = productoPantallaRepository.findById(id)
+                .orElseThrow(() -> new ProductoPantallaNoEncontradoException(id));
+
+        if (!producto.getSku().equals(request.getSku())
+                && productoPantallaRepository.existsBySku(request.getSku())) {
+
+            throw new SkuDuplicadoException(request.getSku());
+        }
+
+        productoPantallaMapper.updateEntity(request, producto);
+
+        ProductoPantalla productoActualizado = productoPantallaRepository.save(producto);
+
+        log.info("Producto actualizado con ID {}", id);
+
+        return productoPantallaMapper.toResponseDto(productoActualizado);
+    }
+
+
+    @Override
+    @Transactional
+    public void desactivar(Long id) {
+        ProductoPantalla producto = productoPantallaRepository.findById(id)
+                .orElseThrow(() -> new ProductoPantallaNoEncontradoException(id));
+        producto.setEstado(false);
+        log.info("Producto desactivado con ID {}", id);
+    }
+
+    @Override
+    @Transactional
+    public void activar(Long id) {
+        ProductoPantalla producto = productoPantallaRepository.findById(id)
+                .orElseThrow(() -> new ProductoPantallaNoEncontradoException(id));
+        producto.setEstado(true);
+        log.info("Producto activado con ID {}", id);
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public Page<ProductoFichaResponseDto> buscar(String texto, boolean estado,
+                                                 int pagina, int tamanio, String ordenarPor, String direccion) {
+
+        Sort sort = direccion.equalsIgnoreCase("desc")
+                ? Sort.by(ordenarPor).descending()
+                : Sort.by(ordenarPor).ascending();
+        Pageable pageable = PageRequest.of(pagina, tamanio, sort);
+
+        Page<ProductoPantalla> productos = productoPantallaRepository.buscar(texto, estado, pageable);
+
+        List<Long> ids = productos.getContent().stream().map(ProductoPantalla::getIdProducto).toList();
+
+        // Una sola consulta para traer los modelos de TODOS los productos de la pÃ¡gina
+        Map<Long, List<String>> modelosPorProducto = ids.isEmpty()
+                ? Map.of()
+                : compatibilidadRepository.buscarPorProductos(ids).stream()
+                .collect(Collectors.groupingBy(
+                        pc -> pc.getId().getIdProducto(),
+                        Collectors.mapping(pc -> pc.getModelo().getNombreModelo(), Collectors.toList())));
+
+        return productos.map(p -> new ProductoFichaResponseDto(
+                p.getIdProducto(), p.getSku(), p.getMarca(), p.getNombreBase(), p.getCalidad(),
+                p.isTieneMarco(), p.getPrecioVenta(), p.getStockDisponible(), p.getStockCondicion(),
+                modelosPorProducto.getOrDefault(p.getIdProducto(), List.of())));
+    }
+}
+
+
+
+================================================
+FILE: src/main/java/com/venta/sistema_pantallas/business/domain/services/catalogo/impl/ProveedorServiceImpl.java
+================================================
+package com.venta.sistema_pantallas.business.domain.services.catalogo.impl;
+
+import com.venta.sistema_pantallas.business.api.dtos.catalogo.ProveedorRequestDto;
+import com.venta.sistema_pantallas.business.api.dtos.catalogo.ProveedorResponseDto;
+import com.venta.sistema_pantallas.business.api.exceptions.ProveedorNoEncontradoException;
+import com.venta.sistema_pantallas.business.api.exceptions.RucDuplicadoException;
+import com.venta.sistema_pantallas.business.data.entities.catalogo.Proveedor;
+import com.venta.sistema_pantallas.business.data.repositories.catalogo.ProveedorRepository;
+import com.venta.sistema_pantallas.business.domain.services.catalogo.ProveedorService;
+import lombok.RequiredArgsConstructor;
+import lombok.extern.java.Log;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import java.util.List;
+
+@Slf4j
+@Service
+@RequiredArgsConstructor
+public class ProveedorServiceImpl implements ProveedorService {
+
+    private final ProveedorRepository proveedorRepository;
+
+    @Override
+    @Transactional
+    public ProveedorResponseDto registrar(ProveedorRequestDto request) {
+
+        if (proveedorRepository.existsByRuc(request.ruc())) {
+            throw new RucDuplicadoException(request.ruc());
+        }
+
+        Proveedor proveedor = Proveedor.builder()
+                .razonSocial(request.razonSocial().trim())
+                .ruc(request.ruc())
+                .telefono(request.telefono())
+                .direccion(request.direccion())
+                .correo(request.correo())
+                .build();
+
+        Proveedor guardado = proveedorRepository.save(proveedor);
+        log.info("Proveedor registrado con ID {}", guardado.getIdProveedor());
+
+        return convertirAResponse(guardado);
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<ProveedorResponseDto> listar(boolean estado) {
+        return proveedorRepository.findByEstado(estado).stream()
+                .map(this::convertirAResponse)
+                .toList();
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public ProveedorResponseDto buscarPorId(Long id) {
+        return convertirAResponse(obtenerOLanzar(id));
+    }
+
+    @Override
+    @Transactional
+    public ProveedorResponseDto actualizar(Long id, ProveedorRequestDto request) {
+
+        Proveedor proveedor = obtenerOLanzar(id);
+
+        if (proveedorRepository.existsByRucAndIdProveedorNot(request.ruc(), id)) {
+            throw new RucDuplicadoException(request.ruc());
+        }
+
+        proveedor.setRazonSocial(request.razonSocial().trim());
+        proveedor.setRuc(request.ruc());
+        proveedor.setTelefono(request.telefono());
+        proveedor.setDireccion(request.direccion());
+        proveedor.setCorreo(request.correo());
+
+        Proveedor actualizado = proveedorRepository.save(proveedor);
+        log.info("Proveedor actualizado con ID {}", id);
+
+        return convertirAResponse(actualizado);
+    }
+
+    @Override
+    @Transactional
+    public void desactivar(Long id) {
+        Proveedor proveedor = obtenerOLanzar(id);
+        proveedor.setEstado(false);
+        proveedorRepository.save(proveedor);
+        log.info("Proveedor desactivado con ID {}", id);
+    }
+
+    @Override
+    @Transactional
+    public void activar(Long id) {
+        Proveedor proveedor = obtenerOLanzar(id);
+        proveedor.setEstado(true);
+        proveedorRepository.save(proveedor);
+        log.info("Proveedor activado con ID {}",id);
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<ProveedorResponseDto> buscarPorRazonSocial(String razonSocial, boolean estado) {
+        return proveedorRepository.findByRazonSocialContainingIgnoreCaseAndEstado(razonSocial, estado).stream()
+                .map(this::convertirAResponse)
+                .toList();
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public Page<ProveedorResponseDto> listarPaginado(
+            boolean estado, int pagina, int tamanio, String ordenarPor, String direccion) {
+        Pageable pageable = crearPageable(pagina, tamanio, ordenarPor, direccion);
+        return proveedorRepository.findAll(pageable).map(this::convertirAResponse);
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public Page<ProveedorResponseDto> buscarAvanzado(
+            String texto, boolean estado, int pagina, int tamanio, String ordenarPor, String direccion) {
+
+        Pageable pageable = crearPageable(pagina, tamanio, ordenarPor, direccion);
+        return proveedorRepository.buscarAvanzado(texto, estado, pageable).map(this::convertirAResponse);
+    }
+
+    // ---------- mÃ©todos privados ----------
+
+    private Proveedor obtenerOLanzar(Long id) {
+        return proveedorRepository.findById(id)
+                .orElseThrow(() -> new ProveedorNoEncontradoException(id));
+    }
+
+    private Pageable crearPageable(int pagina, int tamanio, String ordenarPor, String direccion) {
+        Sort sort = direccion.equalsIgnoreCase("desc")
+                ? Sort.by(ordenarPor).descending()
+                : Sort.by(ordenarPor).ascending();
+        return PageRequest.of(pagina, tamanio, sort);
+    }
+
+    private ProveedorResponseDto convertirAResponse(Proveedor p) {
+        return new ProveedorResponseDto(
+                p.getIdProveedor(),
+                p.getRazonSocial(),
+                p.getRuc(),
+                p.getTelefono(),
+                p.getDireccion(),
+                p.getCorreo(),
+                p.isEstado()
+        );
+    }
+}
+
+
+
+================================================
+FILE: src/main/java/com/venta/sistema_pantallas/business/domain/services/catalogo/impl/ServicioInstalacionServiceImpl.java
+================================================
+package com.venta.sistema_pantallas.business.domain.services.catalogo.impl;
+
+import com.venta.sistema_pantallas.business.api.dtos.catalogo.ServicioInstalacionRequestDto;
+import com.venta.sistema_pantallas.business.api.dtos.catalogo.ServicioInstalacionResponseDto;
+import com.venta.sistema_pantallas.business.api.exceptions.ServicioInstalacionNoEncontradoException;
+import com.venta.sistema_pantallas.business.data.entities.catalogo.ServicioInstalacion;
+import com.venta.sistema_pantallas.business.data.entities.enums.NivelComplejidad;
+import com.venta.sistema_pantallas.business.data.repositories.catalogo.ServicioInstalacionRepository;
+import com.venta.sistema_pantallas.business.domain.services.catalogo.ServicioInstalacionService;
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import java.util.List;
+
+@Slf4j
+@Service
+@RequiredArgsConstructor
+public class ServicioInstalacionServiceImpl implements ServicioInstalacionService {
+
+    private final ServicioInstalacionRepository servicioRepository;
+
+    @Override
+    @Transactional
+    public ServicioInstalacionResponseDto registrar(ServicioInstalacionRequestDto request) {
+        ServicioInstalacion servicio = ServicioInstalacion.builder()
+                .nombre(request.nombre().trim())
+                .nivelComplejidad(request.nivelComplejidad())
+                .descripcion(request.descripcion())
+                .precio(request.precio())
+                .build();
+        ServicioInstalacion guardado = servicioRepository.save(servicio);
+        log.info("Servicio de instalaciÃ³n registrado con ID {}", guardado.getIdServicio());
+        return convertirAResponse(guardado);
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<ServicioInstalacionResponseDto> listar(NivelComplejidad nivel, boolean estado) {
+        List<ServicioInstalacion> servicios = (nivel == null)
+                ? servicioRepository.findByEstado(estado)
+                : servicioRepository.findByNivelComplejidadAndEstado(nivel, estado);
+        return servicios.stream().map(this::convertirAResponse).toList();
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public ServicioInstalacionResponseDto buscarPorId(Long id) {
+        return convertirAResponse(obtenerOLanzar(id));
+    }
+
+    @Override
+    @Transactional
+    public ServicioInstalacionResponseDto actualizar(Long id, ServicioInstalacionRequestDto request) {
+        ServicioInstalacion servicio = obtenerOLanzar(id);
+        servicio.setNombre(request.nombre().trim());
+        servicio.setNivelComplejidad(request.nivelComplejidad());
+        servicio.setDescripcion(request.descripcion());
+        servicio.setPrecio(request.precio());
+        log.info("Servicio de instalaciÃ³n actualizado con ID {}", id);
+        return convertirAResponse(servicioRepository.save(servicio));
+    }
+
+    @Override
+    @Transactional
+    public void desactivar(Long id) {
+        obtenerOLanzar(id).setEstado(false);
+    }
+
+    @Override
+    @Transactional
+    public void activar(Long id) {
+        obtenerOLanzar(id).setEstado(true);
+    }
+
+    private ServicioInstalacion obtenerOLanzar(Long id) {
+        return servicioRepository.findById(id)
+                .orElseThrow(() -> new ServicioInstalacionNoEncontradoException(id));
+    }
+
+    private ServicioInstalacionResponseDto convertirAResponse(ServicioInstalacion s) {
+        return new ServicioInstalacionResponseDto(
+                s.getIdServicio(), s.getNombre(), s.getNivelComplejidad(),
+                s.getDescripcion(), s.getPrecio(), s.isEstado());
+    }
+}
+
+
+
+================================================
+FILE: src/main/java/com/venta/sistema_pantallas/business/domain/services/seguridad/ClienteService.java
+================================================
+package com.venta.sistema_pantallas.business.domain.services.seguridad;
+
+import com.venta.sistema_pantallas.business.api.dtos.seguridad.ClienteRequestDto;
+import com.venta.sistema_pantallas.business.api.dtos.seguridad.ClienteResponseDto;
+
+import java.util.List;
+
+public interface ClienteService {
+
+    ClienteResponseDto crear(ClienteRequestDto clienteRequestDto);
+
+    List<ClienteResponseDto> listar();
+
+    ClienteResponseDto buscarPorId(Integer id);
+
+    List<ClienteResponseDto> buscarPorRazonSocial(String razonSocial);
+
+    ClienteResponseDto actualizar(Integer id, ClienteRequestDto clienteRequestDto);
+
+    void eliminar(Integer id);
+}
+
+
+
+================================================
+FILE: src/main/java/com/venta/sistema_pantallas/business/domain/services/seguridad/impl/ClienteServiceImpl.java
+================================================
+package com.venta.sistema_pantallas.business.domain.services.seguridad.impl;
+
+import com.venta.sistema_pantallas.business.api.dtos.seguridad.ClienteRequestDto;
+import com.venta.sistema_pantallas.business.api.dtos.seguridad.ClienteResponseDto;
+import com.venta.sistema_pantallas.business.api.exceptions.ClienteNoEncontradoException;
+import com.venta.sistema_pantallas.business.api.exceptions.DniRucDuplicadoException;
+import com.venta.sistema_pantallas.business.api.exceptions.RazonSocialDuplicadaException;
+import com.venta.sistema_pantallas.business.data.entities.comercial.Cliente;
+import com.venta.sistema_pantallas.business.data.repositories.seguridad.ClienteRepository;
+import com.venta.sistema_pantallas.business.domain.mappers.seguridad.ClienteMapper;
+import com.venta.sistema_pantallas.business.domain.services.seguridad.ClienteService;
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import java.math.BigDecimal;
+import java.util.List;
+import java.util.Optional;
+
+@Slf4j
+@Service
+@RequiredArgsConstructor
+public class ClienteServiceImpl implements ClienteService {
+
+    private final ClienteRepository clienteRepository;
+    private final ClienteMapper clienteMapper;
+
+    @Override
+    @Transactional
+    public ClienteResponseDto crear(ClienteRequestDto clienteRequestDto) {
+
+        if (clienteRepository.existsByRazonSocialIgnoreCase(clienteRequestDto.getRazonSocial())) {
+            throw new RazonSocialDuplicadaException(clienteRequestDto.getRazonSocial());
+        }
+
+        if (clienteRequestDto.getDniRuc() != null && !clienteRequestDto.getDniRuc().isBlank()) {
+            if (clienteRepository.existsByDniRuc(clienteRequestDto.getDniRuc())) {
+                throw new DniRucDuplicadoException(clienteRequestDto.getDniRuc());
+            }
+        }
+
+        Cliente cliente = clienteMapper.toEntity(clienteRequestDto);
+
+        // Asegurar valores por defecto si vienen nulos en el JSON
+        if (cliente.getEsCredito() == null) {
+            cliente.setEsCredito(false);
+        }
+        if (cliente.getLimiteCredito() == null) {
+            cliente.setLimiteCredito(BigDecimal.ZERO);
+        }
+
+        Cliente clienteGuardado = clienteRepository.save(cliente);
+
+        log.info("Cliente registrado con ID {}", clienteGuardado.getId());
+
+        return clienteMapper.toResponseDto(clienteGuardado);
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public ClienteResponseDto buscarPorId(Integer id) {
+
+        Optional<Cliente> clienteEncontrado = clienteRepository.findById(id);
+
+        if (clienteEncontrado.isEmpty()) {
+            throw new ClienteNoEncontradoException(id);
+        }
+
+        return clienteMapper.toResponseDto(clienteEncontrado.get());
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<ClienteResponseDto> listar() {
+        List<Cliente> clientes = clienteRepository.findAll();
+        return clienteMapper.toResponseListDto(clientes);
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<ClienteResponseDto> buscarPorRazonSocial(String razonSocial) {
+        List<Cliente> clientes = clienteRepository.findByRazonSocialContainingIgnoreCase(razonSocial);
+        return clienteMapper.toResponseListDto(clientes);
+    }
+
+    @Override
+    @Transactional
+    public ClienteResponseDto actualizar(Integer id, ClienteRequestDto clienteRequestDto) {
+
+        Optional<Cliente> clienteEncontrado = clienteRepository.findById(id);
+
+        if (clienteEncontrado.isEmpty()) {
+            throw new ClienteNoEncontradoException(id);
+        }
+
+        Cliente cliente = clienteEncontrado.get();
+
+        Optional<Cliente> clienteConRazonSocial = clienteRepository.findByRazonSocialIgnoreCase(clienteRequestDto.getRazonSocial());
+
+        if (clienteConRazonSocial.isPresent() && !clienteConRazonSocial.get().getId().equals(id)) {
+            throw new RazonSocialDuplicadaException(clienteRequestDto.getRazonSocial());
+        }
+
+        if (clienteRequestDto.getDniRuc() != null && !clienteRequestDto.getDniRuc().isBlank()) {
+            Optional<Cliente> clienteConDniRuc = clienteRepository.findByDniRuc(clienteRequestDto.getDniRuc());
+
+            if (clienteConDniRuc.isPresent() && !clienteConDniRuc.get().getId().equals(id)) {
+                throw new DniRucDuplicadoException(clienteRequestDto.getDniRuc());
+            }
+        }
+
+        clienteMapper.updateEntity(clienteRequestDto, cliente);
+
+        if (cliente.getEsCredito() == null) {
+            cliente.setEsCredito(false);
+        }
+        if (cliente.getLimiteCredito() == null) {
+            cliente.setLimiteCredito(BigDecimal.ZERO);
+        }
+
+        Cliente clienteActualizado = clienteRepository.save(cliente);
+
+        log.info("Cliente actualizado con ID {}", id);
+
+        return clienteMapper.toResponseDto(clienteActualizado);
+    }
+
+    @Override
+    @Transactional
+    public void eliminar(Integer id) {
+
+        Optional<Cliente> clienteEncontrado = clienteRepository.findById(id);
+
+        if (clienteEncontrado.isEmpty()) {
+            throw new ClienteNoEncontradoException(id);
+        }
+
+        clienteRepository.delete(clienteEncontrado.get());
+
+        log.info("Cliente eliminado con ID {}", id);
+    }
+}
+
+
+
+================================================
+FILE: src/main/resources/application.yaml
+================================================
+
+spring:
+  application:
+    name: sistema-pantallas
+
+  datasource:
+    url: jdbc:mysql://localhost:3306/sistema_pantallas_db
+    username: root
+    password:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.MariaDBDialect
+
+  jackson:
+    deserialization:
+      fail-on-unknown-properties: true
+
+server:
+  port: 8082
+
+
+
+================================================
+FILE: src/test/java/com/venta/sistema_pantallas/SistemaPantallasApplicationTests.java
+================================================
+package com.venta.sistema_pantallas;
+
+import org.junit.jupiter.api.Test;
+import org.springframework.boot.test.context.SpringBootTest;
+
+@SpringBootTest
+class SistemaPantallasApplicationTests {
+
+	@Test
+	void contextLoads() {
+	}
+
+}
+
+
+
+================================================
+FILE: .mvn/wrapper/maven-wrapper.properties
+================================================
+wrapperVersion=3.3.4
+distributionType=only-script
+distributionUrl=https://repo.maven.apache.org/maven2/org/apache/maven/apache-maven/3.10.1/apache-maven-3.10.1-bin.zip
+
+

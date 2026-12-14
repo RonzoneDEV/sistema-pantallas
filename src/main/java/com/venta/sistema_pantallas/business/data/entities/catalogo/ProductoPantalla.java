@@ -15,15 +15,16 @@ import java.math.BigDecimal;
     public class ProductoPantalla {
         @Id
         @GeneratedValue(strategy = GenerationType.IDENTITY)
-        private Long id;
+        @Column(name = "id")
+        private Long idProducto;
 
         @Column(nullable = false,unique = true,length = 30)
         private String sku;
 
-        @Column(nullable = false,length = 50)
+        @Column(nullable = false,length = 60)
         private String marca;
 
-        @Column(nullable = false,length = 100)
+        @Column(nullable = false,length = 120)
         private String nombreBase;
 
         @Enumerated(EnumType.STRING)

@@ -1,6 +1,7 @@
 
 package com.venta.sistema_pantallas.business.data.entities.catalogo;
 
+import com.venta.sistema_pantallas.business.data.entities.enums.TipoStock;
 import jakarta.persistence.*;
 import lombok.*;
 
@@ -14,7 +15,6 @@ import com.venta.sistema_pantallas.business.data.entities.enums.TipoMovimiento;
 @AllArgsConstructor
 @Builder
 @Getter
-@Setter
 public class MovimientoInventario {
 
     @Id
@@ -32,11 +32,13 @@ public class MovimientoInventario {
     @Column(nullable = false)
     private Integer cantidad;
 
-    @Column(length = 30)
-    private String stockOrigen;
+    @Enumerated(EnumType.STRING)
+    @Column
+    private TipoStock stockOrigen;
 
-    @Column(length = 30)
-    private String stockDestino;
+    @Enumerated(EnumType.STRING)
+    @Column
+    private TipoStock stockDestino;
 
     @Column(precision = 10, scale = 2)
     private BigDecimal costoUnitario;
@@ -49,4 +51,9 @@ public class MovimientoInventario {
 
     @Column(length = 60)
     private String referencia;
+
+     /*@ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "id_usuario", nullable = false)
+    private Usuario usuario;*/
+
 }

@@ -10,6 +10,7 @@ import org.springframework.validation.FieldError;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
+import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
 
 import java.time.LocalDateTime;
 import java.util.HashMap;
@@ -19,135 +20,96 @@ import java.util.Map;
 @RestControllerAdvice
 public class GlobalExceptionHandler {
 
-    @ExceptionHandler(ProductoPantallaNoEncontradoException.class)
-    public ResponseEntity<ApiErrorDto> manejarProductoNoEncontrado(
-            ProductoPantallaNoEncontradoException ex,
-            HttpServletRequest request) {
-
-        ApiErrorDto error = new ApiErrorDto(
-                LocalDateTime.now(),
-                HttpStatus.NOT_FOUND.value(),
-                "Not Found",
-                ex.getMessage(),
-                request.getRequestURI(),
-                null
-        );
-
-        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(error);
+    // ---------- 404: algo que se busca no existe ----------
+    @ExceptionHandler({
+            ProductoPantallaNoEncontradoException.class,
+            ClienteNoEncontradoException.class,
+            ProveedorNoEncontradoException.class,
+            IngresoNoEncontradoException.class,
+            ServicioInstalacionNoEncontradoException.class,
+            CompatibilidadNoEncontradaException.class
+    })
+    public ResponseEntity<ApiErrorDto> manejarNoEncontrado(
+            RuntimeException ex, HttpServletRequest request) {
+        return construirRespuesta(HttpStatus.NOT_FOUND, ex.getMessage(), request, null);
     }
 
-    @ExceptionHandler(SkuDuplicadoException.class)
-    public ResponseEntity<ApiErrorDto> manejarSkuDuplicado(
-            SkuDuplicadoException ex,
-            HttpServletRequest request) {
-
-        ApiErrorDto error = new ApiErrorDto(
-                LocalDateTime.now(),
-                HttpStatus.CONFLICT.value(),
-                "Conflict",
-                ex.getMessage(),
-                request.getRequestURI(),
-                null
-        );
-
-        return ResponseEntity.status(HttpStatus.CONFLICT).body(error);
+    // ---------- 409: choca con algo que ya existe o con el estado actual ----------
+    @ExceptionHandler({
+            SkuDuplicadoException.class,
+            DniRucDuplicadoException.class,
+            RazonSocialDuplicadaException.class,
+            DocumentoDuplicadoException.class,
+            StockInsuficienteException.class,
+            CompatibilidadDuplicadaException.class,
+            RucDuplicadoException.class,
+            ProveedorInactivoException.class
+    })
+    public ResponseEntity<ApiErrorDto> manejarConflicto(
+            RuntimeException ex, HttpServletRequest request) {
+        return construirRespuesta(HttpStatus.CONFLICT, ex.getMessage(), request, null);
     }
 
-    @ExceptionHandler(ClienteNoEncontradoException.class)
-    public ResponseEntity<ApiErrorDto> manejarClienteNoEncontrado(
-            ClienteNoEncontradoException ex,
-            HttpServletRequest request) {
-
-        ApiErrorDto error = new ApiErrorDto(
-                LocalDateTime.now(),
-                HttpStatus.NOT_FOUND.value(),
-                "Not Found",
-                ex.getMessage(),
-                request.getRequestURI(),
-                null
-        );
-
-        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(error);
-    }
-
-    @ExceptionHandler({DniRucDuplicadoException.class, RazonSocialDuplicadaException.class})
-    public ResponseEntity<ApiErrorDto> manejarClienteDuplicado(
-            RuntimeException ex,
-            HttpServletRequest request) {
-
-        ApiErrorDto error = new ApiErrorDto(
-                LocalDateTime.now(),
-                HttpStatus.CONFLICT.value(),
-                "Conflict",
-                ex.getMessage(),
-                request.getRequestURI(),
-                null
-        );
-
-        return ResponseEntity.status(HttpStatus.CONFLICT).body(error);
+    // ---------- 400: la petición está mal hecha ----------
+    @ExceptionHandler({
+            ProductoRepetidoException.class,
+            IllegalArgumentException.class
+    })
+    public ResponseEntity<ApiErrorDto> manejarSolicitudInvalida(
+            RuntimeException ex, HttpServletRequest request) {
+        return construirRespuesta(HttpStatus.BAD_REQUEST, ex.getMessage(), request, null);
     }
 
     @ExceptionHandler(MethodArgumentNotValidException.class)
     public ResponseEntity<ApiErrorDto> manejarValidaciones(
-            MethodArgumentNotValidException ex,
-            HttpServletRequest request) {
+            MethodArgumentNotValidException ex, HttpServletRequest request) {
 
         Map<String, String> detalles = new HashMap<>();
-
         for (FieldError fieldError : ex.getBindingResult().getFieldErrors()) {
-            detalles.put(
-                    fieldError.getField(),
-                    fieldError.getDefaultMessage()
-            );
+            detalles.put(fieldError.getField(), fieldError.getDefaultMessage());
         }
 
-        ApiErrorDto error = new ApiErrorDto(
-                LocalDateTime.now(),
-                HttpStatus.BAD_REQUEST.value(),
-                "Bad Request",
-                "Los datos enviados no son válidos",
-                request.getRequestURI(),
-                detalles
-        );
-
-        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(error);
+        return construirRespuesta(HttpStatus.BAD_REQUEST,
+                "Los datos enviados no son válidos", request, detalles);
     }
 
     @ExceptionHandler(HttpMessageNotReadableException.class)
     public ResponseEntity<ApiErrorDto> manejarJsonInvalido(
-            HttpMessageNotReadableException ex,
-            HttpServletRequest request) {
-
-        ApiErrorDto error = new ApiErrorDto(
-                LocalDateTime.now(),
-                HttpStatus.BAD_REQUEST.value(),
-                "Bad Request",
-                "El JSON contiene datos inválidos o tiene un formato incorrecto",
-                request.getRequestURI(),
-                null
-        );
-
-        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(error);
+            HttpMessageNotReadableException ex, HttpServletRequest request) {
+        return construirRespuesta(HttpStatus.BAD_REQUEST,
+                "El JSON contiene datos inválidos o tiene un formato incorrecto", request, null);
     }
 
+    @ExceptionHandler(MethodArgumentTypeMismatchException.class)
+    public ResponseEntity<ApiErrorDto> manejarTipoInvalido(
+            MethodArgumentTypeMismatchException ex, HttpServletRequest request) {
+        return construirRespuesta(HttpStatus.BAD_REQUEST,
+                "El parámetro '" + ex.getName() + "' tiene un valor inválido", request, null);
+    }
+
+    // ---------- 500: lo que nadie esperaba ----------
     @ExceptionHandler(Exception.class)
     public ResponseEntity<ApiErrorDto> manejarErrorGeneral(
-            Exception ex,
-            HttpServletRequest request) {
-
+            Exception ex, HttpServletRequest request) {
         log.error("Error inesperado en {}", request.getRequestURI(), ex);
+        return construirRespuesta(HttpStatus.INTERNAL_SERVER_ERROR,
+                "Ocurrió un error interno en el servidor", request, null);
+    }
+
+    // ---------- Ayudante: único lugar donde se arma el error ----------
+    private ResponseEntity<ApiErrorDto> construirRespuesta(
+            HttpStatus status, String mensaje,
+            HttpServletRequest request, Map<String, String> detalles) {
 
         ApiErrorDto error = new ApiErrorDto(
                 LocalDateTime.now(),
-                HttpStatus.INTERNAL_SERVER_ERROR.value(),
-                "Internal Server Error",
-                "Ocurrió un error interno en el servidor",
+                status.value(),
+                status.getReasonPhrase(),
+                mensaje,
                 request.getRequestURI(),
-                null
+                detalles
         );
 
-        return ResponseEntity
-                .status(HttpStatus.INTERNAL_SERVER_ERROR)
-                .body(error);
+        return ResponseEntity.status(status).body(error);
     }
 }

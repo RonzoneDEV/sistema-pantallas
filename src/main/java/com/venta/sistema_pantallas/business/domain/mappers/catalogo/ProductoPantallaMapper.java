@@ -12,7 +12,7 @@ import java.util.List;
 @Mapper(componentModel = "spring")
 public interface ProductoPantallaMapper {
 
-    @Mapping(target = "id", ignore = true)
+    @Mapping(target = "idProducto", ignore = true)
     @Mapping(target = "stockDisponible", constant = "0")
     @Mapping(target = "stockCondicion", constant = "0")
     ProductoPantalla toEntity(ProductoPantallaRequestDto request);
@@ -23,7 +23,7 @@ public interface ProductoPantallaMapper {
             List<ProductoPantalla> productos
     );
 
-    @Mapping(target = "id", ignore = true)
+    @Mapping(target = "idProducto", ignore = true)
     @Mapping(target = "stockDisponible", ignore = true)
     @Mapping(target = "stockCondicion", ignore = true)
     void updateEntity(

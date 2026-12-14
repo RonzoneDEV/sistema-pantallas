@@ -14,7 +14,7 @@ import java.util.List;
 @Service
 @RequiredArgsConstructor
 @Transactional(readOnly = true)
-public class ModeloCompatibleImpl implements ModeloCompatibleService {
+public class ModeloCompatibleServiceImpl implements ModeloCompatibleService {
 
     private final ModeloCompatibleRepository repository;
     private final ModeloCompatibleMapper mapper;

@@ -7,7 +7,13 @@ import lombok.*;
 import java.math.BigDecimal;
 
 @Entity
-@Table(name = "detalles_ingreso")
+@Table(
+        name = "detalles_ingreso",
+        uniqueConstraints = @UniqueConstraint(
+                name = "uk_detalle_ingreso_producto",
+                columnNames = {"id_ingreso", "id_producto"}
+        )
+)
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder

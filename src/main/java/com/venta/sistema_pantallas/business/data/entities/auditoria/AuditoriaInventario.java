@@ -28,9 +28,10 @@ public class AuditoriaInventario {
     @Column(length = 250)
     private String observacion;
 
+    @Builder.Default
     @Enumerated(EnumType.STRING)
     @Column(nullable = false, length = 30)
-    private EstadoAuditoria estado;
+    private EstadoAuditoria estado = EstadoAuditoria.PENDIENTE;
 
     // Se relacionarán con la entidad Usuario
     // cuando implementemos el módulo de seguridad.

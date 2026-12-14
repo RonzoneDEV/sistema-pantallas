@@ -11,7 +11,7 @@ import java.util.List;
 @Mapper(componentModel = "spring")
 public interface ProductoCompatibilidadMapper {
 
-    @Mapping(target = "idProducto", source = "producto.id")
+    @Mapping(target = "idProducto", source = "producto.idProducto")
     @Mapping(target = "skuProducto", source = "producto.sku")
     @Mapping(target = "idModelo", source = "modelo.idModelo")
     @Mapping(target = "nombreModelo", source = "modelo.nombreModelo")
