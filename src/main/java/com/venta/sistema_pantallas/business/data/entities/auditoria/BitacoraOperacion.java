@@ -17,26 +17,27 @@ public class BitacoraOperacion {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "id_bitacora")
     private Long idBitacora;
 
-    @Column(nullable = false)
+    @Column(name = "id_usuario", nullable = false)
     private Long idUsuario;
 
-    @Column(nullable = false, length = 50)
+    @Column(name = "modulo", nullable = false, length = 50)
     private String modulo;
 
-    @Column(nullable = false, length = 100)
+    @Column(name = "accion", nullable = false, length = 100)
     private String accion;
 
-    @Column(length = 500)
+    @Column(name = "valor_anterior", length = 500)
     private String valorAnterior;
 
-    @Column(length = 500)
+    @Column(name = "valor_nuevo", length = 500)
     private String valorNuevo;
 
-    @Column(length = 255)
+    @Column(name = "motivo_justificacion", length = 255)
     private String motivo;
 
-    @Column(nullable = false)
+    @Column(name = "fecha_evento", nullable = false)
     private LocalDateTime fechaEvento;
 }

@@ -3,49 +3,49 @@ package com.venta.sistema_pantallas.business.data.entities.comercial;
 import com.venta.sistema_pantallas.business.data.entities.enums.TipoCliente;
 import jakarta.persistence.*;
 import lombok.*;
+import lombok.experimental.SuperBuilder;
 
-import java.math.BigDecimal;
+import java.util.ArrayList;
+import java.util.List;
 
 @Entity
 @Table(name = "clientes")
-@Getter
-@Setter
+@Inheritance(strategy = InheritanceType.JOINED)
 @NoArgsConstructor
 @AllArgsConstructor
-@Builder
-
-public class Cliente {
+@SuperBuilder
+@Getter
+@Setter
+public abstract class Cliente {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Integer id;
+    @Column(name = "id_cliente")
+    private Long idCliente;
 
-    @Column(nullable = false, length = 250, unique = true)
-    private String razonSocial;
-
-    @Column(name = "dni_ruc", length = 11, nullable = true, unique = true)
-    private String dniRuc;
-
-    @Column(name = "telefono", length = 9)
+    @Column(name = "telefono", length = 20)
     private String telefono;
 
-    @Column(nullable = false, length = 200)
+    @Column(name = "direccion", length = 200)
     private String direccion;
 
     @Enumerated(EnumType.STRING)
-    @Column(nullable = false, length = 10)
+    @Column(name = "tipo_cliente", nullable = false, length = 10)
     private TipoCliente tipoCliente;
-
-    @Builder.Default
-    @Column(name = "es_credito", nullable = false)
-    private Boolean esCredito = false;
-
-    @Builder.Default
-    @Column(name = "limite_credito", precision = 10, scale = 2, nullable = false)
-    private BigDecimal limiteCredito = BigDecimal.ZERO;
-
 
     @Builder.Default
     @Column(name = "estado", nullable = false)
     private Boolean estado = true;
+
+    @Builder.Default
+    @OneToMany(mappedBy = "cliente", fetch = FetchType.LAZY)
+    private List<Venta> ventas = new ArrayList<>();
+
+    @Builder.Default
+    @OneToMany(mappedBy = "cliente", fetch = FetchType.LAZY)
+    private List<SalidaCondicion> salidasCondicion = new ArrayList<>();
+
+    @Builder.Default
+    @OneToMany(mappedBy = "cliente", fetch = FetchType.LAZY)
+    private List<CuentaPorCobrar> cuentasPorCobrar = new ArrayList<>();
 }

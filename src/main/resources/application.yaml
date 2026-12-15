@@ -24,3 +24,9 @@ spring:
 
 server:
   port: 8082
+app:
+  jwt:
+    secret: c2lzdGVtYS1wYW50YWxsYXMtc2VjcmV0LWtleS0yMDI2LWp3dC1hdXRoLW1pbi0zMi1ieXRlcyE=
+    expiration-ms: 86400000 # 24 horas
+  cors:
+    allowed-origins: http://localhost:4200

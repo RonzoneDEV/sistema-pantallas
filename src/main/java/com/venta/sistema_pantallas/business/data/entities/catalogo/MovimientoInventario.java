@@ -2,6 +2,7 @@
 package com.venta.sistema_pantallas.business.data.entities.catalogo;
 
 import com.venta.sistema_pantallas.business.data.entities.enums.TipoStock;
+import com.venta.sistema_pantallas.business.data.entities.seguridad.Usuario;
 import jakarta.persistence.*;
 import lombok.*;
 
@@ -52,8 +53,14 @@ public class MovimientoInventario {
     @Column(length = 60)
     private String referencia;
 
-     /*@ManyToOne(fetch = FetchType.LAZY)
+    @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "id_usuario", nullable = false)
-    private Usuario usuario;*/
+    private Usuario usuario;
 
+    @PrePersist
+    protected void onCreate() {
+        if (this.fechaMovimiento == null) {
+            this.fechaMovimiento = LocalDateTime.now();
+        }
+    }
 }

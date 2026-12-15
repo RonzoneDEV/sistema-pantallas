@@ -9,6 +9,7 @@ import com.venta.sistema_pantallas.business.domain.mappers.catalogo.ProductoPant
 import com.venta.sistema_pantallas.business.data.entities.catalogo.ProductoPantalla;
 import com.venta.sistema_pantallas.business.domain.services.auditoria.BitacoraService;
 import com.venta.sistema_pantallas.business.domain.services.catalogo.ProductoPantallaService;
+import com.venta.sistema_pantallas.security.UsuarioActualService;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
@@ -37,6 +38,7 @@ public class ProductoPantallaServiceImpl implements ProductoPantallaService {
     private final ProductoPantallaMapper productoPantallaMapper;
     private final ProductoCompatibilidadRepository compatibilidadRepository;
     private final BitacoraService bitacoraService;
+    private final UsuarioActualService usuarioActualService;
 
     @Override
     @Transactional
@@ -94,7 +96,7 @@ public class ProductoPantallaServiceImpl implements ProductoPantallaService {
 
         productoPantallaMapper.updateEntity(request, producto);
         if (precioAnterior.compareTo(request.getPrecioVenta()) != 0) {
-            bitacoraService.registrar(BitacoraService.USUARIO_SISTEMA, "PRECIOS", "CAMBIO_PRECIO_VENTA",
+            bitacoraService.registrar(usuarioActualService.obtenerIdUsuario(), "PRECIOS", "CAMBIO_PRECIO_VENTA",
                     producto.getSku() + ": S/ " + precioAnterior,
                     producto.getSku() + ": S/ " + request.getPrecioVenta(), null);
         }

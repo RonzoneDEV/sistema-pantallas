@@ -7,9 +7,6 @@ import java.time.LocalDate;
 
 public interface BitacoraService {
 
-    // TODO: reemplazar por el usuario autenticado cuando exista Seguridad
-    Long USUARIO_SISTEMA = 1L;
-
     void registrar(Long idUsuario, String modulo, String accion,
                    String valorAnterior, String valorNuevo, String motivo);
 

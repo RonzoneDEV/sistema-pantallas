@@ -1,5 +1,6 @@
 package com.venta.sistema_pantallas.business.domain.services.catalogo.impl;
 
+import com.venta.sistema_pantallas.business.api.dtos.catalogo.MovimientoInventarioResponseDto;
 import com.venta.sistema_pantallas.business.api.exceptions.ProductoPantallaNoEncontradoException;
 import com.venta.sistema_pantallas.business.api.exceptions.StockInsuficienteException;
 import com.venta.sistema_pantallas.business.data.entities.catalogo.MovimientoInventario;
@@ -11,6 +12,8 @@ import com.venta.sistema_pantallas.business.data.repositories.catalogo.ProductoP
 import com.venta.sistema_pantallas.business.domain.services.catalogo.InventarioService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -145,6 +148,17 @@ public class InventarioServiceImpl implements InventarioService {
                 diferencia < 0 ? tipo : null,   // faltante: sale de ese stock
                 diferencia > 0 ? tipo : null,   // sobrante: entra a ese stock
                 TipoMovimiento.AJUSTE_INVENTARIO, null, referencia, motivo);
+    }
+    @Override
+    @Transactional(readOnly = true)
+    public Page<MovimientoInventarioResponseDto> listarMovimientos(Long idProducto, int pagina, int tamanio) {
+        if (!productoRepository.existsById(idProducto)) {
+            throw new ProductoPantallaNoEncontradoException(idProducto);
+        }
+        return movimientoRepository.buscarPorProducto(idProducto, PageRequest.of(pagina, tamanio))
+                .map(m -> new MovimientoInventarioResponseDto(m.getIdMovimiento(), m.getTipoMovimiento(),
+                        m.getCantidad(), m.getStockOrigen(), m.getStockDestino(), m.getCostoUnitario(),
+                        m.getFechaMovimiento(), m.getMotivo(), m.getReferencia()));
     }
 
 
