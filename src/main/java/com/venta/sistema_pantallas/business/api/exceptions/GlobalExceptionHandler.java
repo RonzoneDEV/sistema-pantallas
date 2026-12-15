@@ -29,7 +29,8 @@ public class GlobalExceptionHandler {
             ServicioInstalacionNoEncontradoException.class,
             CompatibilidadNoEncontradaException.class,
             AuditoriaNoEncontradaException.class,
-            ModeloNoEncontradoException.class
+            ModeloNoEncontradoException.class,
+            AuditoriaNoEncontradaException.class
     })
     public ResponseEntity<ApiErrorDto> manejarNoEncontrado(
             RuntimeException ex, HttpServletRequest request) {
