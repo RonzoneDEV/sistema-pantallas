@@ -23,7 +23,4 @@ public class DetalleVentaRequestDto {
     @Min(value = 1, message = "La cantidad debe ser mayor a cero")
     private Integer cantidad;
 
-    @DecimalMin(value = "0.00", message = "El precio unitario no puede ser negativo")
-    @Digits(integer = 8, fraction = 2, message = "Formato de precio unitario inválido")
-    private BigDecimal precioUnitario;
 }

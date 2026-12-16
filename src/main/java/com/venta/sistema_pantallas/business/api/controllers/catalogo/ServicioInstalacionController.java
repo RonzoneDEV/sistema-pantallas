@@ -8,6 +8,7 @@ import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -19,12 +20,15 @@ public class ServicioInstalacionController {
 
     private final ServicioInstalacionService servicioService;
 
+    @PreAuthorize("hasRole('ADMINISTRADOR')")
+
     @PostMapping
     public ResponseEntity<ServicioInstalacionResponseDto> registrar(
             @Valid @RequestBody ServicioInstalacionRequestDto request) {
         return ResponseEntity.status(HttpStatus.CREATED).body(servicioService.registrar(request));
     }
 
+    @PreAuthorize("hasAnyRole('ADMINISTRADOR', 'VENDEDOR')")
     @GetMapping
     public ResponseEntity<List<ServicioInstalacionResponseDto>> listar(
             @RequestParam(required = false) NivelComplejidad nivel,
@@ -32,23 +36,27 @@ public class ServicioInstalacionController {
         return ResponseEntity.ok(servicioService.listar(nivel, estado));
     }
 
+    @PreAuthorize("hasAnyRole('ADMINISTRADOR', 'VENDEDOR')")
     @GetMapping("/{id}")
     public ResponseEntity<ServicioInstalacionResponseDto> buscarPorId(@PathVariable Long id) {
         return ResponseEntity.ok(servicioService.buscarPorId(id));
     }
 
+    @PreAuthorize("hasRole('ADMINISTRADOR')")
     @PutMapping("/{id}")
     public ResponseEntity<ServicioInstalacionResponseDto> actualizar(
             @PathVariable Long id, @Valid @RequestBody ServicioInstalacionRequestDto request) {
         return ResponseEntity.ok(servicioService.actualizar(id, request));
     }
 
+    @PreAuthorize("hasRole('ADMINISTRADOR')")
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> desactivar(@PathVariable Long id) {
         servicioService.desactivar(id);
         return ResponseEntity.noContent().build();
     }
 
+    @PreAuthorize("hasRole('ADMINISTRADOR')")
     @PatchMapping("/{id}/activar")
     public ResponseEntity<Void> activar(@PathVariable Long id) {
         servicioService.activar(id);

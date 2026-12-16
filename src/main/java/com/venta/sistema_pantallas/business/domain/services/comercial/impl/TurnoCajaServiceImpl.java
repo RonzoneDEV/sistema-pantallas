@@ -18,6 +18,7 @@ import com.venta.sistema_pantallas.business.data.repositories.seguridad.UsuarioR
 import com.venta.sistema_pantallas.business.domain.mappers.comercial.TurnoCajaMapper;
 import com.venta.sistema_pantallas.business.domain.services.comercial.TurnoCajaService;
 import com.venta.sistema_pantallas.business.domain.utils.PaginacionHelper;
+import com.venta.sistema_pantallas.security.UsuarioActualService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.Page;
@@ -43,13 +44,14 @@ public class TurnoCajaServiceImpl implements TurnoCajaService {
     private final PagoRepository pagoRepository;
     private final UsuarioRepository usuarioRepository;
     private final TurnoCajaMapper turnoCajaMapper;
+    private final UsuarioActualService usuarioActualService;
 
     @Override
     @Transactional
     public TurnoCajaResponseDto abrirTurno(AperturaTurnoRequestDto request) {
-        Usuario usuario = usuarioRepository.findById(request.getIdUsuario())
+        Usuario usuario = usuarioRepository.findById(usuarioActualService.obtenerIdUsuario())
                 .orElseThrow(() -> new RecursoNoEncontradoException(
-                        "No se encontró el usuario con ID: " + request.getIdUsuario()));
+                        "No se encontró el usuario con ID: " + usuarioActualService.obtenerIdUsuario()));
 
         if (!Boolean.TRUE.equals(usuario.getEstado())) {
             throw new ReglaNegocioException("El usuario se encuentra inactivo y no puede abrir turno de caja.");

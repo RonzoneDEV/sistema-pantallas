@@ -7,16 +7,18 @@ import com.venta.sistema_pantallas.business.data.entities.catalogo.MovimientoInv
 import com.venta.sistema_pantallas.business.data.entities.catalogo.ProductoPantalla;
 import com.venta.sistema_pantallas.business.data.entities.enums.TipoMovimiento;
 import com.venta.sistema_pantallas.business.data.entities.enums.TipoStock;
+import com.venta.sistema_pantallas.business.data.entities.seguridad.Usuario;
 import com.venta.sistema_pantallas.business.data.repositories.catalogo.MovimientoInventarioRepository;
 import com.venta.sistema_pantallas.business.data.repositories.catalogo.ProductoPantallaRepository;
+import com.venta.sistema_pantallas.business.data.repositories.seguridad.UsuarioRepository;
 import com.venta.sistema_pantallas.business.domain.services.catalogo.InventarioService;
+import com.venta.sistema_pantallas.security.UsuarioActualService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.time.LocalDateTime;
@@ -27,6 +29,9 @@ import java.time.LocalDateTime;
 public class InventarioServiceImpl implements InventarioService {
 
 
+
+    private final UsuarioActualService usuarioActualService;
+    private final UsuarioRepository usuarioRepository;
     private final ProductoPantallaRepository productoRepository;
     private final MovimientoInventarioRepository movimientoRepository;
 
@@ -85,6 +90,9 @@ public class InventarioServiceImpl implements InventarioService {
 
         productoRepository.save(producto);
 
+        Long usuarioId = usuarioActualService.obtenerIdUsuario();
+        Usuario usuario = usuarioRepository.getReferenceById(usuarioId);
+
         movimientoRepository.save(MovimientoInventario.builder()
                 .producto(producto)
                 .tipoMovimiento(tipo)
@@ -95,6 +103,7 @@ public class InventarioServiceImpl implements InventarioService {
                 .fechaMovimiento(LocalDateTime.now())
                 .motivo(motivo)
                 .referencia(referencia)
+                .usuario(usuario)
                 .build());
 
         log.info("Movimiento {} de {} unidad(es) del producto {}", tipo, cantidad, producto.getSku());

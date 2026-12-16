@@ -21,4 +21,16 @@ public class UsuarioActualService {
 
         return principal.getIdUsuario();
     }
+
+    public boolean esAdministrador() {
+        Authentication authentication =
+                SecurityContextHolder.getContext().getAuthentication();
+
+        if (authentication == null || !authentication.isAuthenticated()) {
+            return false;
+        }
+
+        return authentication.getAuthorities().stream()
+                .anyMatch(authority -> "ROLE_ADMINISTRADOR".equals(authority.getAuthority()));
+    }
 }

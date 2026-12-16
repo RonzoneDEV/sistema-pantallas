@@ -20,6 +20,7 @@ import com.venta.sistema_pantallas.business.data.repositories.comercial.TurnoCaj
 import com.venta.sistema_pantallas.business.domain.mappers.comercial.CuentaPorCobrarMapper;
 import com.venta.sistema_pantallas.business.domain.services.comercial.CuentaPorCobrarService;
 import com.venta.sistema_pantallas.business.domain.utils.PaginacionHelper;
+import com.venta.sistema_pantallas.security.UsuarioActualService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.Page;
@@ -46,6 +47,7 @@ public class CuentaPorCobrarServiceImpl implements CuentaPorCobrarService {
     private final TurnoCajaRepository turnoCajaRepository;
     private final PagoRepository pagoRepository;
     private final CuentaPorCobrarMapper cuentaPorCobrarMapper;
+    private final UsuarioActualService usuarioActualService;
 
     @Override
     @Transactional(readOnly = true)
@@ -103,9 +105,9 @@ public class CuentaPorCobrarServiceImpl implements CuentaPorCobrarService {
 
         TurnoCaja turnoAbierto = turnoCajaRepository
                 .findFirstByUsuarioIdUsuarioAndEstadoOrderByFechaAperturaDesc(
-                        request.getIdUsuario(), EstadoTurnoCaja.ABIERTO)
+                        usuarioActualService.obtenerIdUsuario(), EstadoTurnoCaja.ABIERTO)
                 .orElseThrow(() -> new ReglaNegocioException(
-                        "El usuario con ID " + request.getIdUsuario() + " debe tener un turno de caja ABIERTO para registrar abonos."));
+                        "El usuario con ID " + usuarioActualService.obtenerIdUsuario() + " debe tener un turno de caja ABIERTO para registrar abonos."));
 
         BigDecimal nuevoSaldo = cxc.getSaldoPendiente().subtract(montoAbono).setScale(2, RoundingMode.HALF_UP);
         cxc.setSaldoPendiente(nuevoSaldo);

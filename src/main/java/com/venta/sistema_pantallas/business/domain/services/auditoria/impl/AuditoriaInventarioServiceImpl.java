@@ -13,6 +13,7 @@ import com.venta.sistema_pantallas.business.data.repositories.catalogo.ProductoP
 import com.venta.sistema_pantallas.business.domain.services.auditoria.AuditoriaInventarioService;
 import com.venta.sistema_pantallas.business.domain.services.auditoria.BitacoraService;
 import com.venta.sistema_pantallas.business.domain.services.catalogo.InventarioService;
+import com.venta.sistema_pantallas.security.UsuarioActualService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
@@ -36,10 +37,12 @@ public class AuditoriaInventarioServiceImpl implements AuditoriaInventarioServic
     private final ProductoPantallaRepository productoRepository;
     private final InventarioService inventarioService;
     private final BitacoraService bitacoraService;
+    private final UsuarioActualService usuarioActualService;
 
     @Override
     @Transactional
     public AuditoriaResponseDto iniciar(IniciarAuditoriaRequestDto request) {
+
         if (auditoriaRepository.existsByEstadoIn(
                 List.of(EstadoAuditoria.PENDIENTE, EstadoAuditoria.PENDIENTE_APROBACION))) {
             throw new AuditoriaEstadoInvalidoException(
@@ -50,7 +53,7 @@ public class AuditoriaInventarioServiceImpl implements AuditoriaInventarioServic
                 .fechaAuditoria(LocalDateTime.now())
                 .observacion(request.observacion())
                 .estado(EstadoAuditoria.PENDIENTE)
-                .idUsuarioResponsable(request.idUsuario())
+                .idUsuarioResponsable(usuarioActualService.obtenerIdUsuario())
                 .build();
 
         // Plantilla: stock teórico de cada producto activo en los tres almacenes
@@ -120,10 +123,10 @@ public class AuditoriaInventarioServiceImpl implements AuditoriaInventarioServic
 
         if (!hayDiferencias) {
             auditoria.setEstado(EstadoAuditoria.CONFORME);                 // A2: conteo conforme
-        } else if (request.esAdministrador()) {
-            aplicarAjustes(auditoria, request.idUsuario());                 // Admin: ajusta directo
+        } else if (usuarioActualService.esAdministrador()) {
+            aplicarAjustes(auditoria, usuarioActualService.obtenerIdUsuario());                 // Admin: ajusta directo
             auditoria.setEstado(EstadoAuditoria.APROBADA);
-            auditoria.setIdUsuarioAprobador(request.idUsuario());
+            auditoria.setIdUsuarioAprobador(usuarioActualService.obtenerIdUsuario());
         } else {
             auditoria.setEstado(EstadoAuditoria.PENDIENTE_APROBACION);     // A1: espera al Admin
         }
@@ -138,9 +141,9 @@ public class AuditoriaInventarioServiceImpl implements AuditoriaInventarioServic
         AuditoriaInventario auditoria = obtenerConDetalles(id);
         exigirEstado(auditoria, EstadoAuditoria.PENDIENTE_APROBACION);
 
-        aplicarAjustes(auditoria, request.idUsuario());
+        aplicarAjustes(auditoria, usuarioActualService.obtenerIdUsuario());
         auditoria.setEstado(EstadoAuditoria.APROBADA);
-        auditoria.setIdUsuarioAprobador(request.idUsuario());
+        auditoria.setIdUsuarioAprobador(usuarioActualService.obtenerIdUsuario());
 
         log.info("Auditoría {} aprobada", id);
         return aResponse(auditoria);
@@ -156,10 +159,10 @@ public class AuditoriaInventarioServiceImpl implements AuditoriaInventarioServic
         exigirEstado(auditoria, EstadoAuditoria.PENDIENTE_APROBACION);
 
         auditoria.setEstado(EstadoAuditoria.RECHAZADA);
-        auditoria.setIdUsuarioAprobador(request.idUsuario());
+        auditoria.setIdUsuarioAprobador(usuarioActualService.obtenerIdUsuario());
         auditoria.setObservacion("RECHAZADA: " + request.motivo().trim());
 
-        bitacoraService.registrar(request.idUsuario(), MODULO, "RECHAZO_AUDITORIA",
+        bitacoraService.registrar(usuarioActualService.obtenerIdUsuario(), MODULO, "RECHAZO_AUDITORIA",
                 "Auditoría " + id + ": PENDIENTE_APROBACION",
                 "Auditoría " + id + ": RECHAZADA", request.motivo().trim());
 

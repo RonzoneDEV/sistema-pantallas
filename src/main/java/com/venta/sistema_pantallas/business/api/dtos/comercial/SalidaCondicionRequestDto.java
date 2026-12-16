@@ -18,9 +18,6 @@ public class SalidaCondicionRequestDto {
     @NotNull(message = "El cliente es obligatorio")
     private Long idCliente;
 
-    @NotNull(message = "El usuario responsable es obligatorio")
-    private Long idUsuario;
-
     @Min(value = 1, message = "El plazo mínimo es de 1 hora")
     @Max(value = 24, message = "El plazo máximo para salidas a condición es de 24 horas")
     private Integer horasPlazo;

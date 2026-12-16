@@ -22,7 +22,4 @@ public class DetalleSalidaCondicionRequestDto {
     @Min(value = 1, message = "La cantidad entregada debe ser mayor a cero")
     private Integer cantidadEntregada;
 
-    @DecimalMin(value = "0.00", message = "El precio unitario pactado no puede ser negativo")
-    @Digits(integer = 8, fraction = 2, message = "Formato de precio unitario inválido")
-    private BigDecimal precioUnitarioPactado;
 }

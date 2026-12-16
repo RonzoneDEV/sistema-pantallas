@@ -2,16 +2,17 @@ package com.venta.sistema_pantallas.business.api.exceptions;
 
 import jakarta.servlet.http.HttpServletRequest;
 import lombok.extern.slf4j.Slf4j;
-
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageNotReadableException;
+import org.springframework.security.access.AccessDeniedException;
+import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.validation.FieldError;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
-
 import java.time.LocalDateTime;
 import java.util.HashMap;
 import java.util.Map;
@@ -30,7 +31,7 @@ public class GlobalExceptionHandler {
             CompatibilidadNoEncontradaException.class,
             AuditoriaNoEncontradaException.class,
             ModeloNoEncontradoException.class,
-            AuditoriaNoEncontradaException.class
+            RecursoNoEncontradoException.class
     })
     public ResponseEntity<ApiErrorDto> manejarNoEncontrado(
             RuntimeException ex, HttpServletRequest request) {
@@ -47,17 +48,42 @@ public class GlobalExceptionHandler {
             CompatibilidadDuplicadaException.class,
             RucDuplicadoException.class,
             ProveedorInactivoException.class,
-            AuditoriaEstadoInvalidoException.class
+            AuditoriaEstadoInvalidoException.class,
+            ConflictoNegocioException.class
     })
     public ResponseEntity<ApiErrorDto> manejarConflicto(
             RuntimeException ex, HttpServletRequest request) {
         return construirRespuesta(HttpStatus.CONFLICT, ex.getMessage(), request, null);
     }
 
+    @ExceptionHandler(
+            AccessDeniedException.class
+    )
+    public ResponseEntity<ApiErrorDto> manejarAccesoDenegado(
+            AccessDeniedException ex, HttpServletRequest request) {
+        return construirRespuesta(HttpStatus.FORBIDDEN, "No tiene permisos para esta operación", request, null);
+    }
+    @ExceptionHandler(
+            BadCredentialsException.class
+    )
+    public ResponseEntity<ApiErrorDto> manejarCredencialesInvalidas(
+            BadCredentialsException ex, HttpServletRequest request) {
+        return construirRespuesta(HttpStatus.UNAUTHORIZED, "Credenciales inválidas", request, null);
+    }
+
+    @ExceptionHandler(
+            DataIntegrityViolationException.class
+    )
+    public ResponseEntity<ApiErrorDto> manejarViolacionRestriccionDatos(
+            DataIntegrityViolationException ex, HttpServletRequest request) {
+        return construirRespuesta(HttpStatus.FORBIDDEN, "\"La operación viola una restricción de datos (registro duplicado o en uso)", request, null);
+    }
+
     // ---------- 400: la petición está mal hecha ----------
     @ExceptionHandler({
             ProductoRepetidoException.class,
-            IllegalArgumentException.class
+            IllegalArgumentException.class,
+            ReglaNegocioException.class
     })
     public ResponseEntity<ApiErrorDto> manejarSolicitudInvalida(
             RuntimeException ex, HttpServletRequest request) {
@@ -113,7 +139,6 @@ public class GlobalExceptionHandler {
                 request.getRequestURI(),
                 detalles
         );
-
         return ResponseEntity.status(status).body(error);
     }
 }

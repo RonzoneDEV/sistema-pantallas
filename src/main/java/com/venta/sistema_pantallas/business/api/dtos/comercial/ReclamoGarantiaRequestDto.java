@@ -19,9 +19,6 @@ public class ReclamoGarantiaRequestDto {
     @NotNull(message = "El producto es obligatorio")
     private Long idProducto;
 
-    @NotNull(message = "El usuario que registra la garantía es obligatorio")
-    private Long idUsuario;
-
     @NotNull(message = "La verificación del sello intacto (RN-04) es obligatoria")
     private Boolean selloIntactoVerificado;
 

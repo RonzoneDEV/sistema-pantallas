@@ -25,9 +25,6 @@ public class VentaRequestDto {
     @NotNull(message = "El cliente es obligatorio")
     private Long idCliente;
 
-    @NotNull(message = "El usuario vendedor es obligatorio")
-    private Long idUsuario;
-
     @NotNull(message = "La condición de pago es obligatoria")
     private CondicionPago condicionPago;
 

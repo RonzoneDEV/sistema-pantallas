@@ -11,6 +11,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -25,6 +26,7 @@ public class ProductoPantallaController {
 
     private final ProductoPantallaService productoPantallaService;
 
+    @PreAuthorize("hasAnyRole('ADMINISTRADOR', 'ALMACENERO', 'VENDEDOR')")
     @GetMapping
     public ResponseEntity<List<ProductoPantallaResponseDto>> listar(
             @RequestParam(defaultValue = "true") boolean estado
@@ -32,6 +34,8 @@ public class ProductoPantallaController {
         return ResponseEntity.ok(productoPantallaService.listar(estado));
     }
 
+
+    @PreAuthorize("hasAnyRole('ADMINISTRADOR', 'ALMACENERO', 'VENDEDOR')")
     @GetMapping("/buscar")
     public ResponseEntity<Page<ProductoFichaResponseDto>> buscar(
             @RequestParam String texto,
@@ -51,6 +55,7 @@ public class ProductoPantallaController {
                 texto, estado, pagina, tamanio, ordenarPor, direccion));
     }
 
+    @PreAuthorize("hasAnyRole('ADMINISTRADOR', 'ALMACENERO', 'VENDEDOR')")
     @GetMapping("/{id}")
     public ResponseEntity<ProductoPantallaResponseDto> buscarPorId(
             @PathVariable Long id
@@ -58,6 +63,7 @@ public class ProductoPantallaController {
         return ResponseEntity.ok(productoPantallaService.buscarPorId(id));
     }
 
+    @PreAuthorize("hasAnyRole('ADMINISTRADOR', 'ALMACENERO')")
     @PostMapping
     public ResponseEntity<ProductoPantallaResponseDto> crear(
             @Valid @RequestBody ProductoPantallaRequestDto request
@@ -67,6 +73,7 @@ public class ProductoPantallaController {
                 .body(productoPantallaService.crear(request));
     }
 
+    @PreAuthorize("hasRole('ADMINISTRADOR')")
     @PutMapping("/{id}")
     public ResponseEntity<ProductoPantallaResponseDto> actualizar(
             @PathVariable Long id,
@@ -75,6 +82,7 @@ public class ProductoPantallaController {
         return ResponseEntity.ok(productoPantallaService.actualizar(id, request));
     }
 
+    @PreAuthorize("hasRole('ADMINISTRADOR')")
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> desactivar(
             @PathVariable Long id
@@ -83,6 +91,7 @@ public class ProductoPantallaController {
         return ResponseEntity.noContent().build();
     }
 
+    @PreAuthorize("hasRole('ADMINISTRADOR')")
     @PatchMapping("/{id}/activar")
     public ResponseEntity<Void> activar(
             @PathVariable Long id

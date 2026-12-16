@@ -6,10 +6,13 @@ import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
+
+@PreAuthorize("hasAnyRole('ADMINISTRADOR', 'ALMACENERO')")
 @RestController
 @RequestMapping("/api/v1/auditorias-inventario")
 @RequiredArgsConstructor
@@ -45,12 +48,15 @@ public class AuditoriaInventarioController {
         return ResponseEntity.ok(service.finalizar(id, request));
     }
 
+
+    @PreAuthorize("hasRole('ADMINISTRADOR')")
     @PostMapping("/{id}/aprobar")
     public ResponseEntity<AuditoriaResponseDto> aprobar(
             @PathVariable Long id, @Valid @RequestBody ResolverAuditoriaRequestDto request) {
         return ResponseEntity.ok(service.aprobar(id, request));
     }
 
+    @PreAuthorize("hasRole('ADMINISTRADOR')")
     @PostMapping("/{id}/rechazar")
     public ResponseEntity<AuditoriaResponseDto> rechazar(
             @PathVariable Long id, @Valid @RequestBody ResolverAuditoriaRequestDto request) {

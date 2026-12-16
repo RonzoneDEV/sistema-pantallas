@@ -16,9 +16,6 @@ import java.math.BigDecimal;
 @Setter
 public class AbonoCuentaCobrarRequestDto {
 
-    @NotNull(message = "El usuario que registra el abono es obligatorio")
-    private Long idUsuario;
-
     @NotNull(message = "El medio de pago es obligatorio")
     private MedioPago medioPago;
 

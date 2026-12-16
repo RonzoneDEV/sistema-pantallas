@@ -14,9 +14,6 @@ import java.math.BigDecimal;
 @Setter
 public class AperturaTurnoRequestDto {
 
-    @NotNull(message = "El usuario es obligatorio")
-    private Long idUsuario;
-
     @NotNull(message = "El monto de apertura es obligatorio")
     @DecimalMin(value = "0.00", message = "El monto de apertura no puede ser negativo")
     @Digits(integer = 8, fraction = 2, message = "Formato de monto de apertura inválido")

@@ -17,6 +17,7 @@ import com.venta.sistema_pantallas.business.data.repositories.seguridad.UsuarioR
 import com.venta.sistema_pantallas.business.domain.mappers.comercial.SalidaCondicionMapper;
 import com.venta.sistema_pantallas.business.domain.services.comercial.SalidaCondicionService;
 import com.venta.sistema_pantallas.business.domain.utils.PaginacionHelper;
+import com.venta.sistema_pantallas.security.UsuarioActualService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.hibernate.Hibernate;
@@ -52,6 +53,7 @@ public class SalidaCondicionServiceImpl implements SalidaCondicionService {
     private final PagoRepository pagoRepository;
     private final MovimientoInventarioRepository movimientoInventarioRepository;
     private final SalidaCondicionMapper salidaCondicionMapper;
+    private final UsuarioActualService usuarioActualService;
 
     @Override
     @Transactional
@@ -68,9 +70,9 @@ public class SalidaCondicionServiceImpl implements SalidaCondicionService {
                     "El cliente tiene una salida a condición VENCIDA. Debe regularizarla antes de solicitar otra.");
         }
 
-        Usuario usuario = usuarioRepository.findById(request.getIdUsuario())
+        Usuario usuario = usuarioRepository.findById(usuarioActualService.obtenerIdUsuario())
                 .orElseThrow(() -> new RecursoNoEncontradoException(
-                        "No se encontró el usuario con ID: " + request.getIdUsuario()));
+                        "No se encontró el usuario con ID: " + usuarioActualService.obtenerIdUsuario()));
         if (!Boolean.TRUE.equals(usuario.getEstado())) {
             throw new ReglaNegocioException("El usuario responsable se encuentra inactivo.");
         }
@@ -142,9 +144,8 @@ public class SalidaCondicionServiceImpl implements SalidaCondicionService {
                                 + ", solicitado: " + item.getCantidadEntregada());
             }
 
-            BigDecimal precioPactado = item.getPrecioUnitarioPactado() != null
-                    ? item.getPrecioUnitarioPactado().setScale(2, RoundingMode.HALF_UP)
-                    : producto.getPrecioVenta().setScale(2, RoundingMode.HALF_UP);
+            BigDecimal precioPactado = producto.getPrecioVenta().setScale(2, RoundingMode.HALF_UP);
+
 
             producto.setStockDisponible(producto.getStockDisponible() - item.getCantidadEntregada());
             producto.setStockCondicion(producto.getStockCondicion() + item.getCantidadEntregada());
@@ -246,9 +247,9 @@ public class SalidaCondicionServiceImpl implements SalidaCondicionService {
             throw new ConflictoNegocioException("La salida a condición #" + idSalida + " ya se encuentra cerrada.");
         }
 
-        Usuario usuario = usuarioRepository.findById(request.getIdUsuario())
+        Usuario usuario = usuarioRepository.findById(usuarioActualService.obtenerIdUsuario())
                 .orElseThrow(() -> new RecursoNoEncontradoException(
-                        "No se encontró el usuario con ID: " + request.getIdUsuario()));
+                        "No se encontró el usuario con ID: " + usuarioActualService.obtenerIdUsuario()));
         if (!Boolean.TRUE.equals(usuario.getEstado())) {
             throw new ReglaNegocioException("El usuario responsable se encuentra inactivo.");
         }

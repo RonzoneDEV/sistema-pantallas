@@ -11,11 +11,14 @@ import org.springframework.data.domain.Page;
 import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.time.LocalDateTime;
 import java.util.Map;
 
+
+@PreAuthorize("hasAnyRole('ADMINISTRADOR', 'VENDEDOR')")
 @RestController
 @RequestMapping("/api/v1/salidas-condicion")
 @RequiredArgsConstructor
@@ -61,6 +64,7 @@ public class SalidaCondicionController {
         return ResponseEntity.ok(salidaCondicionService.cerrar(id, request));
     }
 
+    @PreAuthorize("hasRole('ADMINISTRADOR')")
     @PostMapping("/procesar-vencidas")
     public ResponseEntity<Map<String, Integer>> procesarVencidas() {
         int cantidad = salidaCondicionService.marcarVencidas();

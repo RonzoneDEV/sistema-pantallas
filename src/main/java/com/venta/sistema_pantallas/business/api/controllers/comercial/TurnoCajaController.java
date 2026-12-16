@@ -5,19 +5,22 @@ import com.venta.sistema_pantallas.business.api.dtos.comercial.CierreTurnoReques
 import com.venta.sistema_pantallas.business.api.dtos.comercial.TurnoCajaResponseDto;
 import com.venta.sistema_pantallas.business.data.entities.enums.EstadoTurnoCaja;
 import com.venta.sistema_pantallas.business.domain.services.comercial.TurnoCajaService;
+import com.venta.sistema_pantallas.security.UsuarioActualService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
-
+@PreAuthorize("hasAnyRole('ADMINISTRADOR', 'VENDEDOR')")
 @RestController
 @RequestMapping("/api/v1/turnos-caja")
 @RequiredArgsConstructor
 public class TurnoCajaController {
 
     private final TurnoCajaService turnoCajaService;
+    private final UsuarioActualService usuarioActualService;
 
     @PostMapping("/abrir")
     public ResponseEntity<TurnoCajaResponseDto> abrirTurno(
@@ -29,9 +32,8 @@ public class TurnoCajaController {
 
     @GetMapping("/actual")
     public ResponseEntity<TurnoCajaResponseDto> obtenerTurnoActual(
-            @RequestParam Long idUsuario
     ) {
-        return ResponseEntity.ok(turnoCajaService.obtenerTurnoActual(idUsuario));
+        return ResponseEntity.ok(turnoCajaService.obtenerTurnoActual(usuarioActualService.obtenerIdUsuario()));
     }
 
     @GetMapping("/paginado")

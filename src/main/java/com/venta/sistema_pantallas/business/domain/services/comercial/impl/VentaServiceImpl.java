@@ -22,6 +22,7 @@ import com.venta.sistema_pantallas.business.data.repositories.seguridad.UsuarioR
 import com.venta.sistema_pantallas.business.domain.mappers.comercial.VentaMapper;
 import com.venta.sistema_pantallas.business.domain.services.comercial.VentaService;
 import com.venta.sistema_pantallas.business.domain.utils.PaginacionHelper;
+import com.venta.sistema_pantallas.security.UsuarioActualService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.hibernate.Hibernate;
@@ -56,6 +57,7 @@ public class VentaServiceImpl implements VentaService {
     private final PagoRepository pagoRepository;
     private final MovimientoInventarioRepository movimientoInventarioRepository;
     private final VentaMapper ventaMapper;
+    private final UsuarioActualService usuarioActualService;
 
     @Override
     @Transactional
@@ -71,9 +73,9 @@ public class VentaServiceImpl implements VentaService {
             throw new ReglaNegocioException("El cliente seleccionado se encuentra inactivo.");
         }
 
-        Usuario usuario = usuarioRepository.findById(request.getIdUsuario())
+        Usuario usuario = usuarioRepository.findById(usuarioActualService.obtenerIdUsuario())
                 .orElseThrow(() -> new RecursoNoEncontradoException(
-                        "No se encontró el usuario con ID: " + request.getIdUsuario()));
+                        "No se encontró el usuario con ID: " + usuarioActualService.obtenerIdUsuario()));
         if (!Boolean.TRUE.equals(usuario.getEstado())) {
             throw new ReglaNegocioException("El usuario vendedor se encuentra inactivo.");
         }
@@ -106,8 +108,9 @@ public class VentaServiceImpl implements VentaService {
             }
 
             DetalleVenta detalle;
+            ProductoPantalla producto;
             if (tieneProducto) {
-                ProductoPantalla producto = productoPantallaRepository.buscarParaActualizar(item.getIdProducto())
+                producto = productoPantallaRepository.buscarParaActualizar(item.getIdProducto())
                         .orElseThrow(() -> new RecursoNoEncontradoException(
                                 "No se encontró el producto con ID: " + item.getIdProducto()));
                 if (!producto.isEstado()) {
@@ -120,12 +123,9 @@ public class VentaServiceImpl implements VentaService {
                                     + ", solicitado: " + item.getCantidad());
                 }
 
-                BigDecimal precio = item.getPrecioUnitario() != null
-                        ? item.getPrecioUnitario().setScale(2, RoundingMode.HALF_UP)
-                        : producto.getPrecioVenta().setScale(2, RoundingMode.HALF_UP);
-                if (precio.compareTo(BigDecimal.ZERO) < 0) {
-                    throw new ReglaNegocioException("El precio unitario no puede ser negativo.");
-                }
+                BigDecimal precio = producto.getPrecioVenta().setScale(2, RoundingMode.HALF_UP);
+
+
 
                 BigDecimal subtotal = precio.multiply(BigDecimal.valueOf(item.getCantidad()))
                         .setScale(2, RoundingMode.HALF_UP);
@@ -148,12 +148,7 @@ public class VentaServiceImpl implements VentaService {
                     throw new ReglaNegocioException("El servicio '" + servicio.getNombre() + "' se encuentra inactivo.");
                 }
 
-                BigDecimal precio = item.getPrecioUnitario() != null
-                        ? item.getPrecioUnitario().setScale(2, RoundingMode.HALF_UP)
-                        : servicio.getPrecio().setScale(2, RoundingMode.HALF_UP);
-                if (precio.compareTo(BigDecimal.ZERO) < 0) {
-                    throw new ReglaNegocioException("El precio unitario del servicio no puede ser negativo.");
-                }
+                BigDecimal precio = servicio.getPrecio().setScale(2, RoundingMode.HALF_UP);
 
                 BigDecimal subtotal = precio.multiply(BigDecimal.valueOf(item.getCantidad()))
                         .setScale(2, RoundingMode.HALF_UP);

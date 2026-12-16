@@ -18,9 +18,6 @@ import java.util.List;
 @Setter
 public class CierreSalidaCondicionRequestDto {
 
-    @NotNull(message = "El usuario que cierra la consignación es obligatorio")
-    private Long idUsuario;
-
     @Size(max = 30, message = "El número de comprobante no puede superar los 30 caracteres")
     private String numeroComprobante;
 

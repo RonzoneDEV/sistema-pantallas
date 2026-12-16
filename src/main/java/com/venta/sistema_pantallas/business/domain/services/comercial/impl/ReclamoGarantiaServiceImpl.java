@@ -22,6 +22,7 @@ import com.venta.sistema_pantallas.business.domain.mappers.comercial.ReclamoGara
 import com.venta.sistema_pantallas.business.domain.services.auditoria.BitacoraAuditoriaService;
 import com.venta.sistema_pantallas.business.domain.services.comercial.ReclamoGarantiaService;
 import com.venta.sistema_pantallas.business.domain.utils.PaginacionHelper;
+import com.venta.sistema_pantallas.security.UsuarioActualService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.Page;
@@ -50,6 +51,7 @@ public class ReclamoGarantiaServiceImpl implements ReclamoGarantiaService {
     private final MovimientoInventarioRepository movimientoInventarioRepository;
     private final BitacoraAuditoriaService bitacoraAuditoriaService;
     private final ReclamoGarantiaMapper reclamoGarantiaMapper;
+    private final UsuarioActualService usuarioActualService;
 
     @Override
     @Transactional
@@ -70,13 +72,14 @@ public class ReclamoGarantiaServiceImpl implements ReclamoGarantiaService {
                             + " no forma parte del detalle de la venta #" + venta.getIdVenta() + ".");
         }
 
-        Usuario usuario = usuarioRepository.findById(request.getIdUsuario())
+        Usuario usuario = usuarioRepository.findById(usuarioActualService.obtenerIdUsuario())
                 .orElseThrow(() -> new RecursoNoEncontradoException(
-                        "No se encontró el usuario con ID: " + request.getIdUsuario()));
+                        "No se encontró el usuario con ID: " + usuarioActualService.obtenerIdUsuario()));
         if (!Boolean.TRUE.equals(usuario.getEstado())) {
             throw new ReglaNegocioException("El usuario responsable se encuentra inactivo.");
         }
 
+        boolean esAdmin = usuarioActualService.esAdministrador();
         boolean selloIntacto = Boolean.TRUE.equals(request.getSelloIntactoVerificado());
         boolean excepcionAdmin = Boolean.TRUE.equals(request.getAutorizacionExcepcionAdmin());
 
@@ -86,7 +89,7 @@ public class ReclamoGarantiaServiceImpl implements ReclamoGarantiaService {
                 throw new ReglaNegocioException(
                         "RN-04: Con el sello roto la resolución debe ser RECHAZADO_SELLO_ROTO, salvo autorización excepcional de ADMINISTRADOR.");
             }
-            if (usuario.getRol() == null || !"ADMINISTRADOR".equalsIgnoreCase(usuario.getRol().getNombreRol())) {
+            if (!esAdmin) {
                 throw new ReglaNegocioException(
                         "Solo un usuario con rol ADMINISTRADOR puede autorizar una excepción de garantía con sello roto.");
             }
@@ -97,14 +100,29 @@ public class ReclamoGarantiaServiceImpl implements ReclamoGarantiaService {
                     "No puede rechazar por sello roto si indicó que el sello está intacto.");
         }
 
-        ProductoPantalla producto = productoPantallaRepository.buscarParaActualizar(request.getIdProducto())
-                .orElseThrow(() -> new RecursoNoEncontradoException(
-                        "No se encontró el producto con ID: " + request.getIdProducto()));
 
         int diasTranscurridos = (int) Math.max(
                 0,
                 ChronoUnit.DAYS.between(venta.getFechaEmision().toLocalDate(), LocalDate.now())
         );
+
+        // RN-05: Garantía solo dentro de 5 días
+        if (diasTranscurridos > 5) {
+            if (!excepcionAdmin) {
+                throw new ReglaNegocioException(
+                        "RN-05: la garantía venció, pasaron " + diasTranscurridos + " días (máximo 5).");
+            }
+            if (!esAdmin) {
+                throw new ReglaNegocioException(
+                        "RN-05: solo un usuario con rol ADMINISTRADOR puede autorizar una garantía vencida ("
+                                + diasTranscurridos + " días).");
+            }
+        }
+
+        ProductoPantalla producto = productoPantallaRepository.buscarParaActualizar(request.getIdProducto())
+                .orElseThrow(() -> new RecursoNoEncontradoException(
+                        "No se encontró el producto con ID: " + request.getIdProducto()));
+
 
         ReclamoGarantia garantia = ReclamoGarantia.builder()
                 .venta(venta)
